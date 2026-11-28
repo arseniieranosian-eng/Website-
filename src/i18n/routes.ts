@@ -233,7 +233,7 @@ export const NICHE_GROUPS = [
 // Menu level above the niches: a group with `parent: 'medicine'` is listed under "Medicína" (SEO pro → Medicína → Stomatologie → Praha).
 export const NICHE_PARENTS = [{ id: 'medicine', label: 'Medicína', labelRu: 'Медицина', labelEn: 'Medicine' }] as const;
 // Pages that exist in English but are NOT in the English menu yet (brief of 28.11.2026, [?8]: the author decides where the English accounting page is linked, together with the funnel).
-export const MENU_HOLD_EN: ReadonlySet<PageKey> = new Set<PageKey>(['nicheAccounting']);
+export const MENU_HOLD_EN: ReadonlySet<PageKey> = new Set<PageKey>([]); // empty since 28.11.2026: the accounting page is linked from the English menu and the home page at the author's request
 export const NICHE_MENU: readonly PageKey[] = NICHE_GROUPS.flatMap((g) => g.items.map((i) => i.page));
 
 export const postPath = (lang: Lang, slug: string): string => `${LANG_PREFIX[lang]}blog/${slug}/`;

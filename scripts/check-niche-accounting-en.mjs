@@ -1,6 +1,6 @@
 // Check of /en/seo-for-accounting-firms-prague/ (brief of 28.11.2026): meta (Title 46, Description 120, H1 76), byline /en/about/ + Published / Updated, intro 72 words, sections in the order of the brief (for you, cooperation + table of 5 steps, price,
 // experience with the translation-agency case, the 16-site observation of 25. 10. 2026 on Czech queries, fit, FAQ, closing block), no article cards, no Brno / other-industry links, prices 2,000 / 3,000 / 50,000 / 15,000 CZK with the rate note once,
-// 9 FAQ (57/49/48/52/57/57/47/54/42), the status "free" as of 28 November 2026 in FAQ 6, FAQPage 1:1 (euro estimates removed by the site rule), no forbidden JSON-LD types, English links only, hreflang cs / en / ru / x-default, not in the English menu.
+// 9 FAQ (57/49/48/52/57/57/47/54/42), the status "free" as of 28 November 2026 in FAQ 6, FAQPage 1:1 (euro estimates removed by the site rule), no forbidden JSON-LD types, English links only, hreflang cs / en / ru / x-default, linked from the English menu and the home block.
 import { readFileSync } from 'node:fs';
 const errs = []; const e = (m) => errs.push(m);
 const P = 'dist/en/seo-for-accounting-firms-prague/index.html';
@@ -86,8 +86,10 @@ for (const [u, f] of Object.entries(want3)) {
 }
 const sm = readFileSync('dist/sitemap.xml', 'utf8');
 if (!/<url><loc>https:\/\/seo-eranosian\.com\/en\/seo-for-accounting-firms-prague\/<\/loc><lastmod>[\d-]+<\/lastmod>/.test(sm)) e('not in the sitemap');
-// not in the English menu / home block (the author decides, [?8])
+// linked from the English menu (SEO for > Accounting firms > Prague) and from the home block "Industries and cities" (at the author's request of 28.11.2026)
 const home = readFileSync('dist/en/index.html', 'utf8');
-if (home.includes('seo-for-accounting-firms-prague')) e('the page must not be linked from the English menu / home page yet');
+if ((home.match(/href="\/en\/seo-for-accounting-firms-prague\/"/g) || []).length < 2 || !home.includes('SEO for accounting firms in Prague')) e('linked from the English menu and from the home block');
+const faqPg = readFileSync('dist/en/faq/index.html', 'utf8');
+if (!faqPg.includes('href="/en/seo-for-accounting-firms-prague/"')) e('in the English menu on every page');
 if (errs.length) { console.error('✗ check-niche-accounting-en:\n  - ' + errs.join('\n  - ')); process.exit(1); }
 console.log('✓ check-niche-accounting-en: ok (8 H2, 9 FAQ, 5 steps)');

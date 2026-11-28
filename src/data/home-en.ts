@@ -43,6 +43,10 @@ export const HOME_EN = {
       id: 'translation' as const,
       cards: [{ page: 'nicheTranslation' as const, title: 'SEO for translation agencies in Prague', text: 'Pages for language pairs, services and cities, indexing of language versions and local presence.' }],
     },
+    {
+      id: 'accounting' as const,
+      cards: [{ page: 'nicheAccounting' as const, title: 'SEO for accounting firms in Prague', text: 'Separate service pages, a FAQ, site structure and a technical foundation.' }],
+    },
   ],
   nichesMore: 'Learn more',
 
