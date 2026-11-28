@@ -16,6 +16,7 @@ const cfg = {
   relatedHref: '/en/blog/accounting-firm-website-no-enquiries/',
   moreLead: 'Another article on why an accounting firm website gets no enquiries.',
   sources: ['https://developers.google.com/search/docs/essentials/spam-policies', 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content'],
+  date: '2026-11-29', dateText: '29 November 2026', // the author's publication date; the Google sources stay "checked on 28 November 2026"
   cta: '/en/seo-for-accounting-firms-prague/', ctaLabel: 'SEO for accounting firms in Prague',
   ymylAllowed: ['I do not give tax or legal advice', 'Name the type of client as a label, such as a sole trader, a limited company (s.r.o.), a VAT payer or a non-payer.', "Do not explain the client's obligations or the rules, because that is a tax statement and it must come from your firm.", 'Do not write legal deadlines or what the law requires.', 'Avoid statements about taxes and deadlines unless your firm writes or approves them.'],
 };

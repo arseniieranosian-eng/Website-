@@ -1,8 +1,8 @@
 // English content of the blog article /en/blog/service-page-accounting-firm/ (brief of 28.11.2026, content funnel to /en/seo-for-accounting-firms-prague/, article 2). An ADAPTATION of the Czech article about service pages: no Czech text is carried over,
 // no link to a Czech page or to another article in the body (rule F: only the "Related articles" card), no hreflang pair. YMYL: structure only; client types are labels (sole trader, s.r.o., VAT payer) and no obligations, rules or deadlines are explained;
-// the permitted sentence "I do not give tax or legal advice ..." stands in the introduction, in H2 "What should I avoid" and in the answer of that H2. Google statements (doorway pages) follow the Search Central pages checked on 28.11.2026. Dates are placeholders.
-export const POST_ACC_SERVICE_EN_PUBLISHED = '2026-11-28';
-export const POST_ACC_SERVICE_EN_MODIFIED = '2026-11-28';
+// the permitted sentence "I do not give tax or legal advice ..." stands in the introduction, in H2 "What should I avoid" and in the answer of that H2. Google statements (doorway pages) follow the Search Central pages checked on 28.11.2026. Published / Updated = 29 November 2026 (the author's publication date); the Google sources were checked on 28 November 2026.
+export const POST_ACC_SERVICE_EN_PUBLISHED = '2026-11-29';
+export const POST_ACC_SERVICE_EN_MODIFIED = '2026-11-29';
 export const POST_ACC_SERVICE_EN_CHECKED = '28 November 2026';
 export const POST_ACC_SERVICE_EN = {
   "lang": "en",

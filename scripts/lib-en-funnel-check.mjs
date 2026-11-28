@@ -7,6 +7,7 @@ const inl = (s) => txt(s.replace(/<[^>]+>/g, ''));
 const wc = (s) => s.split(' ').length;
 
 export function checkEnArticle(cfg) {
+  const D = cfg.date ?? '2026-11-28'; const DT = cfg.dateText ?? '28 November 2026';
   const CTA = cfg.cta ?? '/en/seo-for-translation-agencies-prague/'; const CTA_LABEL = cfg.ctaLabel ?? 'SEO for translation agencies in Prague';
   const errs = []; const e = (m) => errs.push(m);
   const dir = `dist/en/blog/${cfg.slug}/`;
@@ -25,11 +26,11 @@ export function checkEnArticle(cfg) {
   if (!h.includes(`<link rel="canonical" href="https://seo-eranosian.com/en/blog/${cfg.slug}/">`)) e('canonical (non-www)');
   if (/<link rel="alternate"[^>]*hreflang=/.test(h)) e('hreflang: none (an adaptation, no pair with a Czech page)');
   if (!/<html lang="en"/.test(h)) e('html lang');
-  if (!/Published: <time datetime="2026-11-28">28 November 2026<\/time> · Updated: <time datetime="2026-11-28">28 November 2026<\/time>/.test(raw)) e('Published / Updated dates (28 November 2026, set by the author later)');
+  if (!raw.includes(`Published: <time datetime="${D}">${DT}</time> · Updated: <time datetime="${D}">${DT}</time>`)) e(`Published / Updated dates (${DT})`);
   if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a>/.test(main)) e('K3 byline -> /en/about/');
   // sitemap: the page without hreflang pairs, lastmod = the visible Updated date
   const sm = realFs.readFileSync('dist/sitemap.xml', 'utf8');
-  if (!sm.includes(`<url><loc>https://seo-eranosian.com/en/blog/${cfg.slug}/</loc><lastmod>2026-11-28</lastmod></url>`)) e('sitemap: the URL without hreflang pairs and with lastmod 2026-11-28');
+  if (!sm.includes(`<url><loc>https://seo-eranosian.com/en/blog/${cfg.slug}/</loc><lastmod>${D}</lastmod></url>`)) e(`sitemap: the URL without hreflang pairs and with lastmod ${D}`);
   // lead (the answer after the H1) and the direct answers
   const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
   if (lead !== cfg.lead || wc(lead) < 40 || wc(lead) > 60) e(`lead: ${wc(lead)} words`);
@@ -55,9 +56,9 @@ export function checkEnArticle(cfg) {
   const fp = ld.filter((x) => x['@type'] === 'FAQPage');
   if (fp.length !== 1 || JSON.stringify(fp[0].mainEntity.map((q) => [q.name, q.acceptedAnswer.text])) !== JSON.stringify(faq)) e('FAQPage must equal the visible FAQ 1:1');
   const bp = ld.find((x) => x['@type'] === 'BlogPosting');
-  if (!bp || bp.headline !== h1 || bp.datePublished !== '2026-11-28' || bp.dateModified !== '2026-11-28' || bp.description !== desc || bp.inLanguage !== 'en' || bp.author?.['@id'] !== 'https://seo-eranosian.com/#arsenii') e('BlogPosting');
+  if (!bp || bp.headline !== h1 || bp.datePublished !== D || bp.dateModified !== D || bp.description !== desc || bp.inLanguage !== 'en' || bp.author?.['@id'] !== 'https://seo-eranosian.com/#arsenii') e('BlogPosting');
   const wp = ld.find((x) => x['@type'] === 'WebPage');
-  if (!wp || wp.name !== cfg.title.replace(/ \| Eranosian$/, '') || wp.dateModified !== '2026-11-28') e('WebPage');
+  if (!wp || wp.name !== cfg.title.replace(/ \| Eranosian$/, '') || wp.dateModified !== D) e('WebPage');
   if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i) => i.name).join(' > ') === 'Home > Blog > ' + h1)) e('BreadcrumbList Home > Blog > article');
   // links: the body has no link to another article (rule F), no Czech page; only about, contact, the niche page, the sources and the one related card
   const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));

@@ -1,8 +1,8 @@
 // English content of the blog article /en/blog/accounting-firm-website-no-enquiries/ (brief of 28.11.2026, content funnel to /en/seo-for-accounting-firms-prague/, article 1). An ADAPTATION of the Czech article about a website without enquiries,
 // built as the PATH OF A VISITOR (not the nine checks of the translation-agency article B): no Czech text is carried over, no link to a Czech page or to another article in the body (rule F: only the "Related articles" card), no hreflang pair.
-// YMYL: no statements about taxes, rules, deadlines or obligations; client types are labels only; the one permitted sentence about tax advice is in the brief. Dates are placeholders: the author sets the real ones at publication.
-export const POST_ACC_NOENQ_EN_PUBLISHED = '2026-11-28';
-export const POST_ACC_NOENQ_EN_MODIFIED = '2026-11-28';
+// YMYL: no statements about taxes, rules, deadlines or obligations; client types are labels only; the one permitted sentence about tax advice is in the brief. Published / Updated = 29 November 2026 (the author's publication date); the Google sources were checked on 28 November 2026 (the date below is the real check date, not the publication date).
+export const POST_ACC_NOENQ_EN_PUBLISHED = '2026-11-29';
+export const POST_ACC_NOENQ_EN_MODIFIED = '2026-11-29';
 export const POST_ACC_NOENQ_EN_CHECKED = '28 November 2026';
 export const POST_ACC_NOENQ_EN = {
   "lang": "en",

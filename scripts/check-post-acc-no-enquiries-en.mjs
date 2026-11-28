@@ -1,4 +1,4 @@
-// Check of the English article /en/blog/accounting-firm-website-no-enquiries/ (brief of 28.11.2026, funnel to the accounting page, article 1): meta (Title 47, Description 110, H1 63), the lead (55), 7 direct answers (52/47/54/52/50/54/52) + the order answer (42) with a table
+// Check of the English article /en/blog/accounting-firm-website-no-enquiries/ (brief of 28.11.2026, funnel to the accounting page, article 1; published 29.11.2026): meta (Title 47, Description 110, H1 63), the lead (55), 7 direct answers (52/47/54/52/50/54/52) + the order answer (42) with a table
 // (header + 7 rows x 2 columns), 6 FAQ (50/50/45/42/51/52) = JSON-LD, one quote (57), the Google source with the check date, one card (article 2), ONE button to the accounting page, K5 / K7, no hreflang, no Czech page linked, no tax / legal statement.
 import { checkEnArticle, finish } from './lib-en-funnel-check.mjs';
 const SECT = ['Does Google list your pages at all?', 'Is it clear who the firm works for?', 'Is it clear what the firm does and how you work together?', 'What happens after the first contact?', 'Why would a visitor trust the firm?', 'Do people search the way your site names the service?', 'Do you know where the enquiries come from?'];
@@ -16,6 +16,7 @@ const cfg = {
   relatedHref: '/en/blog/service-page-accounting-firm/',
   moreLead: 'Another article on writing the service pages of an accounting firm.',
   sources: ['https://support.google.com/webmasters/answer/9012289'],
+  date: '2026-11-29', dateText: '29 November 2026', // the author's publication date; the Google sources stay "checked on 28 November 2026"
   cta: '/en/seo-for-accounting-firms-prague/', ctaLabel: 'SEO for accounting firms in Prague',
   ymylAllowed: ['Say which clients you work with, for example sole traders, limited companies, VAT payers or non-payers', 'Do not explain obligations or rules on the page, because those statements must be written or approved by your firm.'],
 };
