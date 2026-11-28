@@ -63,5 +63,7 @@ export const TOC_IDS_RU_ONLY: Record<string, string[]> = {
   postFinanceChannels: ['kanaly', 'rekomendacii', 'socseti', 'reklama', 'sajt', 'vybor', 'start', 'faq', 'tehnicheskie-oshibki'],
   // English-only articles of the content funnel (brief of 28.11.2026), also keyed by page key (no Czech route)
   postLangVersionsEn: ['separate-urls', 'hreflang', 'guarantee', 'duplicates', 'x-default', 'check', 'observation', 'prague', 'sources', 'faq', 'related'],
+  postAccNoEnquiriesEn: ['indexing', 'audience', 'offer', 'after-contact', 'trust', 'wording', 'source', 'order', 'faq', 'sources', 'related'],
+  postAccServicePageEn: ['own-page', 'parts', 'introduction', 'audience', 'process', 'naming', 'links', 'avoid', 'faq', 'sources', 'related'],
   postNoEnquiriesEn: ['order', 'contact-form', 'abroad', 'indexing', 'versions', 'maps', 'pages', 'companies', 'redesign', 'season', 'audit', 'faq', 'related'],
 };

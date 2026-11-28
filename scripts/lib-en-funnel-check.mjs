@@ -7,6 +7,7 @@ const inl = (s) => txt(s.replace(/<[^>]+>/g, ''));
 const wc = (s) => s.split(' ').length;
 
 export function checkEnArticle(cfg) {
+  const CTA = cfg.cta ?? '/en/seo-for-translation-agencies-prague/'; const CTA_LABEL = cfg.ctaLabel ?? 'SEO for translation agencies in Prague';
   const errs = []; const e = (m) => errs.push(m);
   const dir = `dist/en/blog/${cfg.slug}/`;
   const h = readFileSync(dir + 'index.html', 'utf8');
@@ -60,7 +61,7 @@ export function checkEnArticle(cfg) {
   if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i) => i.name).join(' > ') === 'Home > Blog > ' + h1)) e('BreadcrumbList Home > Blog > article');
   // links: the body has no link to another article (rule F), no Czech page; only about, contact, the niche page, the sources and the one related card
   const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
-  const ok = ['/en/about/', '/en/contact/', '/en/seo-for-translation-agencies-prague/', cfg.relatedHref, ...cfg.sources];
+  const ok = ['/en/about/', '/en/contact/', CTA, cfg.relatedHref, ...cfg.sources];
   if (links.some((l) => !ok.includes(l)) || ok.some((l) => !links.includes(l))) e(`links: ${links}`);
   if (links.some((l) => l.startsWith('/') && !l.startsWith('/en/'))) e('no link to a Czech / Russian page');
   const more = (main.match(/<h2[^>]*>Related articles<\/h2>[\s\S]*?<\/section>/) || [''])[0];
@@ -70,10 +71,10 @@ export function checkEnArticle(cfg) {
   const outsideMore = main.replace(more, '');
   if (outsideMore.includes(cfg.relatedHref)) e('rule F: no link to the other article in the body');
   // CTA (rule H), K5 before, K7 after
-  if ((main.match(/class="btn btn--primary/g) || []).length !== 1 || !/<a class="btn btn--primary btn--lg" href="\/en\/seo-for-translation-agencies-prague\/">SEO for translation agencies in Prague<\/a>/.test(main) || /<form/.test(main)) e('ONE button to the translation-agency page');
+  if ((main.match(/class="btn btn--primary/g) || []).length !== 1 || !main.includes(`<a class="btn btn--primary btn--lg" href="${CTA}">${CTA_LABEL}</a>`) || /<form/.test(main)) e('ONE button to the translation-agency page');
   const body = txt(main);
   const iK5 = body.indexOf('I am an SEO specialist, so my assessment may be biased.');
-  const iCta = body.indexOf('SEO for translation agencies in Prague', iK5);
+  const iCta = body.indexOf(CTA_LABEL, iK5);
   const iK7 = body.indexOf('Found a mistake? Write to me.');
   if (iK5 < 0 || iCta < iK5 || iK7 < iCta || iK5 < body.indexOf('Related articles')) e('K5 before the CTA, K7 after it, both after the "Related articles" block');
   if (!/<p class="muted">Found a mistake\? <a href="\/en\/contact\/">Write to me\.<\/a><\/p>/.test(main)) e('K7 -> /en/contact/');
@@ -89,7 +90,11 @@ export function checkEnArticle(cfg) {
   const stripNeg = body.replace(/\b(do not|does not|doesn't|don't|cannot|can't|not|no|nor|neither|without)\b[^.]*\./gi, ' ').replace(/Does hreflang guarantee[^?]*\?/g, ' ').replace(/guaranteed/gi, ' ');
   if (/\bguarantee/i.test(stripNeg) || /\bwill (rank|bring|increase|grow|double)\b|first place|first page|top \d|\b#1\b|within \d+ (days|weeks|months)|\d+ ?%/i.test(body)) e('no promises of a result or a time');
   if (/\bdemand\b|search volume|monthly searches|\bSeznam\.cz\b|Firmy\.cz|Heureka|Zoner|competitor/i.test(body)) e('no demand statements, no catalogue / competitor names');
-  if (/\bGDPR\b|\bVAT\b|\blegal(ly)?\b|\blaw\b/i.test(body)) e('no legal statements');
+  if (cfg.ymylAllowed) {
+    // YMYL (accounting): a sentence that mentions taxes, VAT, law, legal matters, obligations or accounting rules must be one of the sentences the brief allows (client-type labels, "do not explain" instructions, the tax-advice disclaimer)
+    const bad = body.replace(/without obligation/g, 'without commitment').split(/(?<=[.?!])\s+/).filter((x) => /\b(tax(es)?|VAT|law|legal(ly)?|obligations?|accounting rules|GDPR)\b/i.test(x) && !cfg.ymylAllowed.some((a) => x.includes(a)));
+    if (bad.length) e(`YMYL: a sentence with tax / legal wording that the brief does not allow: ${bad[0].slice(0, 90)}`);
+  } else if (/\bGDPR\b|\bVAT\b|\blegal(ly)?\b|\blaw\b/i.test(body)) e('no legal statements');
   return { errs, h, main, answers, faq, h2 };
 }
 

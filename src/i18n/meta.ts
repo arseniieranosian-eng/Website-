@@ -415,6 +415,22 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'How should a translation agency in Prague set up Czech and English website versions?',
     },
   },
+  postAccNoEnquiriesEn: {
+    en: {
+      name: 'Why does an accounting firm website in Prague get no enquiries?',
+      title: 'Accounting Firm Site, No Enquiries? | Eranosian',
+      description: 'Why an accounting firm website gets no enquiries: service pages, English visitors, contact, maps. No promises.',
+      h1: 'Why does an accounting firm website in Prague get no enquiries?',
+    },
+  },
+  postAccServicePageEn: {
+    en: {
+      name: 'How should an accounting firm in Prague write a service page?',
+      title: 'Accounting Firm Service Pages | Eranosian',
+      description: 'What an accounting firm service page needs: who it is for, what it includes, the process and a FAQ. No tax advice.',
+      h1: 'How should an accounting firm in Prague write a service page?',
+    },
+  },
   postNoEnquiriesEn: {
     en: {
       name: 'Why does a translation agency website in Prague get no enquiries?',
