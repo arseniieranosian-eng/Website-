@@ -41,6 +41,7 @@ export const SITE = {
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/arsenii-eranosian-seo/' },
     { name: 'Instagram', url: 'https://www.instagram.com/mr.eranosian/' },
     { name: 'Threads', url: 'https://www.threads.com/@mr.eranosian' },
+    { name: 'Upwork', url: 'https://www.upwork.com/freelancers/~012b26b587a64ecff5' }, // added 29.11.2026 (the share parameter removed)
   ],
   // Author media. Photo is used across the site; the vertical video (with sound,
   // click-to-play) is shown on the consulting page. Set video to null to hide it.
