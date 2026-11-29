@@ -37,12 +37,16 @@ const ui = t(lang);
       </div>
     </div>
     <script>
+      import { initAttribution } from '../lib/attribution';
+      // Source of the visitor (first / last touch): written only with the analytics consent, deleted after a refusal (lib/attribution.ts).
+      initAttribution();
       document.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
         b.addEventListener('click', () => {
           const v = b.dataset.consent!;
           try { localStorage.setItem('analytics-consent', v); } catch {}
           document.documentElement.classList.remove('ask-consent');
           if (v === 'granted') (window as any).__loadGA?.();
+          document.dispatchEvent(new CustomEvent('analytics-consent', { detail: v }));
         }),
       );
     </script>

@@ -145,6 +145,7 @@ const uid = `lf-${id}`;
 
 <script>
   import { track } from '../lib/track';
+  import { formFields } from '../lib/attribution';
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const PHONE = /^\+?[\d\s().-]{9,20}$/;
   const MIN_FILL_MS = 3000;
@@ -213,6 +214,10 @@ const uid = `lf-${id}`;
       const fd = new FormData(form);
       const data = Object.fromEntries(fd) as Record<string, string>;
       if (nicheOn) data.site_languages = fd.getAll('site_languages').join(', ');
+      // Source of the visitor (first / last touch, lib/attribution.ts): only with the analytics consent; fields the niche variant has already filled are kept. Without consent the fields stay out and the form works as before.
+      const src = formFields();
+      for (const [k, val] of Object.entries(src)) if (val && !data[k]) data[k] = val;
+      data.page_submit = location.pathname + location.hash;
       const goThanks = () => (window.location.href = form.dataset.thanks!);
 
       // Spam: honeypot filled or submitted inhumanly fast → pretend success, send nothing.
@@ -233,7 +238,7 @@ const uid = `lf-${id}`;
           throw new Error(`HTTP ${res.status}`);
         }
         try {
-          sessionStorage.setItem('lead', JSON.stringify({ form_id: data.form_id, service: data.service, lang: data.lang, ...(nicheOn ? { niche: niche! } : {}) }));
+          sessionStorage.setItem('lead', JSON.stringify({ form_id: data.form_id, service: data.service, lang: data.lang, ...(nicheOn ? { niche: niche! } : {}), lead_form: data.form_id, ...(src.src_first ? { lead_source_first: src.src_first, lead_source_last: src.src_last, lead_landing_first: src.landing_first } : {}) }));
           if (nicheOn) track('form_submit', { form_id: data.form_id, niche: niche! });
         } catch {}
         goThanks();

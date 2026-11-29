@@ -142,6 +142,26 @@ foreach (['niche' => 'Ниша (параметр niche)', 'site_languages' => '�
     if ($val !== '') $extra[] = $labelRu . ': ' . $val;
 }
 
+// Source of the enquiry (brief of 29.11.2026): first / last touch of the visitor, sent by the form only with the analytics consent. All values are cut and cleaned; nothing personal is in them.
+$srcFirst = oneLine(clean($in['src_first'] ?? '', 80));
+$srcLast  = oneLine(clean($in['src_last'] ?? '', 80));
+$landFirst = oneLine(clean($in['landing_first'] ?? '', 120));
+$landLast  = oneLine(clean($in['landing_last'] ?? '', 120));
+$pageSubmit = oneLine(clean($in['page_submit'] ?? '', 120));
+$campaign = oneLine(clean($in['utm_campaign'] ?? '', 120));
+$sourceBlock = ['', 'Источник заявки:'];
+if ($srcFirst === '' && $srcLast === '') {
+    $sourceBlock[] = 'Источник: неизвестен (нет согласия на cookie или данных)';
+} elseif ($srcFirst === $srcLast && $landFirst === $landLast) {
+    $sourceBlock[] = 'Источник: ' . $srcFirst;
+    $sourceBlock[] = 'Страница входа: ' . ($landFirst !== '' ? $landFirst : '—');
+} else {
+    $sourceBlock[] = 'Первый заход: ' . ($srcFirst !== '' ? $srcFirst : '—') . ($landFirst !== '' ? ' · ' . $landFirst : '');
+    $sourceBlock[] = 'Последний заход: ' . ($srcLast !== '' ? $srcLast : '—') . ($landLast !== '' ? ' · ' . $landLast : '');
+}
+if ($pageSubmit !== '') $sourceBlock[] = 'Форма отправлена на: ' . $pageSubmit;
+if ($campaign !== '') $sourceBlock[] = 'Кампания: ' . $campaign;
+
 $isEmail = filter_var($contact, FILTER_VALIDATE_EMAIL) !== false;
 $isPhone = (bool) preg_match('/^\+?[\d\s().-]{9,20}$/', $contact);
 if ($name === '' || (!$isEmail && !$isPhone) || ($in['consent'] ?? '') !== 'yes') {
@@ -175,6 +195,7 @@ $body = implode("\n", [
     'Форма: ' . ($formId !== '' ? $formId : '—'),
     'Время: ' . date('Y-m-d H:i:s T'),
     ...$extra,
+    ...$sourceBlock,
     'Согласие на обработку данных: да',
 ]);
 
