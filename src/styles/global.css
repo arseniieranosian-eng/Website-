@@ -48,6 +48,11 @@ ul, ol { padding-left: 1.2em; }
 .skip:focus { left: 8px; }
 .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .narrow { max-width: 820px; }
+/* Desktop (28.11.2026, the author's request): the text columns use the full content width of the page (the same as the tables and cards), not a narrow 820px strip; phones and tablets keep the narrow column. */
+@media (min-width: 960px) {
+  .container.narrow { max-width: var(--max); }
+  .container.narrow .answer, .container.narrow .lead { max-width: none; }
+}
 .muted { color: var(--text-muted); }
 .small { font-size: 0.875rem; }
 .center { text-align: center; }
