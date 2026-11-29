@@ -1,5 +1,5 @@
 // English localisation of the Czech review of a real estate agency website (brief of 16.11.2026): a REVIEW, not a result case; a mirror of data/case-razbor-cs.ts (facts, dates 23.10.2026 and 21.–22.10.2026, "no results", anonymity).
-// The slides are the author's Czech originals (public/images/razbor-cs-slide-*.webp; names of an agency, a service and a competitor in them are covered with grey bars); the English page says that the slides are in Czech.
+// The slides are English versions (public/images/razbor-en-slide-*.webp, 29.11.2026) of the author's Czech originals (razbor-cs-slide-*.webp): the text is translated, the grey bars over client data are kept as they were. Names that stand uncovered in the author's slides (a Prague agency, a valuation technology, an expat portal) were kept as in the original.
 // No author quote, no client name, no figures, no prices; the link to the Czech niche page for real estate agencies is omitted (that page does not exist in English).
 import { CASE_RAZBOR_CS_PUBLISHED } from './case-razbor-cs';
 
@@ -35,11 +35,11 @@ const raw = {
     ],
   },
   slides: [
-    { src: '/images/razbor-cs-slide-1.webp', width: 1080, height: 1372, alt: 'Excerpt from the SEO review presentation (in Czech): title slide, where opportunities are lost and why backlinks did not help' },
-    { src: '/images/razbor-cs-slide-2.webp', width: 1080, height: 1631, alt: 'Excerpt from the SEO review presentation (in Czech): competition, an honest assessment of the goal and where the real opportunity is' },
-    { src: '/images/razbor-cs-slide-3.webp', width: 1080, height: 2042, alt: 'Excerpt from the SEO review presentation (in Czech): technical foundation, FAQ and a one-year plan in four stages' },
+    { src: '/images/razbor-en-slide-1.webp', width: 1080, height: 1372, alt: 'Excerpt from the SEO review presentation: title slide, where opportunities are lost and why backlinks did not help' },
+    { src: '/images/razbor-en-slide-2.webp', width: 1080, height: 1631, alt: 'Excerpt from the SEO review presentation: competition, an honest assessment of the goal and where the real opportunity is' },
+    { src: '/images/razbor-en-slide-3.webp', width: 1080, height: 2042, alt: 'Excerpt from the SEO review presentation: technical foundation, FAQ and a one-year plan in four stages' },
   ],
-  slidesCaption: 'Excerpts from the presentation (in Czech), October 2026, client data hidden.',
+  slidesCaption: 'Excerpts from the presentation, October 2026, client data hidden.',
 
   rivalsTitle: 'Who does a small agency compete with?',
   rivalsAnswer: 'Based on the search results of 23 October 2026, I saw three types of competitors: specialised projects tied to large companies, financial services with their own calculators and agencies with a working online calculator. I do not name the companies. So the agency does not compete with other small agencies but with other types of websites.',
