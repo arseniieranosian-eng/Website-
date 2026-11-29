@@ -8,7 +8,7 @@ const entries = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
 const en = entries.filter((u) => /<loc>https:\/\/seo-eranosian\.com\/en\//.test(u));
 if (en.length !== 26) e(`26 English pages in the sitemap (19 + the translation-agency page of 28.11.2026 + the blog index and two funnel articles + the accounting page + two accounting articles of 28.11.2026), found ${en.length}`);
 const want = {
-  '/en/3-month-start/': '3-Month SEO Start for 50,000 CZK | Eranosian', '/en/full-seo/': 'Full-Year SEO from 15,000 CZK a Month | Eranosian', '/en/seo-and-geo/': 'SEO + GEO/AEO: Google and ChatGPT | Eranosian',
+  '/en/3-month-start/': '3-Month SEO Start for 50,000 CZK | Eranosian', '/en/full-seo/': 'Full-Year SEO from 15,000 CZK a Month | Eranosian', '/en/seo-and-geo/': 'What Is GEO/AEO? How It Fits SEO | Eranosian',
   '/en/faq/': 'SEO FAQ: Prices, Process and Results | Eranosian', '/en/maps/': 'Local SEO: Google Maps and Mapy.com | Eranosian', '/en/privacy-policy/': 'Privacy Policy | Eranosian', '/en/reviews/': 'Client Reviews | Eranosian',
 };
 const dec = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');

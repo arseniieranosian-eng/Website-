@@ -142,8 +142,8 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     },
     en: {
       name: 'SEO + GEO/AEO',
-      title: 'SEO + GEO/AEO: Google and ChatGPT | Eranosian',
-      description: 'SEO and GEO/AEO in one: a website found by Google, Seznam, ChatGPT, Gemini, Perplexity and AI Overviews. How it works.',
+      title: 'What Is GEO/AEO? How It Fits SEO | Eranosian',
+      description: 'What GEO/AEO is, how it differs from SEO and how I do both at once. No guarantee of a mention in AI answers.',
       h1: 'SEO + GEO/AEO: two in one',
     },
     ru: {

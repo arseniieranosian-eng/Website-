@@ -1,0 +1,134 @@
+---
+// /en/seo-and-geo/ (brief of 29.11.2026): the English page rebuilt after the Czech /seo-a-geo/ (GeoCsPage.astro); an informational hub, not a service. Content: data/geo-en.ts.
+// JSON-LD: the layout graph + WebPage + FAQPage (5, 1:1 with the visible text); no HowTo, no Quotation, no Service / Offer, no Review. The photo under "Why together" carries an alt text (the page-art injection is switched off for en in lib/page-art.ts).
+import Base from '../layouts/Base.astro';
+import CzechNote from '../components/CzechNote.astro';
+import { META } from '../i18n/meta';
+import { path } from '../i18n/routes';
+import { pageProps } from '../lib/page';
+import { ids } from '../lib/schema';
+import { servicePhoto } from '../lib/service-photos';
+import { GEO_EN as C, GEO_EN_PUBLISHED as PUB, GEO_EN_UPDATED as MOD } from '../data/geo-en';
+
+const lang = C.lang;
+const site = Astro.site!;
+const t = (k: Parameters<typeof path>[0]) => path(k, lang);
+const fmt = (iso: string) => { const [y, mo, d] = iso.split('-').map(Number); return `${String(d).padStart(2, '0')}.${String(mo).padStart(2, '0')}.${y}`; };
+const m = META.geo.en;
+const url = new URL(t('geo'), site).href;
+const id = ids(site);
+const photo = servicePhoto(lang, 'audit')!;
+const webPage = { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: m.title.replace(/ \| Eranosian$/, ''), description: m.description, inLanguage: 'en', dateModified: MOD, author: { '@id': id.person }, breadcrumb: { '@id': `${url}#breadcrumb` } };
+const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base {...pageProps('geo', lang)} schema={[webPage, faqLd]}>
+  <section class="page-hero">
+    <div class="container">
+      <h1>{m.h1}</h1>
+      <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a>, {C.authorRole} · {C.publishedLabel}: <time datetime={PUB}>{fmt(PUB)}</time> · {C.updatedLabel}: <time datetime={MOD}>{fmt(MOD)}</time></p>
+      <p class="lead">{C.lead}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container narrow">
+      <h2>{C.what.title}</h2>
+      <p class="answer">{C.what.answer}</p>
+      <ul class="checks">{C.what.defs.map((w) => <li><span><strong>{w.term}:</strong> {w.text}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container">
+      <h2>{C.diff.title}</h2>
+      <p class="answer">{C.diff.answer}</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th scope="col"><span class="sr-only">{C.diff.corner}</span></th>{C.diff.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{C.diff.rows.map(([label, a, b]) => <tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.together.title}</h2>
+      <div class="page-art"><img class="page-art-photo" src={photo.src} width={photo.width} height={photo.height} alt={C.together.imgAlt} loading="lazy" decoding="async" /></div>
+      <p class="answer">{C.together.answer}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.google.title}</h2>
+      <p class="answer">{C.google.before}<a href={C.google.href} rel="noopener noreferrer" target="_blank">{C.google.link}</a>{C.google.after}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.doit.title}</h2>
+      <p class="answer">{C.doit.answer}</p>
+      <ol class="steps">{C.doit.steps.map((s) => <li><span>{s}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.separate.title}</h2>
+      <p class="answer">{C.separate.answer}</p>
+      <h3>{C.separate.includedTitle}</h3>
+      <ul class="checks">{C.separate.included.map((i) => <li><span><a href={t(i.page)}>{i.link}</a>{i.rest}</span></li>)}</ul>
+      <p><a href={t('audit')}>{C.separate.auditLink}</a>{C.separate.auditRest}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.see.title}</h2>
+      <p class="answer">{C.see.answer}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.cases.title}</h2>
+      <p>{C.cases.intro}</p>
+      <a class="link-arrow" href={t('caseKb')}>{C.cases.storyLink}</a>
+      <p><a class="link-arrow" href={t('caseSeason')}>{C.cases.seasonLink}</a></p>
+      <p>{C.cases.examplesIntro}</p>
+      <div class="ai-examples">
+        {C.cases.examples.map((ex) => (
+          <figure class="ai-example">
+            <div class:list={['ai-example__imgs', { 'ai-example__imgs--pair': ex.images.length > 1 }]}>
+              {ex.images.map((im) => <img src={im.src} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async" />)}
+            </div>
+            <figcaption>{ex.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="muted small">{C.cases.note}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.faqTitle}</h2>
+      <div class="faq-open">{C.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.closing.title}</h2>
+      <p>{C.closing.text}</p>
+      <p class="muted">{C.closing.disclosure}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href={t('audit')}>{C.closing.audit}</a>
+        <a class="btn btn--secondary btn--lg" href={t('contact')}>{C.closing.contact}</a>
+      </div>
+    </div>
+  </section>
+  <CzechNote lang={lang} pageKey={'geo'} />
+</Base>

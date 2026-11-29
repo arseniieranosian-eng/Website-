@@ -106,6 +106,7 @@ import PostProfileMgmtCsPage from '../views/PostProfileMgmtCsPage.astro';
 import ThanksAuditEnPage from '../views/ThanksAuditEnPage.astro';
 import NicheTranslationEnPage from '../views/NicheTranslationEnPage.astro';
 import NicheAccountingEnPage from '../views/NicheAccountingEnPage.astro';
+import GeoEnPage from '../views/GeoEnPage.astro';
 import AuditEnPage from '../views/AuditEnPage.astro';
 import StartEnPage from '../views/StartEnPage.astro';
 import FullSeoEnPage from '../views/FullSeoEnPage.astro';
@@ -162,7 +163,7 @@ const VIEWS: Record<Exclude<PageKey, ServiceKey>, any> = {
   blog: Blog, faq: Faq, about: About, contact: Contact, privacy: Privacy, thanks: Thanks,
 };
 const isService = (k: PageKey): k is ServiceKey => (SERVICE_KEYS as readonly string[]).includes(k);
-const View = props.key && !isService(props.key) && !(props.key === 'home' && (props.lang === 'cs' || props.lang === 'en')) && !(props.key === 'about' && props.lang === 'cs') && !(props.key === 'audit' && (props.lang === 'ru' || props.lang === 'cs' || props.lang === 'uk' || props.lang === 'en')) && !(props.key === 'geo' && props.lang === 'cs') && !(props.key === 'caseKb' && (props.lang === 'cs' || props.lang === 'en')) ? VIEWS[props.key] : null;
+const View = props.key && !isService(props.key) && !(props.key === 'home' && (props.lang === 'cs' || props.lang === 'en')) && !(props.key === 'about' && props.lang === 'cs') && !(props.key === 'audit' && (props.lang === 'ru' || props.lang === 'cs' || props.lang === 'uk' || props.lang === 'en')) && !(props.key === 'geo' && (props.lang === 'cs' || props.lang === 'en')) && !(props.key === 'caseKb' && (props.lang === 'cs' || props.lang === 'en')) ? VIEWS[props.key] : null;
 ---
 {props.post && <PostView post={props.post} />}
 {props.key === 'home' && props.lang === 'cs' && <HomeCsPage />}
@@ -174,6 +175,7 @@ const View = props.key && !isService(props.key) && !(props.key === 'home' && (pr
 {props.key === 'fullSeo' && props.lang === 'en' && <FullSeoEnPage />}
 {props.key === 'audit' && props.lang === 'ru' && <AuditRuPage />}
 {props.key === 'geo' && props.lang === 'cs' && <GeoCsPage />}
+{props.key === 'geo' && props.lang === 'en' && <GeoEnPage />}
 {props.key === 'caseKb' && props.lang === 'cs' && <CaseCsPage />}
 {props.key === 'caseKb' && props.lang === 'en' && <CaseEnPage />}
 {props.key === 'caseTypo' && props.lang === 'en' && <CaseTypoEnPage />}
