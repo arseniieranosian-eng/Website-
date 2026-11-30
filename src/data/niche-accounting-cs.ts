@@ -80,6 +80,10 @@ const raw = {
   ],
   painNote: 'Na tyto obavy odpovídají samostatné stránky služeb, srozumitelné ceny a FAQ s konkrétními otázkami.',
 
+  // The remark of the consulted accounting firm about warm clients (30.11.2026): attributed, hedged ("často"), no promise of the number or the quality of enquiries.
+  warmTitle: 'Čím se klienti z vyhledávání liší od klientů z reklamy?',
+  warmAnswer: 'Podle konzultace s ISVIK Business Consulting přicházejí klienti z vyhledávání a z odpovědí AI často vstřícnější než z reklamy. U reklamy se produkt zájemci nabízí, kdežto při vyhledávání a v AI si zájemce kancelář najde sám a přichází k produktu. Počet ani kvalitu poptávek ale nelze zaručit.',
+
   coopTitle: 'Jak spolupráce vypadá?',
   coopAnswer: 'Spolupráce začíná bezplatným auditem technických chyb: prezentaci dostanete do 24 hodin, bez hovoru a bez závazku. Pokud chcete pokračovat, následuje konzultace s plánem, tříměsíční Start nebo roční Full SEO. Pro zobrazení na mapách slouží samostatná služba. Rozsah každého kroku najdete na jeho stránce.',
   steps: {
