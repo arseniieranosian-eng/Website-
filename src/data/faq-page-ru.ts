@@ -3,7 +3,7 @@
 import { FAQ } from './faq';
 import type { FaqPageGroup, FaqPageItem } from './faq-page-cs';
 
-export const FAQ_PAGE_RU_UPDATED = '2026-11-12'; // manual date
+export const FAQ_PAGE_RU_UPDATED = '2026-11-30'; // manual date
 export const FAQ_PAGE_RU_PUBLISHED = '2026-10-18'; // as the Czech page
 
 const ref = (id: string): FaqPageItem => {

@@ -2,7 +2,7 @@
 // "{key|text}" inside an answer becomes a link to the page `key` (the JSON-LD gets the plain text). The page is rebuilt for Czech only; the other languages keep the old list.
 import { FAQ } from './faq';
 
-export const FAQ_PAGE_UPDATED = '2026-11-09'; // manual date, not from git
+export const FAQ_PAGE_UPDATED = '2026-11-30'; // manual date, not from git
 export const FAQ_PAGE_PUBLISHED = '2026-10-18'; // first publication = the day the site was built (first commit); author asked for it on 09.11.2026
 export type FaqPageItem = { q: string; a: string };
 export type FaqPageGroup = { id: string; title: string; items: FaqPageItem[] };

@@ -17,7 +17,7 @@ if (desc !== 'Answers about SEO prices, packages, the free audit, working togeth
 if (h1 !== 'Frequently asked questions about SEO and GEO/AEO' || h1.length !== 48 || title.replace(/ \| Eranosian$/, '') === h1) e('H1');
 for (const l of ['cs', 'en', 'ru', 'uk', 'x-default']) if (!h.includes(`hreflang="${l}"`)) e(`hreflang ${l}`);
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/en/faq/">')) e('canonical');
-if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a> · Published: <time datetime="2026-10-18">18\.10\.2026<\/time> · Updated: <time datetime="2026-11-09">09\.11\.2026<\/time>/.test(h)) e('byline + Published / Updated');
+if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a> · Published: <time datetime="2026-10-18">18\.10\.2026<\/time> · Updated: <time datetime="2026-11-30">30\.11\.2026<\/time>/.test(h)) e('byline + Published / Updated');
 if (!/Didn’t find your answer\? Write to me\./.test(main) || !/href="\/en\/contact\/">Contact<\/a>/.test(main)) e('lead + Contact');
 const toc = [...(main.match(/<nav class="toc"[\s\S]*?<\/nav>/) || [''])[0].matchAll(/<a href="#([^"]+)">([^<]*)<\/a>/g)].map((m) => m[1]);
 if (toc.join() !== 'ceny,spoluprace,audit,terminy,seo-geo,pro-koho') e(`TOC anchors: ${toc}`);

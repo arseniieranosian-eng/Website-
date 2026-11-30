@@ -7,13 +7,13 @@ import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
 import { nicheDentalBrnoSchemas } from '../lib/schema-niche-dental-brno';
-import { NICHE_DENTAL_BRNO_CS as C, NICHE_DENTAL_BRNO_OBS as OBS, NICHE_DENTAL_BRNO_SERP as SERP, NICHE_DENTAL_BRNO_PUBLISHED } from '../data/niche-dental-brno-cs';
+import { NICHE_DENTAL_BRNO_CS as C, NICHE_DENTAL_BRNO_OBS as OBS, NICHE_DENTAL_BRNO_SERP as SERP, NICHE_DENTAL_BRNO_PUBLISHED, NICHE_DENTAL_BRNO_MODIFIED } from '../data/niche-dental-brno-cs';
 // Sections alternate white / grey; block 4 (when the data exist) shifts the ones after it.
 const b = (n: number) => (n % 2 ? 'section section--grey' : 'section');
 
 const lang = C.lang;
 const site = Astro.site!;
-const MOD = NICHE_DENTAL_BRNO_PUBLISHED; // set by hand by the author (draft date = the date of the brief)
+const MOD = NICHE_DENTAL_BRNO_MODIFIED; // set by hand after a substantial edit (published 27.11.2026)
 const [y, mo, d] = MOD.split('-').map(Number);
 const modText = `${d}. ${mo}. ${y}`;
 const t = (k: Parameters<typeof path>[0]) => path(k, lang);

@@ -9,6 +9,8 @@ import { NICHE_DENTAL_CS as P } from './niche-dental-cs';
 
 // Placeholders: the author sets the real date of publication / update (the page is not published).
 export const NICHE_DENTAL_BRNO_PUBLISHED = '2026-11-27';
+// Last substantial edit (shown as "Aktualizováno"): the experience block was removed on 30.11.2026; update it by hand after every substantial change.
+export const NICHE_DENTAL_BRNO_MODIFIED = '2026-11-30';
 
 // Blocks 4 and 5 (brief v3 of 27.11.2026, the author's table "Stomatologie v Brně: Google.cz a Seznam.cz", 20 organic positions per engine; the date of the check is not in the author's file: default 27. 11. 2026 [?1]).
 // Counts (checked against the brief's appendix): Google 20 positions = 19 different sites (one site twice), 17 practice / clinic sites (a hospital clinic and a catalogue excluded), FAQ 2 (+1 partial), blog 4 (+3 only news),

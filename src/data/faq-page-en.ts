@@ -4,7 +4,7 @@
 import type { FaqPageGroup } from './faq-page-cs';
 
 // The dates are the ones of the Czech page (published 18. 10. 2026, updated 9. 11. 2026); the author sets the English ones by hand at publication.
-export const FAQ_PAGE_EN_UPDATED = '2026-11-09';
+export const FAQ_PAGE_EN_UPDATED = '2026-11-30';
 export const FAQ_PAGE_EN_PUBLISHED = '2026-10-18';
 
 export const FAQ_PAGE_EN_GROUPS: FaqPageGroup[] = [
