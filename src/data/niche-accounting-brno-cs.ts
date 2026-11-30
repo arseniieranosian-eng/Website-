@@ -23,6 +23,8 @@ export const NICHE_ACCOUNTING_BRNO_B2: null | { title: string; answer: string } 
 const raw = {
   lang: 'cs' as const,
   published: NICHE_ACCOUNTING_BRNO_PUBLISHED,
+  // Consultation with a working accounting firm (the author's statement of 30.11.2026), as on the Prague page; only "consulted" is claimed.
+  reviewer: { before: 'Obsah konzultovala', name: 'ISVIK Business Consulting', after: ', firma poskytující účetní služby.', href: 'https://isvik.cz/' },
   authorLabel: 'Autor',
   authorName: 'Arsenii Eranosian',
   updatedLabel: 'Aktualizováno',

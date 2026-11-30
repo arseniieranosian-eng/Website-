@@ -9,7 +9,7 @@ const NAME = 'SEO pro účetní kanceláře v Praze'; // the breadcrumb label (M
 const H1 = 'SEO a GEO/AEO pro účetní kanceláře v Praze: poptávky z Googlu a AI';
 const TITLE = 'SEO pro účetní kanceláře Praha | Eranosian';
 const DESC = 'Dělám SEO a GEO/AEO pro účetní kanceláře v Praze: stránky služeb, FAQ a struktura webu. Bezplatný audit technických chyb.';
-const SECTIONS = [H1, 'Jak spolupráce vypadá?', 'Kolik to stojí?', 'Co jsem zjistil na webech účetních kanceláří?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má váš web?'];
+const SECTIONS = [H1, 'Co klienty účetních trápí nejvíc?', 'Jak spolupráce vypadá?', 'Kolik to stojí?', 'Co jsem zjistil na webech účetních kanceláří?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má váš web?'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/seo-a-geo/', '/o-mne/'];
 const BRNO_READY = /nicheAccountingBrno: true/.test(readFileSync('src/i18n/routes.ts', 'utf8').split('NICHE_READY =')[1].split('\n')[0]); // the prices appear on both pages once the Brno page is published
 const FORBIDDEN = ['více klientů', 'garantovaně', 'za 24 hodin', 'top 1', 'první místo', 'SEO agentur', 'Max 3', ...(BRNO_READY ? [] : ['Kč']), 'Sklik:', ' my ', 'AggregateRating', 'reels', 'rilsu', 'reel'];
@@ -45,8 +45,12 @@ if (!/Aktualizováno: <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2}\. \d{1,2}\. \d{
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (lead !== SUM['/seo-pro-ucetni-kancelare-praha/'].replace(/\u00a0/g, ' ') && lead !== SUM['/seo-pro-ucetni-kancelare-praha/']) e('summary block text'); const sw = lead.split(/\s+/).length; if (sw < 6 || sw > 60 || /\d/.test(lead.replace(/24/g, '').replace(/\d[\d\s]*Kč/g, ''))) e(`summary block: ${sw} words, no numbers except 24`);
 const hero = main.slice(0, main.indexOf(SECTIONS[1]));
+// 30.11.2026: consultation with a working accounting firm shown under the byline (only "consulted", no reward sentence until the author confirms it) and the three pains of the clients of accountants
+if (!/Obsah konzultovala <a href="https:\/\/isvik\.cz\/" target="_blank" rel="noopener">ISVIK Business Consulting<\/a>, firma poskytující účetní služby\./.test(hero) || /věcně zkontrolovala|nedostala odměnu/.test(mainTxt)) e('consultation line under the byline (consulted only)');
+const pain = (main.match(/Co klienty účetních trápí nejvíc\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
+if ((pain.match(/<li>/g) || []).length !== 3 || !pain.includes('Chybí zpětná vazba.') || !pain.includes('Cena.') || !pain.includes('Chyby v účetnictví.') || /půjčk|daňov|finančn\w+ úřad|zákon/i.test(pain)) e('three pains, no tax or legal statements');
 if (!/href="\/audit-zdarma\/">Požádat o bezplatný audit<\/a>/.test(hero) || !/href="\/konzultace\/">Konzultace<\/a>/.test(hero)) e('hero buttons');
-for (const hd of SECTIONS.slice(1, 5)) if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
+for (const hd of SECTIONS.slice(1, 6)) if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
 // Tables: queries (header + 5), formats (header + 5 with a link in every row)
 const tbl = (from) => [...(main.match(new RegExp(`${from.replace(/[?.]/g, '\\$&')}[\\s\\S]*?</table>`)) || [''])[0].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
 const t2 = tbl('Jak spolupráce vypadá?');

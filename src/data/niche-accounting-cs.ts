@@ -21,6 +21,8 @@ export const NICHE_ACCOUNTING_STATUS_DATE = '31. 10. 2026';
 const raw = {
   lang: 'cs' as const,
   published: NICHE_ACCOUNTING_PUBLISHED,
+  // Consultation with a working accounting firm (the author's statement of 30.11.2026), shown under the byline as on the real-estate pages. Only "consulted" is claimed (not "checked"); no sentence about reward / commercial cooperation until the author confirms it.
+  reviewer: { before: 'Obsah konzultovala', name: 'ISVIK Business Consulting', after: ', firma poskytující účetní služby.', href: 'https://isvik.cz/' },
   authorLabel: 'Autor',
   authorName: 'Arsenii Eranosian',
   updatedLabel: 'Aktualizováno',
@@ -67,6 +69,16 @@ const raw = {
   geoTitle: 'Co znamená GEO/AEO pro účetní kancelář?',
   geoAnswer: 'AI odpovědi odkazují na přehledné, aktuální a konkrétní stránky. GEO/AEO proto pro účetní kancelář znamená stručné odpovědi na konkrétní otázky, jasné ceny a samostatné stránky služeb. Taková stránka je srozumitelná čtenáři i vyhledávači a dá se z ní snadno převzít krátká odpověď.',
   geoLink: 'Jak SEO a GEO/AEO funguje',
+
+  // The three main pains of the clients of accountants (consultation with a working accounting firm, 30.11.2026). No tax or accounting statements: the pains are described generally, the site can answer them.
+  painTitle: 'Co klienty účetních trápí nejvíc?',
+  painAnswer: 'Podle konzultace s účetní firmou ISVIK Business Consulting si klienti účetních nejčastěji stěžují na tři věci: účetní se jim ozývá pozdě nebo vůbec, cena je pro ně nejasná nebo vysoká a v účetnictví se objevují chyby. Web účetní kanceláře může na tyto obavy odpovědět dřív, než zájemce napíše.',
+  pain: [
+    { lead: 'Chybí zpětná vazba.', text: 'Klienti mají pocit, že účetní má mnoho klientů a nestíhá odpovídat. Web může ukázat, kdo klientovi odpovídá, jak a do kdy.' },
+    { lead: 'Cena.', text: 'Klienti se bojí neznámé částky. Web může ukázat, z čeho se cena skládá, nebo alespoň její rozsah.' },
+    { lead: 'Chyby v účetnictví.', text: 'Klienti se bojí nedbalosti: když účetní operaci nepozná, může ji zapsat nepřesně a problém se ukáže až později. Web může ukázat, jak kancelář s nejasnými operacemi zachází, například že se nejdřív zeptá klienta.' },
+  ],
+  painNote: 'Na tyto obavy odpovídají samostatné stránky služeb, srozumitelné ceny a FAQ s konkrétními otázkami.',
 
   coopTitle: 'Jak spolupráce vypadá?',
   coopAnswer: 'Spolupráce začíná bezplatným auditem technických chyb: prezentaci dostanete do 24 hodin, bez hovoru a bez závazku. Pokud chcete pokračovat, následuje konzultace s plánem, tříměsíční Start nebo roční Full SEO. Pro zobrazení na mapách slouží samostatná služba. Rozsah každého kroku najdete na jeho stránce.',
