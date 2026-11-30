@@ -18,10 +18,10 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const m = META.faq[lang];
 const C = {
-  cs: { lead: 'Nenašli jste odpověď? Napište mi.', link: 'Kontakt', ctaTitle: 'Máte jinou otázku?', ctaText: 'Odpovím do jednoho pracovního dne.' },
-  en: { lead: 'Didn’t find your answer? Write to me.', link: 'Contact', ctaTitle: 'Have another question?', ctaText: 'I reply within one business day.' },
-  ru: { lead: 'Не нашли ответ? Напишите мне.', link: 'Контакты', ctaTitle: 'Остались вопросы?', ctaText: 'Отвечу в течение одного рабочего дня.' },
-  uk: { lead: 'Не знайшли відповідь? Напишіть мені.', link: 'Контакти', ctaTitle: 'Залишилися питання?', ctaText: 'Відповім протягом одного робочого дня.' },
+  cs: { lead: 'Nenašli jste odpověď? Napište mi.', link: 'Kontakt', ctaTitle: 'Máte jinou otázku?', ctaText: 'Odpovím do 15 minut.' },
+  en: { lead: 'Didn’t find your answer? Write to me.', link: 'Contact', ctaTitle: 'Have another question?', ctaText: 'I reply within 15 minutes.' },
+  ru: { lead: 'Не нашли ответ? Напишите мне.', link: 'Контакты', ctaTitle: 'Остались вопросы?', ctaText: 'Отвечу в течение 15 минут.' },
+  uk: { lead: 'Не знайшли відповідь? Напишіть мені.', link: 'Контакти', ctaTitle: 'Залишилися питання?', ctaText: 'Відповім протягом 15 хвилин.' },
 }[lang];
 // cs, en, ru and uk have the rebuilt page (6 groups, questions as H3, contents, byline); the old list below is the fallback of a language without it.
 const PAGES = {

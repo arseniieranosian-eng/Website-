@@ -38,7 +38,7 @@ if (!fp || fp.mainEntity.length !== 19 || JSON.stringify(fp.mainEntity.map((x) =
 if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i) => i.name).join(' > ') === 'Home > FAQ')) e('BreadcrumbList');
 if (!ld.some((x) => x['@type'] === 'WebPage' && x.inLanguage === 'en')) e('WebPage inLanguage en');
 const body = txt(main);
-if (!/Have another question\?/.test(body) || !/I reply within one business day\./.test(body) || !/href="\/en\/free-audit\/"/.test(main) || !/href="\/en\/contact\/"/.test(main)) e('closing block');
+if (!/Have another question\?/.test(body) || !/I reply within 15 minutes\./.test(body) || !/href="\/en\/free-audit\/"/.test(main) || !/href="\/en\/contact\/"/.test(main)) e('closing block');
 if (/4[–-]8 weeks|months 3[–-]6|significant (share|growth)|paid per result|three firms|\bEU\b|monthly report|Monthly report/i.test(body)) e(`forbidden wording: ${body.match(/4[–-]8 weeks|months 3[–-]6|significant (share|growth)|paid per result|three firms|\bEU\b|monthly report/i)}`);
 const eur = [...body.matchAll(/€\s?[\d,]+/g)].map((m) => m[0].replace(/\s/g, ''));
 if (eur.some((x) => !['€610', '€2,050', '€80', '€120'].includes(x))) e(`EUR amounts: ${eur}`);

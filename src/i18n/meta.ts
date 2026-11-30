@@ -1145,19 +1145,19 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     cs: {
       name: 'Kontakt',
       title: 'Kontakt – poptávka SEO | Arsenii Eranosian',
-      description: 'Napište mi poptávku SEO, konzultace nebo bezplatného auditu. Odpovím do jednoho pracovního dne. Praha a celá ČR.',
+      description: 'Napište mi poptávku SEO, konzultace nebo bezplatného auditu. Odpovím do 15 minut. Praha a celá ČR.',
       h1: 'Kontakt',
     },
     en: {
       name: 'Contact',
       title: 'Contact – Request SEO Services | Arsenii Eranosian',
-      description: 'Send an enquiry about SEO, consulting or a free audit. I reply within one business day. Prague, Czechia and remote.',
+      description: 'Send an enquiry about SEO, consulting or a free audit. I reply within 15 minutes. Prague, Czechia and remote.',
       h1: 'Contact',
     },
     ru: {
       name: 'Контакты',
       title: 'Контакты – заявка на SEO | Arsenii Eranosian',
-      description: 'Оставьте заявку на SEO, консультацию или бесплатный аудит. Отвечу в течение одного рабочего дня. Прага и удалённо.',
+      description: 'Оставьте заявку на SEO, консультацию или бесплатный аудит. Отвечу в течение 15 минут. Прага и удалённо.',
       h1: 'Контакты',
     },
   },
