@@ -9,8 +9,8 @@ const NAME = 'SEO pro účetní kanceláře v Praze'; // the breadcrumb label (M
 const H1 = 'SEO a GEO/AEO pro účetní kanceláře v Praze: poptávky z Googlu a AI';
 const TITLE = 'SEO pro účetní kanceláře Praha | Eranosian';
 const DESC = 'Dělám SEO a GEO/AEO pro účetní kanceláře v Praze: stránky služeb, FAQ a struktura webu. Bezplatný audit technických chyb.';
-const SECTIONS = [H1, 'Jak spolupráce vypadá?', 'Kolik to stojí?', 'Jaké mám zkušenosti s tímto oborem?', 'Co jsem zjistil na webech účetních kanceláří?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má váš web?'];
-const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/seo-a-geo/', '/pripadove-studie/seo-prekladatelska-agentura/', '/o-mne/'];
+const SECTIONS = [H1, 'Jak spolupráce vypadá?', 'Kolik to stojí?', 'Co jsem zjistil na webech účetních kanceláří?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má váš web?'];
+const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/seo-a-geo/', '/o-mne/'];
 const BRNO_READY = /nicheAccountingBrno: true/.test(readFileSync('src/i18n/routes.ts', 'utf8').split('NICHE_READY =')[1].split('\n')[0]); // the prices appear on both pages once the Brno page is published
 const FORBIDDEN = ['více klientů', 'garantovaně', 'za 24 hodin', 'top 1', 'první místo', 'SEO agentur', 'Max 3', ...(BRNO_READY ? [] : ['Kč']), 'Sklik:', ' my ', 'AggregateRating', 'reels', 'rilsu', 'reel'];
 
@@ -52,7 +52,8 @@ const tbl = (from) => [...(main.match(new RegExp(`${from.replace(/[?.]/g, '\\$&'
 const t2 = tbl('Jak spolupráce vypadá?');
 if (t2.length !== 6 || t2[0].join('|') !== 'Krok|Co obsahuje|Odkaz') e('formats table: header + 5 rows');
 // Checklist of 6, the honest experience block, the capacity status
-if (!mainTxt.includes('poptávky z formulářů rostly o 65–70 % měsíc po měsíci tři měsíce po sobě (březen až září 2026)') || /ztrojnás|×8|×24|\+400/.test(mainTxt)) e('experience: the approved formula only (no B2B tripling)');
+// 30.11.2026 (the author): no experience block where the niche has no own experience: nothing about experience and no case of another industry on this page
+if (/Jaké mám zkušenosti|případov[áou]+ studi|jiného oboru|65–70 %/.test(mainTxt)) e('no experience block and no case of another industry');
 if (!mainTxt.includes('Stav pro obor účetnictví k 31. 10. 2026: volno.') || /zbývá|\d ze 3/.test(mainTxt)) e('capacity status (volno, dated), no counter');
 // 09.11.2026 (retro-audit P1 G): the query „účetní kancelář Praha“ is named in the dated sentence (confirmed by the author).
 if (!mainTxt.includes('K 25. 10. 2026 jsem si na dotaz „účetní kancelář Praha“ prohlédl 16 webů účetních kanceláří. U 14 z nich chybí blog.') || !mainTxt.includes('U všech 16 webů chybí strukturovaná data')) e('observation block: 16 sites, 14 without a blog, dated');

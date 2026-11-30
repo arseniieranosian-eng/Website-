@@ -22,7 +22,6 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     <div class="container narrow">
       <h1>{META.nicheAccountingBrno.cs.h1}</h1>
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
-      <p>{C.proof} <a href={t('caseHalf')}>{C.proofLink}</a>.</p>
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
@@ -45,14 +44,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     </div>
   </section>
 
-  <section class="section">
-    <div class="container narrow">
-      <h2>{C.expTitle}</h2>
-      <p class="answer">{C.expAnswer}</p>
-      <p><a class="link-arrow" href={t('caseHalf')}>{C.expLink}</a></p>
-    </div>
-  </section>
-
+  
   <section class="section section--grey">
     <div class="container narrow">
       <h2>{C.obsTitle}</h2>

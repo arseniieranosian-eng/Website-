@@ -56,8 +56,6 @@ const raw = {
   priceTitle: P.priceTitle,
   priceAnswer: priceAnswerCs('dental'),
 
-  expTitle: P.expTitle,
-  expAnswer: 'Pracoval jsem v jiných oborech, například pro překladatelskou agenturu. Zkušenosti z jiných oborů nevydávám za výsledek své práce v oboru zubní péče.',
 
   // NEW (brief 3.6, 49 words)
   brnoTitle: 'Na co si dát pozor, když má ordinace sídlo nebo pobočku v Brně?',

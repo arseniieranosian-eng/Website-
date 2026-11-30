@@ -1,5 +1,5 @@
 // Check of /en/seo-for-accounting-firms-prague/ (brief of 28.11.2026): meta (Title 46, Description 120, H1 76), byline /en/about/ + Published / Updated, intro 72 words, sections in the order of the brief (for you, cooperation + table of 5 steps, price,
-// experience with the translation-agency case, the 16-site observation of 25. 10. 2026 on Czech queries, fit, FAQ, closing block), no article cards, no Brno / other-industry links, prices 2,000 / 3,000 / 50,000 / 15,000 CZK with the rate note once,
+// the 16-site observation of 25. 10. 2026 on Czech queries, fit, FAQ, closing block), no article cards, no Brno / other-industry links, prices 2,000 / 3,000 / 50,000 / 15,000 CZK with the rate note once,
 // 9 FAQ (57/49/48/52/57/57/47/54/42), the status "free" as of 28 November 2026 in FAQ 6, FAQPage 1:1 (euro estimates removed by the site rule), no forbidden JSON-LD types, English links only, hreflang cs / en / ru / x-default, linked from the English menu and the home block.
 import { readFileSync } from 'node:fs';
 const errs = []; const e = (m) => errs.push(m);
@@ -23,11 +23,11 @@ const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (w(lead) !== 72 || !lead.startsWith('I work on SEO and GEO/AEO for accounting firms in Prague:') || !lead.endsWith('Full SEO from 15,000 CZK per month (approx. €610).')) e(`intro ${w(lead)}`);
 if (!/On this page/.test(main)) e('table of contents');
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-const want = ['Is this page for you?', 'How does the cooperation work?', 'How much does it cost?', 'What experience do I have in this field?', 'What did I find on the websites of accounting firms?', 'For whom does SEO make sense, and for whom not?', 'Frequently asked questions', 'Find out whether your website has technical errors'];
+const want = ['Is this page for you?', 'How does the cooperation work?', 'How much does it cost?', 'What did I find on the websites of accounting firms?', 'For whom does SEO make sense, and for whom not?', 'Frequently asked questions', 'Find out whether your website has technical errors'];
 if (h2.join('|') !== want.join('|')) e(`H2: ${h2}`);
 const ans = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]));
-if (ans.map(w).join() !== '48,65,71,59,55,54' || ans.some((a) => w(a) < 40 || w(a) > 60 && false)) e(`direct answers: ${ans.map(w)}`);
-if (ans[5] && w(ans[5]) > 60) e('fit answer > 60');
+if (ans.map(w).join() !== '48,65,71,55,54' || ans.some((a) => w(a) < 40 || w(a) > 60 && false)) e(`direct answers: ${ans.map(w)}`);
+if (ans[4] && w(ans[4]) > 60) e('fit answer > 60');
 if (!ans[0].startsWith('This page is for accounting firms and tax advisers based in Prague')) e('for-you block');
 // cooperation table: header + 5 rows, links to English service pages
 const tables = [...main.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
@@ -37,10 +37,6 @@ else for (const l of ['/en/free-audit/', '/en/consulting/', '/en/3-month-start/'
 const price = ans[2] || '';
 if (price !== 'A consultation costs 2,000 CZK per hour (approx. €80), or 3,000 CZK (approx. €120) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050). Full SEO starts at 15,000 CZK per month (approx. €610). The audit is free. I am not a VAT payer, so the prices are final. EUR amounts are approximate, at the CNB rate of 27 November 2026 (24.435 CZK per EUR).') e('price answer');
 if ((main.match(/CNB rate of 27 November 2026 \(24\.435 CZK per EUR\)/g) || []).length !== 1) e('the rate note appears once');
-// experience: the case of another industry, the cs formula, one link, no duration of the work
-const exp = ans[3] || '';
-if (!exp.includes('65–70 % month after month for three months in a row (March to September 2026)') || !exp.includes('for accounting firms these numbers promise nothing') || /\b(months of work|\d+ months)\b/.test(exp.replace('three months in a row', ''))) e('experience block');
-if (!/<a class="link-arrow" href="\/en\/case-studies\/seo-translation-agency-half-year\/">Read the case study<\/a>/.test(main)) e('case link');
 // observation (16 sites, 25. 10. 2026, Czech query, no names)
 const obsSec = (main.match(/What did I find on the websites of accounting firms\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
 if (!obsSec.includes('As of 25 October 2026') || !obsSec.includes('16 accounting firms') || !obsSec.includes('Czech-language query “účetní kancelář Praha”') || !obsSec.includes('This is my own observation, not a study.') || !obsSec.includes('The observation was made on Czech-language search queries on one day. It is not a rule for other sites.')) e('observation block');
@@ -71,7 +67,7 @@ const czk = [...body.matchAll(/(?<![\d.])[\d,]+ CZK/g)].map((m) => m[0]);
 if (czk.some((x) => !['2,000 CZK', '3,000 CZK', '50,000 CZK', '15,000 CZK'].includes(x))) e(`CZK amounts: ${czk}`);
 // links: English pages only, no articles, no Brno / other industries
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
-const okLinks = ['/en/about/', '/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/contact/', '/en/case-studies/seo-translation-agency-half-year/'];
+const okLinks = ['/en/about/', '/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/contact/'];
 if (links.some((l) => !okLinks.includes(l))) e(`links: ${links.filter((l) => !okLinks.includes(l))}`);
 if (/Related articles|post-card|Brno|Pardubice/.test(main)) e('no article cards, no Brno / other-city links');
 if (/[ěščřžýáíéúůďťň]/.test(body.replace(/“účetní kancelář Praha”/g, ''))) e('Czech letters outside the quoted query');

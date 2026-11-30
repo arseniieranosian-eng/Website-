@@ -1,5 +1,5 @@
 // English version of the niche landing page /seo-pro-ucetni-kancelare-praha/ (brief of 28.11.2026): accounting firms in Prague, for the English-speaking owner / partner. Structure and facts follow the Czech page (NicheAccountingCsPage + data/niche-accounting-cs.ts):
-// the blocks the Czech page renders (cooperation table, price, honest experience block with the translation-agency case, the 16-site observation of 25. 10. 2026, fit, FAQ, closing block) are translated from it; the data blocks of the Czech file that the page
+// the blocks the Czech page renders (cooperation table, price, the 16-site observation of 25. 10. 2026, fit, FAQ, closing block) are translated from it; the data blocks of the Czech file that the page
 // does NOT render (query table, "why no enquiries", "what a site needs", GEO/AEO block) and the 7 article cards are not carried over. Brief texts are verbatim, except where the Czech page differs in a fact: FAQ 5 (audit scope) and FAQ 6 (capacity) follow cs.
 // No Czech page or article is linked; no claims about English-language demand (no Search Console data). Capacity status "free" as of 28 November 2026 is the author's decision (the Czech page keeps 31. 10. 2026). Dates are placeholders: the author sets the real ones at publication.
 export const NICHE_ACCOUNTING_EN_PUBLISHED = '2026-11-28';
@@ -60,11 +60,6 @@ export const NICHE_ACCOUNTING_EN = {
   "price": {
     "title": "How much does it cost?",
     "answer": "A consultation costs 2,000 CZK per hour (approx. €80), or 3,000 CZK (approx. €120) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050). Full SEO starts at 15,000 CZK per month (approx. €610). The audit is free. I am not a VAT payer, so the prices are final. EUR amounts are approximate, at the CNB rate of 27 November 2026 (24.435 CZK per EUR)."
-  },
-  "exp": {
-    "title": "What experience do I have in this field?",
-    "answer": "I have a case study from another industry, a translation agency: enquiries from forms grew by 65–70 % month after month for three months in a row (March to September 2026). A different industry means different results, so for accounting firms these numbers promise nothing. The case study shows how the work goes, not a result for your industry.",
-    "link": "Read the case study"
   },
   "obs": {
     "title": "What did I find on the websites of accounting firms?",

@@ -28,8 +28,6 @@ const raw = {
   updatedLabel: 'Aktualizováno',
 
   // line under the H1 (rule B): the translation-agency case only; Brno is not mentioned here
-  proof: 'U překladatelské agentury: poptávky z formulářů +65–70 % měsíc po měsíci tři měsíce po sobě (březen–září 2026).',
-  proofLink: 'případová studie',
   lead: SUMMARIES['/seo-pro-ucetni-kancelare-brno/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
   heroAudit: 'Požádat o bezplatný audit',
   heroConsulting: 'Konzultace',
@@ -40,9 +38,6 @@ const raw = {
   priceTitle: 'Kolik to stojí a jak začít?',
   priceAnswer: priceAnswerCs('accounting'),
 
-  expTitle: 'Jaké mám zkušenosti s tímto oborem?',
-  expAnswer: 'Pracoval jsem v jiných oborech, například pro překladatelskou agenturu, jejíž výsledky uvádím výše. Z účetních kanceláří mám vlastní pozorování jejich webů, jedno z nich uvádím níže. Výsledky z jiného oboru nepřenáším na váš web, ukazují jen postup práce, který lze použít i u účetních kanceláří.',
-  expLink: 'Přečíst případovou studii překladatelské agentury',
 
   obsTitle: 'Co jsem zjistil na webech brněnských účetních kanceláří?',
   obsAnswer: 'K 25. 10. 2026 jsem si prohlédl 10 webů účetních kanceláří v Brně. U všech deseti byly často kladené otázky nedostatečné, devět z deseti nemělo blog a u všech deseti nebyla struktura nadpisů vhodná pro AI vyhledávání. Je to můj pozorovací vzorek, ne průzkum trhu. Názvy webů neuvádím.',

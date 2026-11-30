@@ -45,8 +45,6 @@ const raw = {
   priceTitle: 'Kolik to stojí?',
   priceAnswer: priceAnswerCs('dental'),
 
-  expTitle: 'Jaké mám zkušenosti v oboru zubní péče?',
-  expAnswer: 'Pracoval jsem v jiných oborech, například pro překladatelskou agenturu, jejíž výsledky uvádím výše. Ze zubních ordinací mám vlastní pozorování jejich webů, uvádím je níže. Nevydávám je za výsledek své práce.',
 
   // brief of 15.11.2026: the observation of 15.11.2026 (30 results of Google and 30 of Seznam for "stomatologie v Praze"); the numbers are those of the article /blog/slabe-seo-konkurence-zubni-ordinace/.
   // No "Domněnkou", no weak-competition sentence, no audit / Start line, no link to the article inside the block (rule F: only in "Další články").

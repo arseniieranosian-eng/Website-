@@ -42,7 +42,7 @@ if ((main.match(/<h1[ >]/g) || []).length !== 1 || txt((main.match(/<h1[^>]*>([\
 const hs = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
 const ZL = /ZNAMYLEKAR_PUBLISHED = true/.test(readFileSync('src/data/niche-dental-cs.ts', 'utf8')); // block of the brief of 05.11.2026 (blocked until S1–S3)
 const ZL_H2 = 'Co je objednání přes ZnamyLekar.cz a proč ho u ordinace řeším?';
-const SECTIONS0 = ['Jak probíhá spolupráce?', 'Kolik to stojí?', 'Jaké mám zkušenosti v oboru zubní péče?', 'Co vidím na webech zubních ordinací v Praze?', 'Co pro zubní ordinaci konkrétně dělám?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
+const SECTIONS0 = ['Jak probíhá spolupráce?', 'Kolik to stojí?', 'Co vidím na webech zubních ordinací v Praze?', 'Co pro zubní ordinaci konkrétně dělám?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
 const SECTIONS = ZL ? SECTIONS0.flatMap((x) => x === 'Pro koho SEO dává smysl a pro koho ne?' ? [ZL_H2, x] : [x]) : SECTIONS0;
 if (JSON.stringify(hs) !== JSON.stringify(SECTIONS)) e(`section order (D2 not published yet): ${JSON.stringify(hs)}`);
 // line under the H1 exactly, then the summary box, both before the first H2

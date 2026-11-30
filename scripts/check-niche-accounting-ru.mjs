@@ -10,8 +10,8 @@ const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
 const H1 = 'SEO и GEO/AEO для бухгалтерских компаний в Праге: заявки из Google и ИИ';
 const TITLE = 'SEO для бухгалтерских компаний | Eranosian';
 const DESC = 'Делаю SEO и GEO/AEO для бухгалтерских компаний в Праге: сайт, страницы услуг, FAQ. Закажите бесплатный технический аудит.';
-const SECTIONS = [H1, 'Как выглядит сотрудничество?', 'Сколько это стоит?', 'Какой у меня опыт в этой нише?', 'Что я увидел на сайтах бухгалтерских компаний?', 'Для кого SEO имеет смысл, а для кого нет?', 'Частые вопросы', 'Хотите узнать, какие технические ошибки есть на вашем сайте?'];
-const LINKS = ['/ru/besplatnyj-audit/', '/ru/konsultacii/', '/ru/start-3-mesyaca/', '/ru/full-seo/', '/ru/karty/', '/ru/kejsy/seo-perevodcheskoe-agentstvo-polgoda/', '/ru/obo-mne/'];
+const SECTIONS = [H1, 'Как выглядит сотрудничество?', 'Сколько это стоит?', 'Что я увидел на сайтах бухгалтерских компаний?', 'Для кого SEO имеет смысл, а для кого нет?', 'Частые вопросы', 'Хотите узнать, какие технические ошибки есть на вашем сайте?'];
+const LINKS = ['/ru/besplatnyj-audit/', '/ru/konsultacii/', '/ru/start-3-mesyaca/', '/ru/full-seo/', '/ru/karty/', '/ru/obo-mne/'];
 const FORBIDDEN = ['гарантирую', 'гарантированно', 'топ-1', 'первое место', 'быстро', 'бухгалтерия', 'контор', 'SEO агентств', 'ИП', ' ×8', ' ×24', 'втрое', 'ztrojn', 'нет собственных', 'кейсов у меня пока'];
 
 const dec = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -49,7 +49,7 @@ const lead = txt((main.match(/<div class="summary-box"><p class="lead">([\s\S]*?
 if (lead !== SUM[URL_PATH]) e('summary block text');
 if (wc(lead) < 6 || wc(lead) > 60 || /\d/.test(lead.replace(/24/g, '').replace(/\d[\d\s]*Kč/g, ''))) e(`summary block: ${wc(lead)} words`);
 // answers
-for (const hd of SECTIONS.slice(1, 6)) {
+for (const hd of SECTIONS.slice(1, 5)) {
   const m = h.match(new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">([\\s\\S]*?)</p>`));
   if (!m) { e(`answer-first: ${hd}`); continue; }
   const n = wc(txt(m[1]));
@@ -58,10 +58,11 @@ for (const hd of SECTIONS.slice(1, 6)) {
 const steps = [...(main.match(/Как выглядит сотрудничество\?[\s\S]*?<\/table>/) || [''])[0].matchAll(/<tr>/g)].length;
 if (steps !== 6) e('steps table: header + 5 rows');
 // parity of the facts with the Czech page
-const par = [['16', '16'], ['14 из 16', '14 z nich'], ['5 сайтов', '5 webů'], ['65–70 %', '65–70 %'], ['31.10.2026', '31. 10. 2026'], ['24 часов', '24 hodin'], ['три', 'tři'], ['2 000 Kč', '2 000 Kč'], ['3 000 Kč', '3 000 Kč'], ['50 000 Kč', '50 000 Kč'], ['15 000 Kč', '15 000 Kč'], ['25.10.2026', '25. 10. 2026']];
+const par = [['16', '16'], ['14 из 16', '14 z nich'], ['5 сайтов', '5 webů'], ['31.10.2026', '31. 10. 2026'], ['24 часов', '24 hodin'], ['три', 'tři'], ['2 000 Kč', '2 000 Kč'], ['3 000 Kč', '3 000 Kč'], ['50 000 Kč', '50 000 Kč'], ['15 000 Kč', '15 000 Kč'], ['25.10.2026', '25. 10. 2026']];
 for (const [r, c] of par) if (!mainTxt.includes(r) || !mainC.includes(c)) e(`parity: "${r}" (ru) and "${c}" (cs)`);
 if (!mainTxt.includes('Статус для ниши бухгалтерии на 31.10.2026: свободно.') || /\d из 3/.test(mainTxt)) e('capacity status: dated, no counter');
-if (!mainTxt.includes('март–сентябрь 2026')) e('translation case period');
+// 30.11.2026 (the author): no experience block, no case of another industry on this page
+if (/Какой у меня опыт|65–70 %|март–сентябрь 2026/.test(mainTxt)) e('no experience block and no case of another industry');
 // JSON-LD
 const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const by = (t) => ld.filter((n) => n['@type'] === t);

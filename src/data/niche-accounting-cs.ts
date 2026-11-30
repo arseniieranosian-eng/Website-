@@ -84,9 +84,6 @@ const raw = {
   priceTitle: 'Kolik to stojí?',
   priceAnswer: PRICES_TEXT,
 
-  expTitle: 'Jaké mám zkušenosti s tímto oborem?',
-  expAnswer: 'Mám případovou studii z jiného oboru, překladatelské agentury: poptávky z formulářů rostly o 65–70 % měsíc po měsíci tři měsíce po sobě (březen až září 2026). Jiný obor znamená i jiné výsledky, proto pro účetní kanceláře tato čísla nic neslibují. Případová studie ukazuje postup práce, ne výsledek pro váš obor.',
-  expLink: 'Přečíst případovou studii překladatelské agentury',
 
   obsTitle: 'Co jsem zjistil na webech účetních kanceláří?',
   obsAnswer: 'K 25. 10. 2026 jsem si na dotaz „účetní kancelář Praha“ prohlédl 16 webů účetních kanceláří. U 14 z nich chybí blog. U všech 16 je FAQ nedostatečné, chybí strukturovaná data a web je málo připravený na AI: menu a nadpisy tomu neodpovídají.',

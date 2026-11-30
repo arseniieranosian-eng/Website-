@@ -27,7 +27,7 @@ const obsH2 = 'Co vidím na webech zubních ordinací v Brně?';
 // blocks 4 and 5 (brief v3): order, numbers, measured lengths, no names / links inside
 const serpH2 = 'Co ukazuje vyhledávání pro dotaz „stomatologie v Brně“?';
 const h2s = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-const order = ['Jaké mám zkušenosti v oboru zubní péče?', obsH2, serpH2, 'Na co si dát pozor, když má ordinace sídlo nebo pobočku v Brně?'];
+const order = [obsH2, serpH2, 'Na co si dát pozor, když má ordinace sídlo nebo pobočku v Brně?'];
 if (order.map((x) => h2s.indexOf(x)).some((x, i, a) => x < 0 || (i && x !== a[i - 1] + 1))) e(`H2 order of blocks 3-6: ${h2s}`);
 const sec = (h) => (main.match(new RegExp('<h2[^>]*>' + h.replace(/[?.]/g, '\\$&') + '</h2>[\\s\\S]*?</section>')) || [''])[0];
 const s1 = sec(obsH2), s2 = sec(serpH2);
@@ -51,8 +51,8 @@ const bad = h2.filter((x) => !x.endsWith('?') && x !== 'Časté otázky' && x !=
 if (bad.length) e(`H2 not a question: ${bad}`);
 if (!h2.includes('Na co si dát pozor, když má ordinace sídlo nebo pobočku v Brně?')) e('H2 3.6');
 const answers = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]).split(' ').length);
-// the Prague text "Jaké mám zkušenosti…" (copied, brief 3.4) has 30 words: reported to the author, not changed here
-if (answers.some((n, i) => (n < 40 || n > 60) && i !== 2)) e(`direct answers outside 40-60: ${answers}`);
+// 30.11.2026 (the author): the experience block (30 words) is gone: no exception left
+if (answers.some((n) => n < 40 || n > 60)) e(`direct answers outside 40-60: ${answers}`);
 const brno = inl((main.match(/Na co si dát pozor[\s\S]*?<p class="answer">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (brno.split(' ').length !== 49 || !brno.endsWith('schvaluje lékař ordinace.')) e(`3.6: ${brno.split(' ').length} words`);
 const faq = [...main.matchAll(/<h3>((?:(?!<h3>)[\s\S])*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [inl(m[1]), inl(m[2])]);
