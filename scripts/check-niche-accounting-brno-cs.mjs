@@ -76,5 +76,7 @@ const related = (main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0];
 if ([...related.matchAll(/href="(\/blog\/[^"]+)"/g)].length !== 7) e('Další články: seven cards');
 for (const f of ['dist/seo-pro-ucetni-kancelare-praha/index.html']) if (!readFileSync(f, 'utf8').includes(URL_PATH)) e('link from the Prague page to Brno ("Další města")');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
+// 30.11.2026: the consultation line under the byline (the author's wording), as on the Prague page
+if (!/Odborná konzultace: Informace o potřebách klientů účetních kanceláří a specifikách oboru byly doplněny na základě konzultace se společností <a href="https:\/\/isvik\.cz\/" target="_blank" rel="noopener">ISVIK Business Consulting \(isvik\.cz\)<\/a>, která poskytuje účetní služby v České republice\. Datum konzultace: 30\. 11\. 2026\./.test(main.slice(0, main.indexOf('summary-box') + 1) || mainTxt)) errors.push('consultation line under the byline');
 if (errors.length) { console.error('✗ check-niche-accounting-brno-cs:\n  - ' + errors.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-niche-accounting-brno-cs: ok (${words(mainTxt)} words)`);

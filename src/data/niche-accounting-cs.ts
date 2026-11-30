@@ -22,7 +22,7 @@ const raw = {
   lang: 'cs' as const,
   published: NICHE_ACCOUNTING_PUBLISHED,
   // Consultation with a working accounting firm (the author's statement of 30.11.2026), shown under the byline as on the real-estate pages. Only "consulted" is claimed (not "checked"); no sentence about reward / commercial cooperation until the author confirms it.
-  reviewer: { before: 'Obsah konzultovala', name: 'ISVIK Business Consulting', after: ', firma poskytující účetní služby.', href: 'https://isvik.cz/' },
+  reviewer: { before: 'Odborná konzultace: Informace o potřebách klientů účetních kanceláří a specifikách oboru byly doplněny na základě konzultace se společností', name: 'ISVIK Business Consulting (isvik.cz)', after: ', která poskytuje účetní služby v České republice. Datum konzultace: 30. 11. 2026.', href: 'https://isvik.cz/' },
   authorLabel: 'Autor',
   authorName: 'Arsenii Eranosian',
   updatedLabel: 'Aktualizováno',
