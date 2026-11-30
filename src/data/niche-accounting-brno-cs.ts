@@ -7,6 +7,7 @@ import { OBS_NOTE } from './niche-obs-note';
 import SUMMARIES from './niche-summaries.json';
 import { walk } from '../lib/cs-typo';
 import { priceAnswerCs, priceFaqCs } from './niche-prices';
+import { NICHE_ACCOUNTING_CS } from './niche-accounting-cs';
 
 export const NICHE_ACCOUNTING_BRNO_PUBLISHED = '2026-10-31';
 // Capacity status of the niche (the same status as on the Prague page; update on both pages together, and the date on the day of publication [?]6).
@@ -33,6 +34,10 @@ const raw = {
   lead: SUMMARIES['/seo-pro-ucetni-kancelare-brno/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
   heroAudit: 'Požádat o bezplatný audit',
   heroConsulting: 'Konzultace',
+
+  // The remark of the consulted accounting firm about warm clients (30.11.2026): the city does not matter, so the text is the one of the Prague page (one source: niche-accounting-cs.ts).
+  warmTitle: NICHE_ACCOUNTING_CS.warmTitle,
+  warmAnswer: NICHE_ACCOUNTING_CS.warmAnswer,
 
   coopTitle: 'Jak spolupráce vypadá?',
   coopAnswer: 'Spolupráce začíná bezplatným auditem technických chyb webu: indexace, duplicity a další technické věci. Pošlu vám jeho prezentaci do 24 hodin, bez hovoru a bez závazku. Potom se můžete rozhodnout pro placenou konzultaci, balíček Start, nebo Full SEO. Po auditu se nemusíte rozhodnout pro nic.',

@@ -38,7 +38,7 @@ if (alts.some((a) => !['cs', 'cs-CZ', 'x-default'].includes(a))) e(`hreflang: ${
 if ((main.match(/<h1[ >]/g) || []).length !== 1 || txt((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]) !== H1) e('H1');
 const hs = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
 const B2 = hs.find((x) => /^Co ukazuje vyhledávání/.test(x));
-const SECTIONS = ['Jak spolupráce vypadá?', 'Kolik to stojí a jak začít?', 'Co jsem zjistil na webech brněnských účetních kanceláří?', B2 ?? 'Co ukazuje vyhledávání pro účetní kanceláře v Brně?', 'Na co si dát pozor, když má účetní kancelář sídlo nebo pobočku v Brně?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
+const SECTIONS = ['Čím se klienti z vyhledávání liší od klientů z reklamy?', 'Jak spolupráce vypadá?', 'Kolik to stojí a jak začít?', 'Co jsem zjistil na webech brněnských účetních kanceláří?', B2 ?? 'Co ukazuje vyhledávání pro účetní kanceláře v Brně?', 'Na co si dát pozor, když má účetní kancelář sídlo nebo pobočku v Brně?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
 if (!B2) e('B2 (search check for "účetní kancelář Brno") is missing: the page must not be published without it');
 if (JSON.stringify(hs) !== JSON.stringify(SECTIONS)) e(`section order: ${JSON.stringify(hs)}`);
 // direct answers 40–60 words
