@@ -1,6 +1,6 @@
 // Check of /en/seo-for-accounting-firms-prague/ (brief of 28.11.2026): meta (Title 46, Description 120, H1 76), byline /en/about/ + Published / Updated, intro 72 words, sections in the order of the brief (for you, cooperation + table of 5 steps, price,
 // the 16-site observation of 25. 10. 2026 on Czech queries, fit, FAQ, closing block), no article cards, no Brno / other-industry links, prices 2,000 / 3,000 / 50,000 / 15,000 CZK with the rate note once,
-// 9 FAQ (57/49/48/52/57/57/47/54/42), the status "free" as of 28 November 2026 in FAQ 6, FAQPage 1:1 (euro estimates removed by the site rule), no forbidden JSON-LD types, English links only, hreflang cs / en / ru / x-default, linked from the English menu and the home block.
+// 9 FAQ (57/49/48/52/57/57/48/54/42), the status "free" as of 28 November 2026 in FAQ 6, FAQPage 1:1 (euro estimates removed by the site rule), no forbidden JSON-LD types, English links only, hreflang cs / en / ru / x-default, linked from the English menu and the home block.
 import { readFileSync } from 'node:fs';
 const errs = []; const e = (m) => errs.push(m);
 const P = 'dist/en/seo-for-accounting-firms-prague/index.html';
@@ -43,7 +43,7 @@ if (!obsSec.includes('As of 25 October 2026') || !obsSec.includes('16 accounting
 if ((obsSec.match(/<li>/g) || []).length !== 5 || !obsSec.includes('14 of the 16 websites have no blog.')) e('observation list (5 items)');
 // FAQ
 const faq = [...(main.match(/Frequently asked questions<\/h2>[\s\S]*?<\/section>/) || [''])[0].matchAll(/<h3>((?:(?!<h3>)[\s\S])*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [inl(m[1]), inl(m[2])]);
-if (faq.length !== 9 || faq.map(([, a]) => w(a)).join() !== '57,49,48,52,57,57,47,54,42' || faq.some(([q, a]) => !q.endsWith('?') || w(a) < 40 || w(a) > 60)) e(`FAQ: ${faq.map(([, a]) => w(a))}`);
+if (faq.length !== 9 || faq.map(([, a]) => w(a)).join() !== '57,49,48,52,57,57,48,54,42' || faq.some(([q, a]) => !q.endsWith('?') || w(a) < 40 || w(a) > 60)) e(`FAQ: ${faq.map(([, a]) => w(a))}`);
 if (!faq[5] || !faq[5][1].includes('Status for accounting firms as of 28 November 2026: free.') || (main.match(/Status for accounting firms as of 28 November 2026: free\./g) || []).length !== 1) e('capacity status "free" as of 28 November 2026 (once, in FAQ 6)');
 if (!faq[4] || faq[4][1].includes('several language versions')) e('FAQ 5 follows the Czech page (no language-version sentence)');
 if (!faq[8] || !faq[8][1].includes('I do not give tax or legal advice.')) e('FAQ 9');

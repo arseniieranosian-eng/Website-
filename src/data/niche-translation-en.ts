@@ -6,7 +6,7 @@ import { CASE_LINE } from './case-summary';
 
 // Placeholders: the author sets the real dates at publication (the status date below is the author's decision of 28.11.2026).
 export const NICHE_TRANSLATION_EN_PUBLISHED = '2026-11-28';
-export const NICHE_TRANSLATION_EN_UPDATED = '2026-11-28';
+export const NICHE_TRANSLATION_EN_UPDATED = '2026-11-30';
 export const NICHE_TRANSLATION_EN_STATUS_DATE = '28 November 2026';
 
 export const NICHE_TRANSLATION_EN = {
@@ -82,7 +82,7 @@ export const NICHE_TRANSLATION_EN = {
     { q: 'What does SEO look like for an agency with branches in several cities?', a: 'Each city has its own local page on the website and its own profile on Google Maps and Mapy.com, with the same name, address and phone number as on the page. The Prague profile describes only the Prague office. Branches are therefore set up separately, each with its own page and profile.' },
     { q: 'What does the free audit do for a website with several language versions?', a: 'It checks whether each language version is indexed and whether Google takes the versions for duplicates of each other, as well as the usual technical errors. It does not cover keywords, competition, maps, AI visibility, speed or the mobile version. The result is a short presentation within 24 hours.' },
     { q: 'How many firms from one industry do you work with at a time?', a: 'No more than three firms from one industry at the same time. Whether there is room in the translation agency industry is stated on this page with a date, and it is the status as of that day only. Write to me if you want to check it before ordering the audit.' },
-    { q: 'Can we work in English, and can we meet in Prague?', a: 'Yes to both. I work in English, Czech and Russian, so we can agree on everything in English. I am based in Prague, so a meeting in Prague is possible, and consultations can also be held online by video from anywhere, whatever the location of your agency.' },
+    { q: 'Can we work in English, and can we meet in Prague?', a: 'Yes to both. I work in English, Czech, Russian and Ukrainian, so we can agree on everything in English. I am based in Prague, so a meeting in Prague is possible, and consultations can also be held online by video from anywhere, whatever the location of your agency.' },
     { q: 'Should a Prague agency target Czech or English searches?', a: 'That depends on who your clients are and how they search, and I do not assume it in advance. The free audit shows how the language versions of your site are set up. Keyword and demand analysis is not part of the audit; it belongs to the paid consultation and to the 3-month start.' },
   ],
 

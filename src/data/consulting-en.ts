@@ -10,7 +10,7 @@ import { FULLSEO_MONTHLY } from './fullseo-shared';
 
 interface Include { text: string; link?: { part: string; page: 'geo' }; catalog?: string }
 
-const languages = 'The consultation is held in Czech, English and Russian. I can work with Ukrainian content. I also handle multilingual SEO and hreflang when needed.';
+const languages = 'The consultation is held in Czech, English, Russian and Ukrainian. I also handle multilingual SEO and hreflang when needed.';
 
 export const CONSULTING_EN = {
   lang: 'en' as const,
@@ -51,7 +51,7 @@ export const CONSULTING_EN = {
     'For companies before a website redesign: what to keep and what to watch out for.',
     'For companies before a website migration: how not to lose rankings and traffic.',
     'For those who first want to understand what to do and only then decide whether to order SEO.',
-    'For international companies: the consultation is held in Czech, English or Russian.',
+    'For international companies: the consultation is held in Czech, English, Russian or Ukrainian.',
   ],
 
   includesTitle: 'What is included in an SEO consultation?',

@@ -50,7 +50,7 @@ const cards = [...(main.match(/Which formats of cooperation are there\?<\/h2>[\s
 if (JSON.stringify(cards) !== JSON.stringify([['/en/consulting/', 'Consulting', 'from 2,000 CZK (approx. €80)'], ['/en/3-month-start/', '3-month start', '50,000 CZK (approx. €2,050)'], ['/en/full-seo/', 'Full SEO for a year', 'from 15,000 CZK per month (approx. €610)'], ['/en/maps/', 'Maps (Google + Mapy.com)', 'priced separately']]) || !main.includes('I cannot guarantee time or result.')) e(`format cards: ${JSON.stringify(cards)}`);
 if (!/href="\/en\/reviews\/">Client reviews<\/a>/.test(main)) e('reviews link');
 const faq = [...(main.match(/Frequently asked questions<\/h2>[\s\S]*?<\/section>/) || [''])[0].matchAll(/<h3>((?:(?!<h3>)[\s\S])*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [inl(m[1]), inl(m[2])]);
-if (faq.length !== 9 || faq.map(([, a]) => w(a)).join() !== '48,49,54,54,52,49,52,47,54') e(`FAQ: ${faq.map(([, a]) => w(a))}`);
+if (faq.length !== 9 || faq.map(([, a]) => w(a)).join() !== '48,49,54,54,52,49,52,48,54') e(`FAQ: ${faq.map(([, a]) => w(a))}`);
 if (!main.includes('I am an SEO specialist, so my assessment may be biased.') || !/href="\/en\/free-audit\/\?niche=translation-agencies" data-cta="final">Get a free audit<\/a>[\s\S]*href="\/en\/contact\/">Write to me<\/a>/.test(main)) e('K5 + final CTA buttons');
 let ld = []; for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { const g = JSON.parse(m[1]); ld = ld.concat(g['@graph'] || [g]); }
 const types = ld.map((x) => x['@type']);

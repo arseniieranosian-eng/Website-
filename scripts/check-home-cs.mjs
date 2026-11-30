@@ -85,7 +85,7 @@ if ([...main.matchAll(/<cite><a href="\/o-mne\/">Arsenii Eranosian<\/a><span>SEO
 const FAQ = [['Jak probíhá bezplatný audit?', 'Pošlete adresu webu'], ['Kolik stojí SEO služby?', 'Audit je zdarma. Konzultace stojí od 2 000 Kč, SEO start 50 000 Kč za 3 měsíce a Full SEO od 15 000 Kč měsíčně.'], ['Za jak dlouho přijdou první výsledky?', 'Čas ani výsledek nelze zaručit, protože záleží na stavu webu'], ['Pracujete i mimo Prahu?', 'Ano. Pracuji převážně na dálku'], ['Čím se liší SEO a GEO/AEO?', 'SEO míří na pozice v Googlu a Seznamu'], ['Co když nevím, kterou službu potřebuji?', 'Začněte bezplatným auditem nebo konzultací']];
 for (const [q, a] of FAQ) if (!mainTxt.includes(q) || !mainTxt.includes(a)) e(`FAQ: ${q}`);
 // About, CTA, date
-if (!mainTxt.includes('Pracuji osobně, česky, anglicky a rusky.')) e('about answer');
+if (!mainTxt.includes('Pracuji osobně, česky, anglicky, rusky a ukrajinsky.')) e('about answer');
 if (!mainTxt.includes('Bezplatný audit ukáže technické chyby vašeho webu.')) e('final CTA text');
 const date = h.match(/Aktualizováno: <time datetime="([^"]+)">([^<]+)<\/time>/);
 

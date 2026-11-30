@@ -33,7 +33,7 @@ const raw = {
     'Stránky technologií a možností firmy s jasnou cestou k poptávce a FAQ.',
     'Příprava na GEO/AEO.',
   ],
-  doLang: 'U jazykových verzí webu pracuji s češtinou, angličtinou, ruštinou a ukrajinštinou: řeším jejich indexaci a strukturu. Ukrajinsky nemluvím, rozumím jí, a texty v ukrajinštině nepíšu. Texty píšu česky, anglicky a rusky.',
+  doLang: 'U jazykových verzí webu pracuji s češtinou, angličtinou, ruštinou a ukrajinštinou: řeším jejich indexaci a strukturu. Texty píšu česky, anglicky, rusky a ukrajinsky.',
   doGeoLead: 'GEO/AEO je součástí každé služby, popisuji ho na stránce',
   doGeoLink: 'SEO a GEO/AEO',
 

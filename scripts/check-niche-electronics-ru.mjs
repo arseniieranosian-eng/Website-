@@ -62,7 +62,7 @@ if (!mainTxt.includes('12.11.2026 я просмотрел 30 результат�
 if (lists(/Проблема и что я предлагаю:[\s\S]*?<ul class="checks">([\s\S]*?)<\/ul>/) !== 3) e('problem → offer: 3 (structured data is one sentence after the list, brief of 13.11.2026)');
 const rows = [...main.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
 if (rows.length !== 5 || rows[0].join('|') !== 'Входит|Не входит') e('audit table: header + 4 rows');
-if (!mainTxt.includes('Говорю на чешском, английском и русском; могу работать с сайтами на украинском, польском и словацком.')) e('languages line');
+if (!mainTxt.includes('Говорю на чешском, английском, русском и украинском; могу работать с сайтами на польском и словацком.')) e('languages line');
 if (!mainTxt.includes('Профили магазина на Google Картах, Mapy.com и Firmy.cz входят в пакеты Start и Full SEO')) e('maps block with Firmy.cz');
 // Prices = the live RU service pages (single sources)
 const pg = (f) => txt(readFileSync(f, 'utf8'));

@@ -37,6 +37,6 @@ export const FAQ_PAGE_EN_GROUPS: FaqPageGroup[] = [
   ] },
   { id: 'pro-koho', title: 'Who and where do I work with?', items: [
     { q: 'Do you work with businesses outside Prague?', a: 'Yes. I am based in Prague, but most of the work is online, with clients across Czechia and abroad. If you prefer to meet in person, we can arrange a meeting in Prague. Consultations can also be held online by video from anywhere, so the location of your business is not a limit.' },
-    { q: 'Which languages do you work in?', a: 'I work in Czech, English and Russian for consultations and for the work itself. I also handle Ukrainian content, including multilingual websites and hreflang setup. You can write to me in any of the first three languages, whichever is most comfortable for you.' },
+    { q: 'Which languages do you work in?', a: 'I work in Czech, English, Russian and Ukrainian for consultations and for the work itself. I also handle multilingual websites, including their structure and hreflang setup. You can write to me in any of these four languages, whichever is most comfortable for you.' },
   ] },
 ];

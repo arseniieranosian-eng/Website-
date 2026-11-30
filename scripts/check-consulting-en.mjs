@@ -76,7 +76,7 @@ if (ht) e('no HowTo on the English page');
 if (sv.provider['@id'] !== by('Person')['@id']) e('provider must reference Person');
 const rel = (sv.isRelatedTo ?? []).map((r) => r['@id']);
 for (const p of ['/en/3-month-start/', '/en/full-seo/']) if (!rel.includes(`${BASE}${p}#service`)) e(`isRelatedTo ${p}`);
-for (const [hd, ans] of [['How much does an SEO consultation cost?', 'An SEO consultation costs 2,000 CZK'], ['In which languages is the consultation held?', 'The consultation is held in Czech, English and Russian']]) {
+for (const [hd, ans] of [['How much does an SEO consultation cost?', 'An SEO consultation costs 2,000 CZK'], ['In which languages is the consultation held?', 'The consultation is held in Czech, English, Russian and Ukrainian']]) {
   if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">${ans}`).test(h)) e(`answer-first: ${hd}`);
 }
 // The shared 50 000 Kč / 15 000 Kč come from one source

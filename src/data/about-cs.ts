@@ -9,7 +9,7 @@ import { SEASON_FORMULA_CS, TYPO_FORMULA_CS, EDU_FORMULA_CS } from './case-summa
 const raw = {
   lang: 'cs' as const,
   updatedLabel: 'Aktualizováno',
-  answer: 'Jsem Arsenii Eranosian, SEO a GEO/AEO specialista v Praze. Pracuji osobně, česky, anglicky a rusky. Začínám od byznys modelu, ne od klíčových slov: SEO beru jako systém, který mění vyhledávání na poptávky. Moje projekty doložím případovými studiemi.',
+  answer: 'Jsem Arsenii Eranosian, SEO a GEO/AEO specialista v Praze. Pracuji osobně, česky, anglicky, rusky a ukrajinsky. Začínám od byznys modelu, ne od klíčových slov: SEO beru jako systém, který mění vyhledávání na poptávky. Moje projekty doložím případovými studiemi.',
   heroAudit: 'Chci bezplatný audit',
   heroContact: 'Napište mi',
   photoAlt: 'Arsenii Eranosian, SEO specialista v Praze',
@@ -67,7 +67,7 @@ const raw = {
   faq: [
     { q: 'Kdo za webem stojí?', a: 'Za webem stojím já, Arsenii Eranosian, SEO a GEO/AEO specialista v Praze. Všechny služby dělám osobně.' },
     { q: 'Pracujete sám?', a: 'Ano. S každým klientem pracuji přímo já, od auditu po reporty; práci dál nepředávám.' },
-    { q: 'V jakých jazycích pracujete?', a: 'Komunikuji česky, anglicky a rusky. Obsah připravuji pro české, anglické, ruské a ukrajinské publikum a adaptuji ho, ne jen překládám.' },
+    { q: 'V jakých jazycích pracujete?', a: 'Komunikuji česky, anglicky, rusky a ukrajinsky. Obsah připravuji pro české, anglické, ruské a ukrajinské publikum a adaptuji ho, ne jen překládám.' },
     { q: 'Jak vypadá první spolupráce?', a: 'Začíná bezplatným auditem technických chyb webu: krátká prezentace do 24 hodin, bez callu a bez závazků. Pak se sami rozhodnete: konzultace, SEO start na 3 měsíce, nebo Full SEO na rok.' },
     { q: 'Jak pracuji s výsledky a čísly?', a: 'U čísel vždy uvádím období a zdroj.' },
   ],

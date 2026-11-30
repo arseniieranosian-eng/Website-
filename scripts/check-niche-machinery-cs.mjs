@@ -52,7 +52,7 @@ if (ols.length !== 1 || [...ols[0][1].matchAll(/<li><span>/g)].length !== 3) e('
 const rows = [...main.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
 if (rows.length !== 5 || rows[0].join('|') !== 'Co obsahuje|Co neobsahuje') e('audit table: header + 4 rows');
 if (([...(main.match(/Co zkontrolovat na webu výrobní firmy:[\s\S]*?<ul class="checks">([\s\S]*?)<\/ul>/) || [, ''])[1].matchAll(/<li>/g)]).length !== 5) e('audit checklist: 5 items');
-if (!mainTxt.includes('pracuji s češtinou, angličtinou, ruštinou a ukrajinštinou: řeším jejich indexaci a strukturu. Ukrajinsky nemluvím, rozumím jí, a texty v ukrajinštině nepíšu. Texty píšu česky, anglicky a rusky.') || /němč|německ|Deutsch/i.test(mainTxt)) e('language versions line');
+if (!mainTxt.includes('pracuji s češtinou, angličtinou, ruštinou a ukrajinštinou: řeším jejich indexaci a strukturu. Texty píšu česky, anglicky, rusky a ukrajinsky.') || /němč|německ|Deutsch/i.test(mainTxt)) e('language versions line');
 // Audit example: links only, findings as on the audit page, no client / domain
 if (!mainTxt.includes('V ukázce je například jedna canonical adresa na neindexovatelné stránce a osm stránek, u kterých canonical vede na jinou adresu.')) e('findings line');
 const audit = txt(readFileSync('dist/audit-zdarma/index.html', 'utf8'));
@@ -68,7 +68,7 @@ if (!ob[2] || JSON.stringify([...ob[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m
 if (/Domněnkou|slabé SEO|slabá konkurence|Mým cílem/i.test(mainTxt)) e('no weak-competition wording');
 if (!/Další články<\/h2>[\s\S]*?<h3>Co jsem zjistil ve výsledcích Googlu a Seznamu pro „CNC obrábění“<\/h3>/.test(main) || mainTxt.indexOf('Další články') < mainTxt.indexOf('Časté otázky') || mainTxt.indexOf('Další články') > mainTxt.indexOf('Další krok')) e('Další články: one card, before the CTA');
 if (!mainTxt.includes('Konzultace 2 000 Kč za hodinu, Full SEO pro strojírenské firmy od 20 000 Kč měsíčně podle rozsahu webu.') || /Konzultace od 2 000/.test(mainTxt)) e('prices in the summary');
-if (!/Aktualizováno: <time datetime="2026-11-16">16\. 11\. 2026<\/time>/.test(h)) e('Aktualizováno 16. 11. 2026');
+if (!/Aktualizováno: <time datetime="2026-11-30">30\. 11\. 2026<\/time>/.test(h)) e("Aktualizováno 30. 11. 2026");
 // Capacity line
 if (!mainTxt.includes('k 16. 11. 2026 je obor strojírenských a výrobních firem volný') || /\d ze 3|max\. ?3/i.test(mainTxt)) e('capacity line, no counter');
 // JSON-LD

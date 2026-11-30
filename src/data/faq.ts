@@ -139,10 +139,10 @@ export const FAQ: FaqItem[] = [
       uk: 'Якими мовами ви працюєте?',
     },
     a: {
-      cs: 'Konzultace i práce probíhají česky, anglicky a rusky. S ukrajinským obsahem umím pracovat. Umím připravit i SEO pro vícejazyčné weby, včetně správného nastavení hreflang.',
-      en: 'Consultations and work are in Czech, English and Russian. I can work with Ukrainian content. I also handle SEO for multilingual websites, including correct hreflang setup.',
-      ru: 'Консультации и работа проходят на чешском, английском и русском. С украинским контентом работать умею. Делаю SEO и для многоязычных сайтов, включая правильную настройку hreflang.',
-      uk: 'Консультації та робота проходять чеською, англійською, російською та українською. З українським контентом працювати вмію. Роблю SEO і для багатомовних сайтів, включно з правильним налаштуванням hreflang.',
+      cs: 'Konzultace i práce probíhají česky, anglicky, rusky a ukrajinsky. Umím připravit i SEO pro vícejazyčné weby, včetně správného nastavení hreflang.',
+      en: 'Consultations and work are in Czech, English, Russian and Ukrainian. I also handle SEO for multilingual websites, including correct hreflang setup.',
+      ru: 'Консультации и работа проходят на чешском, английском, русском и украинском. Делаю SEO и для многоязычных сайтов, включая правильную настройку hreflang.',
+      uk: 'Консультації та робота проходять чеською, англійською, російською та українською. Роблю SEO і для багатомовних сайтів, включно з правильним налаштуванням hreflang.',
     },
   },
 ];

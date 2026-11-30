@@ -1,4 +1,4 @@
-// Check of /en/free-audit/ (brief of 28.11.2026): meta (Title 42, Description 127, H1 51), intro 52 words, badge, 9 H2 in the order of the brief, 6 FAQ (45/46/46/48/43/46) = JSON-LD FAQPage only,
+// Check of /en/free-audit/ (brief of 28.11.2026): meta (Title 42, Description 127, H1 51), intro 53 words, badge, 9 H2 in the order of the brief, 6 FAQ (45/46/46/48/43/46) = JSON-LD FAQPage only,
 // the "not included" table, the quote, 4 steps (no HowTo), the sample video + two examples (local files that exist), the comparison table (price word for word as on /en/consulting/), three "after" cards without prices,
 // the form (website address required, "Free SEO audit" preselected), byline /en/about/, no links to Czech articles / niches, no VideoObject / HowTo / Service / Offer / Review in JSON-LD, hreflang and canonical unchanged.
 import { readFileSync, existsSync } from 'node:fs';
@@ -16,9 +16,9 @@ if (desc !== "Free check of your website's technical errors: indexing, duplicate
 if (h1 !== "A free SEO audit of your website's technical errors" || h1.length !== 51 || title.replace(/ \| Eranosian$/, '') === h1) e(`H1 ${h1.length}`);
 for (const l of ['cs', 'en', 'ru', 'uk', 'x-default']) if (!h.includes(`hreflang="${l}"`)) e(`hreflang ${l}`);
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/en/free-audit/">')) e('canonical');
-if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a> · Updated: <time datetime="2026-11-03">03\.11\.2026<\/time>/.test(h)) e('byline /en/about/ + date unchanged (03.11.2026)');
+if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a> · Updated: <time datetime="2026-11-30">30\.11\.2026<\/time>/.test(h)) e('byline /en/about/ + date 30.11.2026 (language list: Ukrainian added)');
 const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
-if (lead.split(' ').length !== 52 || !lead.startsWith('Send me your website address and within 24 hours') || !lead.endsWith('I work in English, Czech or Russian.')) e(`intro ${lead.split(' ').length}`);
+if (lead.split(' ').length !== 53 || !lead.startsWith('Send me your website address and within 24 hours') || !lead.endsWith('I work in English, Czech, Russian or Ukrainian.')) e(`intro ${lead.split(' ').length}`);
 if (!main.includes('<p class="price-badge">Free · within 24 hours · no call</p>')) e('trust line');
 if (!/On this page/.test(main)) e('table of contents');
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));

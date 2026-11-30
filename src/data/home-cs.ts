@@ -118,7 +118,7 @@ export const HOME_CS = {
   faqMore: 'Všechny dotazy',
 
   aboutTitle: 'Kdo za tím stojí?',
-  aboutAnswer: 'Jsem Arsenii Eranosian, SEO a GEO/AEO specialista v Praze. Pracuji osobně, česky, anglicky a rusky.',
+  aboutAnswer: 'Jsem Arsenii Eranosian, SEO a GEO/AEO specialista v Praze. Pracuji osobně, česky, anglicky, rusky a ukrajinsky.',
   aboutMore: 'Více o mně',
   photoAlt: 'Arsenii Eranosian, SEO specialista v Praze',
 

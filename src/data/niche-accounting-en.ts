@@ -109,7 +109,7 @@ export const NICHE_ACCOUNTING_EN = {
     },
     {
       "q": "Can we work in English, and can we meet in Prague?",
-      "a": "Yes to both. I work in English, Czech and Russian, so we can agree on everything in English. I am based in Prague, so a meeting in Prague is possible, and consultations can also be held online by video from anywhere, whatever the location of your firm."
+      "a": "Yes to both. I work in English, Czech, Russian and Ukrainian, so we can agree on everything in English. I am based in Prague, so a meeting in Prague is possible, and consultations can also be held online by video from anywhere, whatever the location of your firm."
     },
     {
       "q": "Should a Prague accounting firm target Czech or English searches?",
