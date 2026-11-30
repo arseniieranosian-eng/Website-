@@ -1193,19 +1193,19 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     cs: {
       name: 'Děkuji',
       title: 'Děkuji za poptávku | Arsenii Eranosian',
-      description: 'Vaše poptávka byla odeslána. Ozvu se vám do jednoho pracovního dne.',
+      description: 'Vaše poptávka byla odeslána. Ozvu se vám během 15 minut.',
       h1: 'Děkuji, poptávka je odeslaná',
     },
     en: {
       name: 'Thank you',
       title: 'Thank You for Your Enquiry | Arsenii Eranosian',
-      description: 'Your enquiry has been sent. I will get back to you within one business day.',
+      description: 'Your enquiry has been sent. I will get back to you within 15 minutes.',
       h1: 'Thank you, your enquiry has been sent',
     },
     ru: {
       name: 'Спасибо',
       title: 'Спасибо за заявку | Arsenii Eranosian',
-      description: 'Ваша заявка отправлена. Я свяжусь с вами в течение одного рабочего дня.',
+      description: 'Ваша заявка отправлена. Я свяжусь с вами в течение 15 минут.',
       h1: 'Спасибо, заявка отправлена',
     },
   },

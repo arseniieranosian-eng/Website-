@@ -85,7 +85,7 @@ export const META_UK: Partial<Record<PageKey, PageMeta>> = {
   thanks: {
     name: 'Дякую',
     title: 'Дякую за заявку | Arsenii Eranosian',
-    description: 'Вашу заявку надіслано. Я зв’яжуся з вами протягом одного робочого дня.',
+    description: 'Вашу заявку надіслано. Я зв’яжуся з вами протягом 15 хвилин.',
     h1: 'Дякую, заявку надіслано',
   },
   caseKb: {
