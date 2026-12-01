@@ -16,6 +16,7 @@ export const NICHE_ACCOUNTING_RU = {
   lang: 'ru' as const,
   published: NICHE_ACCOUNTING_RU_PUBLISHED,
   authorLabel: 'Автор',
+  reviewer: { before: 'Экспертная консультация: информация о потребностях клиентов бухгалтерских фирм и специфике отрасли дополнена по итогам консультации с компанией', name: 'ISVIK Business Consulting (isvik.cz)', after: ', которая оказывает бухгалтерские услуги в Чешской Республике. Дата консультации: 30.11.2026.', href: 'https://isvik.cz/' },
   authorName: 'Арсений Ераносьян',
   updatedLabel: 'Обновлено',
 

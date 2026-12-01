@@ -19,6 +19,7 @@ if (h1 !== 'SEO and GEO/AEO for accounting firms in Prague: enquiries from Googl
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/en/seo-for-accounting-firms-prague/">') || !h.includes('<html lang="en"')) e('canonical / lang');
 if (!h.includes('<meta property="og:locale" content="en_US">') || !h.includes(`<meta property="og:title" content="${title}">`)) e('og:locale / og:title');
 if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a> · Published: <time datetime="[\d-]+">[\d.]+<\/time> · Updated: <time datetime="[\d-]+">[\d.]+<\/time>/.test(h)) e('byline');
+if (!/Expert consultation: The information about the needs of accounting-firm clients and the specifics of the field was supplemented based on a consultation with <a href="https:\/\/isvik\.cz\/" target="_blank" rel="noopener">ISVIK Business Consulting \(isvik\.cz\)<\/a>, which provides accounting services in the Czech Republic\. Consultation date: 30 November 2026\./.test(main.slice(0, main.indexOf('summary-box') + 1))) e('consultation line under the byline');
 const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (w(lead) !== 72 || !lead.startsWith('I work on SEO and GEO/AEO for accounting firms in Prague:') || !lead.endsWith('Full SEO from 15,000 CZK per month (approx. €610).')) e(`intro ${w(lead)}`);
 if (!/On this page/.test(main)) e('table of contents');
@@ -67,7 +68,7 @@ const czk = [...body.matchAll(/(?<![\d.])[\d,]+ CZK/g)].map((m) => m[0]);
 if (czk.some((x) => !['2,000 CZK', '3,000 CZK', '50,000 CZK', '15,000 CZK'].includes(x))) e(`CZK amounts: ${czk}`);
 // links: English pages only, no articles, no Brno / other industries
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
-const okLinks = ['/en/about/', '/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/contact/'];
+const okLinks = ['https://isvik.cz/', '/en/about/', '/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/contact/'];
 if (links.some((l) => !okLinks.includes(l))) e(`links: ${links.filter((l) => !okLinks.includes(l))}`);
 if (/Related articles|post-card|Brno|Pardubice/.test(main)) e('no article cards, no Brno / other-city links');
 if (/[ěščřžýáíéúůďťň]/.test(body.replace(/“účetní kancelář Praha”/g, ''))) e('Czech letters outside the quoted query');

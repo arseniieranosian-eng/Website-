@@ -3,12 +3,13 @@
 // does NOT render (query table, "why no enquiries", "what a site needs", GEO/AEO block) and the 7 article cards are not carried over. Brief texts are verbatim, except where the Czech page differs in a fact: FAQ 5 (audit scope) and FAQ 6 (capacity) follow cs.
 // No Czech page or article is linked; no claims about English-language demand (no Search Console data). Capacity status "free" as of 28 November 2026 is the author's decision (the Czech page keeps 31. 10. 2026). Dates are placeholders: the author sets the real ones at publication.
 export const NICHE_ACCOUNTING_EN_PUBLISHED = '2026-11-28';
-export const NICHE_ACCOUNTING_EN_UPDATED = '2026-11-30'; // experience block removed on 30.11.2026
+export const NICHE_ACCOUNTING_EN_UPDATED = '2026-12-01'; // consultation line added on 01.12.2026
 export const NICHE_ACCOUNTING_EN_STATUS_DATE = '28 November 2026';
 
 export const NICHE_ACCOUNTING_EN = {
   "lang": "en",
   "authorLabel": "Author",
+  "reviewer": { "before": "Expert consultation: The information about the needs of accounting-firm clients and the specifics of the field was supplemented based on a consultation with", "name": "ISVIK Business Consulting (isvik.cz)", "after": ", which provides accounting services in the Czech Republic. Consultation date: 30 November 2026.", "href": "https://isvik.cz/" },
   "authorName": "Arsenii Eranosian",
   "publishedLabel": "Published",
   "updatedLabel": "Updated",

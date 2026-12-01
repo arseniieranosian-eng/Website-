@@ -83,3 +83,8 @@ if (!hc.includes(`href="${URL_PATH}"`)) e('the Czech page: language switcher lea
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 if (errors.length) { console.error('✗ check-niche-accounting-ru:\n  - ' + errors.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-niche-accounting-ru: ok (${mainTxt.split(/\s+/).length} words)`);
+
+{ // consultation line (01.12.2026), mirror of the Czech page, under the byline
+  const hero = main.slice(0, main.indexOf('summary-box') + 1);
+  if (!/Экспертная консультация: информация о потребностях клиентов бухгалтерских фирм и специфике отрасли дополнена по итогам консультации с компанией <a href="https:\/\/isvik\.cz\/" target="_blank" rel="noopener">ISVIK Business Consulting \(isvik\.cz\)<\/a>, которая оказывает бухгалтерские услуги в Чешской Республике\. Дата консультации: 30\.11\.2026\./.test(hero)) { console.error('✗ check-niche-accounting-ru: consultation line under the byline'); process.exit(1); }
+}
