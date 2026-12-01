@@ -3,6 +3,7 @@ import type { FULLSEO_CS } from '../data/fullseo-cs';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import type { Review } from '../data/reviews';
+import { orderHowTo } from './schema-order';
 import { ids, quotationSchema } from './schema';
 
 // Page-specific JSON-LD for /full-seo/ (cs). The global Person / ProfessionalService / WebSite graph and the
@@ -27,6 +28,7 @@ export function fullSeoCsSchemas(site: URL, C: typeof FULLSEO_CS, opts: { modifi
     }));
 
   return [
+    orderHowTo(url, C),
     quotationSchema(url, id.person, C.quote, lang),
     {
       '@type': 'WebPage',

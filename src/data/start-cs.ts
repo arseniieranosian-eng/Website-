@@ -76,6 +76,18 @@ export const START_CS = {
     after: ` je dlouhodobá, od ${MAPS_MIN_MONTHS} měsíců, s platbou za výsledek.`,
   },
 
+  // Block "Jak si objednat ..." (brief of 01.12.2026): shown before "Jak probíhá ..."; HowTo markup 1:1 with the visible steps (lib/schema-order.ts), id jak-objednat.
+  orderTitle: 'Jak si objednat SEO start na 3 měsíce?',
+  orderIntro: 'Začíná se bezplatným auditem technických chyb, ne platbou. Vyplníte formulář s adresou webu, do 24 hodin dostanete krátkou prezentaci a podle jejích výsledků se domluvíme na pořadí prací a na smlouvě. Hovor ani závazek v prvním kroku nejsou potřeba. Čas ani výsledek nelze zaručit.',
+  orderDescription: 'Začíná se bezplatným auditem technických chyb, ne platbou.',
+  orderLink: 'formulář', // the word in step 1 that links to the form of the page
+  orderSteps: [
+    { name: 'Formulář', text: 'Vyplníte formulář: jméno, e-mail nebo telefon, adresu webu, vyberete SEO start a můžete napsat zprávu.' },
+    { name: 'Audit', text: 'Do 24 hodin dostanete krátkou prezentaci s hlavními technickými chybami.' },
+    { name: 'Smlouva', text: 'Podle výsledků auditu se domluvíme na pořadí prací a uzavřeme smlouvu.' },
+    { name: 'Start', text: 'Po zaplacení 25 000 Kč začíná první měsíc. Dalších 25 000 Kč po dohodě, celkem 50 000 Kč.' },
+  ],
+
   stagesTitle: 'Jak probíhá SEO start?',
   // The same strings are shown in the numbered list and emitted as HowToStep name/text (word for word).
   stages: [

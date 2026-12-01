@@ -107,6 +107,15 @@ import QuoteFigure from '../components/QuoteFigure.astro';
     </div>
   </section>
 
+  <!-- HOW TO ORDER (brief of 01.12.2026): HowTo markup 1:1 with the visible steps -->
+  <section class="section">
+    <div class="container narrow">
+      <h2 id="jak-objednat">{C.orderTitle}</h2>
+      <p class="answer">{C.orderIntro}</p>
+      <ol class="steps steps--row">{C.orderSteps.map((s) => { const [pre, post] = s.text.split(C.orderLink); return <li><span>{post === undefined ? s.text : <>{pre}<a href="#form">{C.orderLink}</a>{post}</>}</span></li>; })}</ol>
+    </div>
+  </section>
+
   <!-- HOW THE WORK GOES -->
   <section class="section">
     <div class="container">

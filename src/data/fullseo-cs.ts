@@ -80,6 +80,18 @@ export const FULLSEO_CS = {
     after: `: od ${MAPS_MIN_MONTHS} měsíců, s platbou za výsledek.`,
   },
 
+  // Block "Jak si objednat ..." (brief of 01.12.2026): shown before "Jak probíhá ..."; HowTo markup 1:1 with the visible steps (lib/schema-order.ts), id jak-objednat.
+  orderTitle: 'Jak si objednat Full SEO na rok?',
+  orderIntro: 'Začíná se bezplatným auditem technických chyb, ne platbou. Vyplníte formulář s adresou webu, do 24 hodin dostanete krátkou prezentaci a podle jejích výsledků se domluvíme na rozsahu prací a na smlouvě na rok. Hovor ani závazek v prvním kroku nejsou potřeba. Čas ani výsledek nelze zaručit.',
+  orderDescription: 'Začíná se bezplatným auditem technických chyb, ne platbou.',
+  orderLink: 'formulář', // the word in step 1 that links to the form of the page
+  orderSteps: [
+    { name: 'Formulář', text: 'Vyplníte formulář: jméno, e-mail nebo telefon, adresu webu, vyberete Full SEO na rok a můžete napsat zprávu.' },
+    { name: 'Audit', text: 'Do 24 hodin dostanete krátkou prezentaci s hlavními technickými chybami.' },
+    { name: 'Smlouva', text: 'Podle výsledků auditu se domluvíme na rozsahu a pořadí prací a uzavřeme smlouvu na rok.' },
+    { name: 'Práce', text: 'Pak začíná práce podle ročního plánu. Každý měsíc se platí předem a každý týden dostanete report.' },
+  ],
+
   stagesTitle: 'Jak probíhá Full SEO na rok?',
   // The same strings are shown in the numbered list and emitted as HowToStep text (word for word).
   stages: [

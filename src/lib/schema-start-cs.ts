@@ -3,6 +3,7 @@ import type { START_CS } from '../data/start-cs';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import type { Review } from '../data/reviews';
+import { orderHowTo } from './schema-order';
 import { ids, quotationSchema } from './schema';
 
 // Page-specific JSON-LD for /start-3-mesice/ (cs). The global Person / ProfessionalService / WebSite graph
@@ -26,6 +27,7 @@ export function startCsSchemas(site: URL, C: typeof START_CS, opts: { modified: 
     }));
 
   return [
+    orderHowTo(url, C),
     quotationSchema(url, id.person, C.quote, lang),
     {
       '@type': 'WebPage',

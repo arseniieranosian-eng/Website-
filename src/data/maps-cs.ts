@@ -99,6 +99,18 @@ export const MAPS_CS = {
     'Prolinkování s ostatními stránkami webu.',
   ],
 
+  // Block "Jak si objednat ..." (brief of 01.12.2026): shown before "Jak probíhá ..."; HowTo markup 1:1 with the visible steps (lib/schema-order.ts), id jak-objednat.
+  orderTitle: 'Jak si objednat mapy (Google a Mapy.com)?',
+  orderIntro: 'Vyplníte formulář s adresou webu a vyberete mapy. Pak se domluvíme na rozsahu práce a podmínkách; minimální doba spolupráce je 4 měsíce. Bezplatný audit mapy nekontroluje, prověřuje jen technické chyby webu, takže mapy se řeší až v placené službě. Čas ani výsledek nelze zaručit.',
+  orderDescription: 'Vyplníte formulář s adresou webu a vyberete mapy.',
+  orderLink: 'formulář', // the word in step 1 that links to the form of the page
+  orderSteps: [
+    { name: 'Formulář', text: 'Vyplníte formulář: jméno, e-mail nebo telefon, adresu webu, vyberete mapy a můžete napsat zprávu.' },
+    { name: 'Domluva', text: 'Domluvíme rozsah práce a podmínky.' },
+    { name: 'Audit profilů', text: 'Začíná audit stávajících profilů a konkurence.' },
+    { name: 'Reporty', text: 'Každý týden dostanete report a sledování pozic v mapách.' },
+  ],
+
   stagesTitle: 'Jak probíhá propagace v mapách?',
   // The same strings are shown in the numbered list and emitted as HowToStep text (word for word).
   stages: [

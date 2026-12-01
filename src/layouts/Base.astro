@@ -62,8 +62,10 @@ const hreflangs = LANGS.filter((l) => alternates[l]).map((l) => ({ l, href: abs(
 const xDefault = alternates[DEFAULT_LANG] ? abs(alternates[DEFAULT_LANG]!) : null;
 const graph = [...baseGraph(site), ...(breadcrumbs ? [breadcrumbSchema(site, breadcrumbs, path)] : []), ...schema.filter(Boolean)];
 // VideoObject markup is not used either (retro-audit P1 A, brief of 09.11.2026; the videos stay on the pages). Quotation and HowTo markup is not used on the site (brief of 03.11.2026, P1.1): the nodes and every reference to them are dropped here, in one place, whatever a page's schema builder emits.
+// Exception (brief of 01.12.2026, decision of the author): the HowTo node of the block "Jak si objednat ..." on three Czech service pages (id ends with #jak-objednat, lib/schema-order.ts) stays; every other HowTo is still dropped.
 const BANNED_TYPES = new Set(['Quotation', 'HowTo', 'VideoObject']);
-const dead = new Set((graph as any[]).filter((n) => BANNED_TYPES.has(n['@type'])).map((n) => n['@id']).filter(Boolean));
+const isBanned = (n: any) => BANNED_TYPES.has(n['@type']) && !(n['@type'] === 'HowTo' && typeof n['@id'] === 'string' && n['@id'].endsWith('#jak-objednat'));
+const dead = new Set((graph as any[]).filter((n) => isBanned(n)).map((n) => n['@id']).filter(Boolean));
 const scrub = (x: any): any => {
   if (Array.isArray(x)) return x.filter((v) => !(v && typeof v === 'object' && Object.keys(v).length === 1 && dead.has(v['@id']))).map(scrub);
   if (x && typeof x === 'object') {
@@ -78,7 +80,7 @@ const scrub = (x: any): any => {
   }
   return x;
 };
-const cleanGraph0 = scrub((graph as any[]).filter((n) => !BANNED_TYPES.has(n['@type'])));
+const cleanGraph0 = scrub((graph as any[]).filter((n) => !isBanned(n)));
 // FAQPage is derived from the visible FAQ of the page (retro-audit P1 B, brief of 09.11.2026): the truth is the visible text. For every question of a FAQPage node the visible question and the visible answer
 // are taken from the rendered body (a question with an answer below it in <h3>/<p>, <summary>/<p> or an answer-first <h2>/<p class="answer">); a question that is not visible on the page is left out;
 // a page without any visible question has no FAQPage. This keeps the markup identical to the page whatever a page's schema builder passes.
