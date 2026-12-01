@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : n.endsWith('.html') ? [p] : []; });
-const BAD = new Set(['Quotation', 'HowTo', 'HowToStep', 'ProfessionalService', 'LocalBusiness', 'MedicalBusiness', 'Dentist', 'Product']);
+const BAD = new Set(['Quotation', 'ProfessionalService', 'LocalBusiness', 'MedicalBusiness', 'Dentist', 'Product']);
 // Exception (brief of 01.12.2026, decision of the author): the HowTo of the block "Jak si objednat ..." on exactly three Czech pages, @id ending #jak-objednat; anywhere else HowTo stays forbidden.
 const ORDER_PAGES = new Set(['/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/']);
 const errors = [];

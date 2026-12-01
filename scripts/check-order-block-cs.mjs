@@ -1,3 +1,4 @@
+// (HowTo may exist elsewhere on the site: allowed by the author on 01.12.2026.)
 // Block "Jak si objednat ..." on /start-3-mesice/, /full-seo/, /lokalni-seo-mapy/ (brief of 01.12.2026): H2 (id jak-objednat) before the existing "Jak probíhá ...", answer 40-60 words,
 // 4 steps (<= 20 words) with the word "formulář" linking to #form, and the HowTo node 1:1 with the visible steps (text byte for byte). Audit and consultation pages get no such block / markup.
 import { readFileSync } from 'node:fs';
@@ -39,8 +40,8 @@ for (const P of PAGES) {
   if (!/id="form"/.test(h)) e(w('form anchor'));
   // JSON-LD
   const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flatMap((x) => x['@graph'] ?? [x]);
-  const ht = ld.filter((n) => n['@type'] === 'HowTo');
-  if (ht.length !== 1) { e(w(`${ht.length} HowTo nodes`)); continue; }
+  const ht = ld.filter((n) => n['@type'] === 'HowTo' && n['@id'] === `${BASE}${P.path}#jak-objednat`);
+  if (ht.length !== 1) { e(w(`${ht.length} HowTo nodes #jak-objednat`)); continue; }
   const n = ht[0];
   const url = BASE + P.path;
   if (n['@id'] !== `${url}#jak-objednat`) e(w('HowTo @id'));
@@ -65,7 +66,7 @@ for (const P of PAGES) {
 // audit and consultation: no new block, no HowTo
 for (const p of ['/audit-zdarma/', '/konzultace/']) {
   const h = readFileSync(`dist${p}index.html`, 'utf8');
-  if (/jak-objednat|Jak si objednat/.test(h) || /"@type":"HowTo"/.test(h)) e(`${p}: must stay without the block and the HowTo`);
+  if (/jak-objednat|Jak si objednat/.test(h)) e(`${p}: must stay without the new block`);
 }
 // other languages: untouched
 for (const p of ['/en/full-seo/', '/ru/full-seo/', '/uk/full-seo/', '/en/maps/', '/ru/karty/', '/uk/mapy/', '/ru/start-3-mesyaca/', '/en/3-month-start/'])

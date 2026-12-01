@@ -61,10 +61,10 @@ const canonical = abs(path);
 const hreflangs = LANGS.filter((l) => alternates[l]).map((l) => ({ l, href: abs(alternates[l]!) }));
 const xDefault = alternates[DEFAULT_LANG] ? abs(alternates[DEFAULT_LANG]!) : null;
 const graph = [...baseGraph(site), ...(breadcrumbs ? [breadcrumbSchema(site, breadcrumbs, path)] : []), ...schema.filter(Boolean)];
-// VideoObject markup is not used either (retro-audit P1 A, brief of 09.11.2026; the videos stay on the pages). Quotation and HowTo markup is not used on the site (brief of 03.11.2026, P1.1): the nodes and every reference to them are dropped here, in one place, whatever a page's schema builder emits.
-// Exception (brief of 01.12.2026, decision of the author): the HowTo node of the block "Jak si objednat ..." on three Czech service pages (id ends with #jak-objednat, lib/schema-order.ts) stays; every other HowTo is still dropped.
-const BANNED_TYPES = new Set(['Quotation', 'HowTo', 'VideoObject']);
-const isBanned = (n: any) => BANNED_TYPES.has(n['@type']) && !(n['@type'] === 'HowTo' && typeof n['@id'] === 'string' && n['@id'].endsWith('#jak-objednat'));
+// VideoObject (retro-audit P1 A, brief of 09.11.2026; the videos stay on the pages) and Quotation (brief of 03.11.2026, P1.1) markup is not used: the nodes and every reference to them are dropped here, in one place, whatever a page's schema builder emits.
+// HowTo markup is allowed again everywhere (decision of the author, 01.12.2026): every HowTo node a page builder emits stays. Quotation and VideoObject are still dropped here.
+const BANNED_TYPES = new Set(['Quotation', 'VideoObject']);
+const isBanned = (n: any) => BANNED_TYPES.has(n['@type']);
 const dead = new Set((graph as any[]).filter((n) => isBanned(n)).map((n) => n['@id']).filter(Boolean));
 const scrub = (x: any): any => {
   if (Array.isArray(x)) return x.filter((v) => !(v && typeof v === 'object' && Object.keys(v).length === 1 && dead.has(v['@id']))).map(scrub);
