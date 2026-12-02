@@ -137,7 +137,7 @@ $formId  = oneLine(clean($in['form_id'] ?? '', 60));
 $page    = oneLine(clean($in['page'] ?? '', 200));
 // Funnel of the English free-audit page (brief of 28.11.2026): extra fields and hidden source data; every field is optional and only printed when present.
 $extra = [];
-foreach (['niche' => 'Ниша (параметр niche)', 'site_languages' => 'Языки сайта', 'offices' => 'Офисы', 'source_page' => 'Откуда пришёл (страница)', 'referrer' => 'Referrer', 'utm_source' => 'utm_source', 'utm_medium' => 'utm_medium', 'utm_campaign' => 'utm_campaign', 'submitted_at' => 'Время отправки (по Праге, со страницы)'] as $k => $labelRu) {
+foreach (['niche' => 'Ниша (параметр niche)', 'niche_goal' => 'Что сейчас важнее (вопрос формы)', 'site_languages' => 'Языки сайта', 'offices' => 'Офисы', 'source_page' => 'Откуда пришёл (страница)', 'referrer' => 'Referrer', 'utm_source' => 'utm_source', 'utm_medium' => 'utm_medium', 'utm_campaign' => 'utm_campaign', 'submitted_at' => 'Время отправки (по Праге, со страницы)'] as $k => $labelRu) {
     $val = oneLine(clean($in[$k] ?? '', 300));
     if ($val !== '') $extra[] = $labelRu . ': ' . $val;
 }

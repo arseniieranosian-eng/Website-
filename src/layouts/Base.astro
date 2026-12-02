@@ -143,7 +143,7 @@ const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
       <Fragment set:html={body} />
     </main>
     <Footer lang={lang} />
-    {pageKey !== 'thanks' && <LeadModal lang={lang} />}
+    {pageKey !== 'thanks' && <LeadModal lang={lang} ask={lang === 'cs' && (pageKey === 'nicheAccounting' || pageKey === 'nicheAccountingBrno') ? 'accounting' : undefined} />}
     <Analytics lang={lang} />
   </body>
 </html>

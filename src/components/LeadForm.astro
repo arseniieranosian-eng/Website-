@@ -12,9 +12,10 @@ interface Props {
   title?: string;
   compact?: boolean;
   websiteRequired?: boolean; // the site address is mandatory (e.g. the free audit is impossible without it)
+  ask?: 'accounting'; // one optional niche question (brief of 03.12.2026): only in the pop-up of the Czech accounting niche pages, see components/LeadModal.astro
   nicheForm?: boolean; // English free-audit page: with ?niche=translation-agencies the extra fields, the hidden source fields and the dedicated thank-you page are switched on (brief of 28.11.2026)
 }
-const { lang, id, service = 'audit', title, compact = false, websiteRequired = false, nicheForm = false } = Astro.props;
+const { lang, id, service = 'audit', title, compact = false, websiteRequired = false, nicheForm = false, ask } = Astro.props;
 // Default: our own PHP handler (public/send.php) that e-mails the enquiry.
 // PUBLIC_FORM_ENDPOINT can point to a third-party service instead.
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/send.php';
@@ -57,6 +58,12 @@ const T = {
     options: { audit: 'Безкоштовний SEO-аудит', consulting: 'Консультація', start: 'Старт на 3 місяці', fullSeo: 'Full SEO на рік', maps: 'Карти (Google + Mapy.com)', other: 'Інше' },
   },
 }[lang];
+
+// Optional question for the accounting niche pages (Czech): the goals of the site only, nothing about taxes or accounting rules. The answer reaches the e-mail of the enquiry (public/send.php: niche_goal).
+const ASK = ask === 'accounting' ? {
+  label: 'Co je pro vás teď nejdůležitější? (nepovinné)',
+  options: ['Víc poptávek na vedení účetnictví', 'Víc poptávek na další služby kanceláře', 'Pořádek na současném webu', 'Jiné nebo nevím'],
+} : null;
 
 const uid = `lf-${id}`;
 ---
@@ -126,6 +133,16 @@ const uid = `lf-${id}`;
         </div>
       </div>
       {['source_page', 'niche', 'site_lang', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer', 'submitted_at'].map((n) => <input type="hidden" name={n} value={n === 'site_lang' ? lang : ''} disabled />)}
+    </div>
+  )}
+  {ASK && (
+    <div class="field">
+      <input type="hidden" name="niche" value="accounting" />
+      <label for={`${uid}-goal`}>{ASK.label}</label>
+      <select id={`${uid}-goal`} name="niche_goal">
+        <option value="">—</option>
+        {ASK.options.map((o) => <option value={o}>{o}</option>)}
+      </select>
     </div>
   )}
   {!compact && (
