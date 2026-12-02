@@ -6,7 +6,7 @@
 import { OBS_NOTE } from './niche-obs-note';
 import SUMMARIES from './niche-summaries.json';
 import { walk } from '../lib/cs-typo';
-import { priceAnswerCs, priceFaqCs } from './niche-prices';
+import { priceAnswerCs, priceFaqCs, priceLineCs } from './niche-prices';
 import { NICHE_ACCOUNTING_CS } from './niche-accounting-cs';
 
 export const NICHE_ACCOUNTING_BRNO_PUBLISHED = '2026-10-31';
@@ -31,6 +31,7 @@ const raw = {
   updatedLabel: 'Aktualizováno',
 
   // line under the H1 (rule B): the translation-agency case only; Brno is not mentioned here
+  priceLine: priceLineCs('accounting'), // under the hero buttons (brief of 03.12.2026)
   lead: SUMMARIES['/seo-pro-ucetni-kancelare-brno/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
   heroAudit: 'Požádat o bezplatný audit',
   heroConsulting: 'Konzultace',
@@ -40,7 +41,9 @@ const raw = {
   warmAnswer: NICHE_ACCOUNTING_CS.warmAnswer,
 
   coopTitle: 'Jak spolupráce vypadá?',
-  coopAnswer: 'Spolupráce začíná bezplatným auditem technických chyb webu: indexace, duplicity a další technické věci. Pošlu vám jeho prezentaci do 24 hodin, bez hovoru a bez závazku. Potom se můžete rozhodnout pro placenou konzultaci, balíček Start, nebo Full SEO. Po auditu se nemusíte rozhodnout pro nic.',
+  coopAnswer: 'Spolupráce začíná bezplatným auditem technických chyb webu: indexace, duplicity a další technické věci. Potom se můžete rozhodnout pro placenou konzultaci, balíček Start, nebo Full SEO. Po auditu se nemusíte rozhodnout pro nic.',
+  pathLabel: 'Možný postup:',
+  path: 'bezplatný audit → konzultace nebo Start na 3 měsíce → Full SEO na rok.',
 
   priceTitle: 'Kolik to stojí a jak začít?',
   priceAnswer: priceAnswerCs('accounting'),

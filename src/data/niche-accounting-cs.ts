@@ -8,7 +8,7 @@ import { OBS_NOTE } from './niche-obs-note';
 import SUMMARIES from './niche-summaries.json';
 import { walk } from '../lib/cs-typo';
 import { NICHE_READY } from '../i18n/routes';
-import { priceAnswerCs } from './niche-prices';
+import { priceAnswerCs, priceLineCs } from './niche-prices';
 
 // Once the Brno page is published (NICHE_READY.nicheAccountingBrno) the price answers are the same as on that page (brief of 31.10.2026, [?]4), and a link "Další města" is shown.
 const BRNO = NICHE_READY.nicheAccountingBrno;
@@ -28,6 +28,7 @@ const raw = {
   updatedLabel: 'Aktualizováno',
 
   lead: SUMMARIES['/seo-pro-ucetni-kancelare-praha/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
+  priceLine: priceLineCs('accounting'), // under the hero buttons (brief of 03.12.2026): prices stay in the first screen, apart from the lead
   heroAudit: 'Požádat o bezplatný audit',
   heroConsulting: 'Konzultace',
 
@@ -85,7 +86,9 @@ const raw = {
   warmAnswer: 'Podle konzultace s ISVIK Business Consulting přicházejí klienti z vyhledávání a z odpovědí AI často vstřícnější než z reklamy. U reklamy se produkt zájemci nabízí, kdežto při vyhledávání a v AI si zájemce kancelář najde sám a přichází k produktu. Počet ani kvalitu poptávek ale nelze zaručit.',
 
   coopTitle: 'Jak spolupráce vypadá?',
-  coopAnswer: 'Spolupráce začíná bezplatným auditem technických chyb: prezentaci dostanete do 24 hodin, bez hovoru a bez závazku. Pokud chcete pokračovat, následuje konzultace s plánem, tříměsíční Start nebo roční Full SEO. Pro zobrazení na mapách slouží samostatná služba. Rozsah každého kroku najdete na jeho stránce.',
+  coopAnswer: 'Spolupráce začíná bezplatným auditem technických chyb. Další kroky vybíráte až po něm: konzultace, Start nebo Full SEO. Pro zobrazení na mapách slouží samostatná služba. Rozsah každého kroku najdete na jeho stránce.',
+  pathLabel: 'Možný postup:',
+  path: 'bezplatný audit → konzultace nebo Start na 3 měsíce → Full SEO na rok.',
   steps: {
     head: ['Krok', 'Co obsahuje', 'Odkaz'],
     rows: [
@@ -111,7 +114,7 @@ const raw = {
     'U 5 webů je stránka služeb jen výpis služeb, bez samostatné stránky pro každou službu.',
   ],
   obsText: 'Web, který má přinášet poptávky, nemůže být jen vizitka. Služby, „o nás“ a časté dotazy by neměly ležet na jedné stránce: je potřeba je rozdělit na samostatné stránky, každou zvlášť optimalizovat a všechny vést k jednomu cíli, k poptávce. Samotný výpis služeb na jedné stránce nezaujme, každá služba potřebuje vlastní optimalizovanou stránku.',
-  obsNote: `Jde o moje pozorování, ne o výzkum. ${OBS_NOTE.cs} Tyto body nejsou součástí bezplatného auditu, řeší se v konzultaci a v balíčku Start.`,
+  obsNote: `Jde o moje pozorování, ne o výzkum. ${OBS_NOTE.cs}`,
   obsLink: 'Konzultace: rozbor vašeho webu',
 
   fitTitle: 'Pro koho SEO dává smysl a pro koho ne?',
@@ -122,7 +125,7 @@ const raw = {
   faqTitle: 'Časté otázky',
   faq: [
     { q: 'Má smysl SEO pro účetní kancelář?', a: 'Dává, pokud chcete získávat klienty i z vyhledávání, ne jen doporučením. Hledají vás lidé, kteří potřebují konkrétní službu, například vedení účetnictví pro s.r.o. Pokud vám stačí doporučení a kapacitu nemáte, SEO nepotřebujete.' },
-    { q: 'Kdy se projeví první změny?', a: 'Čas ani výsledek nelze zaručit, protože záleží na stavu webu, na konkurenci a na rozsahu úprav. Nejdřív proběhne bezplatný technický audit, který ukáže chyby indexace a duplicitní stránky. Podle něj se dohodne postup. Žádný termín slíbit nemohu, proto ho neuvádím.' },
+    { q: 'Kdy se projeví první změny?', a: 'Čas ani výsledek nelze zaručit, protože záleží na stavu webu, na konkurenci a na rozsahu úprav. Nejdřív proběhne bezplatný technický audit, který ukáže chyby indexace a duplicitní stránky. Podle něj se dohodne postup.' },
     { q: 'Kolik stojí SEO pro účetní kancelář?', a: PRICES_TEXT },
     { q: 'Co znamená GEO/AEO pro účetní kancelář?', a: 'GEO/AEO je optimalizace obsahu pro odpovědi AI a vyhledávačů. U účetní kanceláře jde o stručné odpovědi na konkrétní otázky, jasné ceny a samostatné stránky služeb. Přehledný a aktuální obsah šanci na citaci jen zvyšuje. Takový obsah je přehledný i pro čtenáře.' },
     { q: 'Co zahrnuje bezplatný audit?', a: 'Bezplatný audit zkontroluje technické chyby: indexaci, duplicity a další technické problémy. Prezentaci dostanete do 24 hodin, bez hovoru a bez závazku. V auditu nejsou klíčová slova, konkurence, mapy, viditelnost v AI, rychlost ani mobilní verze. Strukturu nabídky na webu řeší placená konzultace nebo Start.' },

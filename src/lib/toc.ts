@@ -113,6 +113,7 @@ export function addServiceToc(body: string, lang: Lang, home = false): string {
     let secAttrs = attrs;
     const inner2 = inner.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (h, hattrs: string, content: string) => {
       const text = strip(content);
+      if (/\sdata-toc="no"/.test(hattrs)) return h.replace(/\sdata-toc="no"/, ''); // a heading left out of the contents on purpose (niche pages: the contents keep 5-6 main items)
       if (!text || OTHER_SERVICES.test(text)) return h;
       const own = (hattrs.match(/\bid="([^"]*)"/) || [, ''])[1];
       if (own) { used.add(own); entries.push({ id: own, text }); return h; }

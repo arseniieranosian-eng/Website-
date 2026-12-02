@@ -28,12 +28,13 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
         <a class="btn btn--secondary btn--lg" href={t('consulting')}>{C.heroConsulting}</a>
       </div>
+      <p class="muted small hero-price">{C.priceLine}</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container narrow">
-      <h2>{C.warmTitle}</h2>
+      <h2 data-toc="no">{C.warmTitle}</h2>
       <p class="answer">{C.warmAnswer}</p>
     </div>
   </section>
@@ -41,6 +42,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     <div class="container narrow">
       <h2>{C.coopTitle}</h2>
       <p class="answer">{C.coopAnswer}</p>
+      <p><strong>{C.pathLabel}</strong> {C.path}</p>
     </div>
   </section>
 
@@ -74,7 +76,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
 
   <section class="section section--grey">
     <div class="container narrow">
-      <h2>{C.localTitle}</h2>
+      <h2 data-toc="no">{C.localTitle}</h2>
       <p class="answer">{C.localAnswer}</p>
       <p>{C.localMaps}{' '}<a href={t('maps')}>{C.localMapsLink}</a>.</p>
     </div>
@@ -96,7 +98,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
 
   <section class="section">
     <div class="container narrow">
-      <h2>{C.articlesTitle}</h2>
+      <h2 data-toc="no">{C.articlesTitle}</h2>
       <RelatedPosts lang={lang} keys={['postAccountingChannels', 'postAccountingNoLeads', 'postAccountingSmall', 'postAccountingPages', 'postAccountingLocal', 'postAccountingTime', 'postWeakSeoAcc']} more={C.articlesMore} />
     </div>
   </section>

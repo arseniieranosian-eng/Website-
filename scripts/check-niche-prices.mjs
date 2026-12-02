@@ -21,7 +21,7 @@ for (const [page, price] of Object.entries(T)) {
   if (!existsSync(f)) continue; // a page that is switched off
   const h = readFileSync(f, 'utf8');
   const main = (h.match(/<main[\s\S]*?<\/main>/) || [h])[0];
-  const sum = txt((main.match(/<div class="summary-box"><p class="lead">([\s\S]*?)<\/p><\/div>/) || [, ''])[1]);
+  const sum = txt((main.match(/<div class="summary-box"><p class="lead">([\s\S]*?)<\/p><\/div>/) || [, ''])[1]) + ' ' + txt((main.match(/<p class="muted small hero-price">([\s\S]*?)<\/p>/) || [, ''])[1]); // the accounting pages (03.12.2026) keep the prices in a line under the hero buttons
   const t = txt(main);
   const want = fmt(price);
   const ru = page.startsWith('ru/');

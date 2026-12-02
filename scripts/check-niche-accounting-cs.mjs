@@ -1,6 +1,7 @@
 // Post-build check of the niche landing page /seo-pro-ucetni-kancelare-praha/ (cs, brief of 23.10.2026): meta, section order, answer-first, the two tables, the checklist, no prices,
 // no search volumes, no guarantees, no "agentura" about the author, FAQ = JSON-LD, no Offer / Quotation / video / HowTo, hreflang pair with the Russian page (since 31.10.2026), inbound links.
 import { readFileSync } from './fs-clean.mjs';
+import { readFileSync as rawRead } from 'node:fs';
 
 const BASE = 'https://seo-eranosian.com';
 const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
@@ -82,5 +83,20 @@ if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}<
 const wc = mainTxt.split(/\s+/).length;
 if (wc < 450) e(`too short: ${wc} words`);
 
+// 03.12.2026 (conversion pass): one idea in the lead, the prices in a line under the hero buttons, a compact contents block (6 items), the path line, no repeated "not in the audit" / "no deadline" sentences
+{
+  const mainRaw = (rawRead('dist/seo-pro-ucetni-kancelare-praha/index.html', 'utf8').match(/<main[\s\S]*?<\/main>/) || [''])[0];
+  const hero2 = mainRaw.slice(0, mainRaw.indexOf('</section>'));
+  if (!/<p class="muted small hero-price">Konzultace od 2\u00a0000\u00a0Kč, Full SEO pro účetní kanceláře od 15\u00a0000\u00a0Kč měsíčně\. Ostatní kroky vybíráte až po auditu\.<\/p>/.test(hero2)) e('hero price line');
+  if (/od 2 000 Kč|od 15 000 Kč/.test(txt((main.match(/<div class="summary-box">[\s\S]*?<\/div>/) || [''])[0]))) e('prices must not stay in the lead');
+  const hRaw = rawRead('dist/seo-pro-ucetni-kancelare-praha/index.html', 'utf8'); // the raw page (fs-clean drops the contents block)
+  const toc = (hRaw.match(/<nav class="toc[\s\S]*?<\/nav>/) || [''])[0];
+  const items = [...toc.matchAll(/<li><a href="#/g)].length;
+  if (items < 5 || items > 6) e(`contents: ${items} items (5-6 expected)`);
+  if (/Další články|Čím se klienti z vyhledávání/.test(toc)) e('contents: no articles / warm-clients items');
+  if (!main.includes('<strong>Možný postup:</strong> bezplatný audit → konzultace nebo Start na 3 měsíce → Full SEO na rok.')) e('path line');
+  if (/Žádný termín slíbit nemohu|Tyto body nejsou součástí bezplatného auditu/.test(main)) e('repeated disclaimers removed');
+  if (/data-toc=/.test(h)) e('data-toc attribute must not reach the HTML');
+}
 if (errors.length) { console.error('✗ check-niche-accounting-cs:\n  - ' + errors.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-niche-accounting-cs: ok (${wc} words)`);

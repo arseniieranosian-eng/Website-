@@ -29,6 +29,11 @@ export const priceAnswerCs = (id: NicheId) => {
   const p = NICHE_PRICE[id];
   return `Konzultace stojí ${cs(PRICES.questions)} za hodinu, nebo ${cs(PRICES.audit)} s auditem webu a plánem na 12 měsíců. Balíček Start stojí ${cs(START_PRICE)} za tři měsíce. Full SEO pro ${p.cs} začíná na ${cs(p.monthly)} měsíčně${p.scope ? ' podle rozsahu webu' : ''}. Začít můžete bezplatným auditem technických chyb, který nic nestojí a k ničemu nezavazuje.`;
 };
+// One line under the hero buttons (brief of 03.12.2026, accounting pages): the prices stay in the first screen, but apart from the lead sentence.
+export const priceLineCs = (id: NicheId) => {
+  const p = NICHE_PRICE[id];
+  return `Konzultace od ${cs(PRICES.questions)}, Full SEO pro ${p.cs} od ${cs(p.monthly)} měsíčně${p.scope ? ' podle rozsahu webu' : ''}. Ostatní kroky vybíráte až po auditu.`;
+};
 export const priceAnswerRu = (id: NicheId) => {
   const p = NICHE_PRICE[id];
   return `Консультация стоит ${ru(PRICES.questions)} в час, или ${ru(PRICES.audit)} с аудитом сайта и планом на 12 месяцев. Пакет Start стоит ${ru(START_PRICE)} за три месяца. Full SEO для ${p.ru} начинается от ${ru(p.monthly)} в месяц${p.scope ? ' в зависимости от объёма сайта' : ''}. Начать можно с бесплатного технического аудита, который ничего не стоит и ни к чему не обязывает.`;
