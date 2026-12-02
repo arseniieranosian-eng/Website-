@@ -8,10 +8,54 @@ const { lang } = Astro.props;
 // GA4 measurement ID (override with PUBLIC_GA_ID). Disabled in `astro dev` so local visits are not counted.
 const gaId = import.meta.env.PROD ? (import.meta.env.PUBLIC_GA_ID || 'G-K5G9E0QZF5') : '';
 const ui = t(lang);
+// OWNER MODE (brief of 02.12.2026): the site owner's own visits are not counted. "?owner=1" switches it on, "?owner=0" off; the state lives in localStorage ("seo_owner_mode"),
+// the parameter is removed from the address bar right away (History API, other parameters and the hash stay), and the state is read BEFORE gtag.js is requested.
+// While it is on, gtag.js is never loaded (no page_view, session_start, user_engagement or custom event can leave the browser), gtag() does nothing and window['ga-disable-<ID>'] is set as a second lock.
+// If localStorage is blocked, sessionStorage keeps the state for the tab; if that is blocked too, the state lasts for the page only. Consent Mode, the banner and the code for ordinary visitors stay as they were.
+// A change of the state in another tab, or a page restored from the back/forward cache, reloads the page once so that analytics matches the current state.
 ---
 {gaId && (
   <>
     <script is:inline define:vars={{ gaId }}>
+      var OWNER_KEY = 'seo_owner_mode';
+      var ownerRead = function () {
+        try { if (localStorage.getItem(OWNER_KEY) === '1') return true; } catch (e) {}
+        try { if (sessionStorage.getItem(OWNER_KEY) === '1') return true; } catch (e) {}
+        return false;
+      };
+      var owner = false;
+      try {
+        var raw = location.search.replace(/^\?/, '');
+        var parts = raw ? raw.split('&') : [];
+        var sw = null;
+        var rest = parts.filter(function (kv) {
+          var eq = kv.indexOf('=');
+          var k = eq < 0 ? kv : kv.slice(0, eq);
+          var v = eq < 0 ? '' : kv.slice(eq + 1);
+          try { k = decodeURIComponent(k.replace(/\+/g, ' ')); } catch (e) {}
+          if (k === 'owner' && (v === '1' || v === '0')) { sw = v; return false; }
+          return true;
+        });
+        if (sw !== null) {
+          var stored = false;
+          try { if (sw === '1') localStorage.setItem(OWNER_KEY, '1'); else localStorage.removeItem(OWNER_KEY); stored = true; } catch (e) {}
+          try { if (sw === '1' && !stored) sessionStorage.setItem(OWNER_KEY, '1'); if (sw === '0') sessionStorage.removeItem(OWNER_KEY); } catch (e) {}
+          try { history.replaceState(history.state, '', location.pathname + (rest.length ? '?' + rest.join('&') : '') + location.hash); } catch (e) {}
+          owner = sw === '1';
+        } else owner = ownerRead();
+      } catch (e) { owner = ownerRead(); }
+      if (owner) {
+        window['ga-disable-' + gaId] = true;
+        window.__ownerMode = true;
+        window.gtag = function () {};
+        window.__loadGA = function () {};
+        var badge = document.createElement('div');
+        badge.id = 'owner-mode-badge';
+        badge.setAttribute('role', 'status');
+        badge.textContent = 'Owner Mode \u2014 GA4 disabled';
+        badge.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:90;padding:4px 10px;border-radius:999px;background:#0b0b0f;color:#fff;font:600 12px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:.82;pointer-events:none;';
+        document.body.appendChild(badge);
+      } else {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.__loadGA = function () {
@@ -24,6 +68,9 @@ const ui = t(lang);
         gtag('js', new Date());
         gtag('config', gaId);
       };
+      }
+      window.addEventListener('storage', function (e) { if (e.key === OWNER_KEY) location.reload(); });
+      window.addEventListener('pageshow', function (e) { if (e.persisted && ownerRead() !== owner) location.reload(); });
       var c = null;
       try { c = localStorage.getItem('analytics-consent'); } catch (e) {}
       if (c === 'granted') window.__loadGA();
