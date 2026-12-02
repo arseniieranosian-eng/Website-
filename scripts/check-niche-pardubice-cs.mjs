@@ -1,6 +1,7 @@
 // Post-build check of the niche landing page /seo-pro-prekladatelske-agentury-pardubice/ (cs, brief of 22.10.2026). The page is built only when
 // NICHE_READY.nichePardubice is true; until then this check only confirms that it is not built, not in the sitemap and not linked.
 import { readFileSync, existsSync } from './fs-clean.mjs';
+import { readFileSync as rawRead } from 'node:fs';
 
 const BASE = 'https://seo-eranosian.com';
 const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
@@ -9,7 +10,8 @@ const NAME = 'SEO pro překladatelské agentury v Pardubicích'; // the breadcru
 const H1 = 'SEO a GEO/AEO pro překladatelské agentury v Pardubicích: poptávky z Googlu a AI';
 const TITLE = 'SEO agentur překladů Pardubice od 15 000 Kč/měs';
 const DESC = 'Dělám SEO a GEO/AEO pro překladatelské agentury v Pardubicích: jazykové páry, služby, Mapy.com. Bezplatný audit technických chyb.';
-const SECTIONS = [H1, 'Co pro překladatelskou agenturu v Pardubicích konkrétně dělám?', 'Jak to funguje v praxi? Případová studie', 'Jak spolupracuji s překladatelskými agenturami?', 'Co zahrnuje bezplatný audit?', 'Kolik to stojí?', 'Jaké formáty spolupráce existují?', 'Co říkají klienti?', 'Další články pro agentury', 'Často kladené otázky', 'Zjistěte, jestli má váš web technické chyby'];
+const SECTIONS = [H1, 'Jak to funguje v praxi? Případová studie', 'Co pro překladatelskou agenturu v Pardubicích konkrétně dělám?', 'Jak spolupracuji s překladatelskými agenturami?', 'Co říkají klienti?', 'Další články pro agentury', 'Často kladené otázky', 'Zjistěte, jestli má váš web technické chyby']; // audit, price and formats are H3 inside the cooperation block (restructured 2.12.2026)
+const H3S = ['Co zahrnuje bezplatný audit?', 'Kolik to stojí?', 'Jaké formáty spolupráce existují?'];
 const LINKS = ['/audit-zdarma/', '/pripadove-studie/seo-prekladatelska-agentura/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/recenze/', '/o-mne/', '/kontakt/', '/seo-pro-prekladatelske-agentury-praha/', '/seo-pro-prekladatelske-agentury-brno/'];
 const FORBIDDEN = ['garantuj', 'zaručeně', 'první místo', 'první pozice', '×8', '×24', '+400', 'SEO agentura Pardubice', 'SEO agentura v Pardubicích', 'SEO překladatelské služby', 'jak získat klienty', ' my ', 'AggregateRating', '3 chyby', '5k'];
 
@@ -59,9 +61,17 @@ const hero = main.slice(0, heroEnd);
 if (/<blockquote|65–70|×3/.test(hero) || !/href="\/audit-zdarma\/">Chci bezplatný audit<\/a>/.test(hero)) e('hero: button, no quote, no case numbers');
 if (!/Aktualizováno: <time datetime="\d{4}-\d{2}-\d{2}">/.test(h)) e('visible date');
 // Answer-first
-for (const hd of SECTIONS.slice(1, 7)) {
+for (const hd of SECTIONS.slice(1, 4)) {
   if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
 }
+for (const hd of H3S) {
+  if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h3>\\s*<p class="answer">`).test(h)) e(`answer-first h3: ${hd}`);
+}
+if (JSON.stringify([...h.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => txt(m[1])).filter((x) => H3S.includes(x))) !== JSON.stringify(H3S)) e('h3 order: audit, price, formats');
+const hRaw = rawRead('dist/seo-pro-prekladatelske-agentury-pardubice/index.html', 'utf8');
+const tocN = ((hRaw.match(/<nav[^>]*class="[^"]*toc[^"]*"[\s\S]*?<\/nav>/) || [''])[0].match(/<li/g) || []).length;
+if (tocN < 5 || tocN > 6) e(`contents: 5-6 items, got ${tocN}`);
+if (!/class="muted small hero-price">Konzultace od 2\u00a0000\u00a0Kč, Full SEO pro překladatelské agentury od 15\u00a0000\u00a0Kč měsíčně/.test(hRaw)) e('hero price line');
 // Case: approved formula only
 if (!mainTxt.includes('rostly poptávky tři měsíce po sobě o 65–70 % měsíc po měsíci (březen–září 2026)')) e('case formula (no city line without confirmed data)');
 if (/ChatGPT/.test(mainTxt) || (/AI Overview/.test(mainTxt) && !mainTxt.includes('Snímek obrazovky z 16. 10. 2026.'))) e('AI Overview only with the dated screenshot, no ChatGPT claim');
@@ -81,7 +91,7 @@ const CARDS = [['/konzultace/', 'Od 2 000 Kč'], ['/start-3-mesice/', '50 000 K�
 if (cards.length !== 4 || CARDS.some(([u, x], i) => cards[i]?.[0] !== u || !cards[i][1].includes(x))) e('four service cards with price and duration: ' + JSON.stringify(cards));
 // One quote after the "what I do" section, signed with the link
 const Q = 'V menším městě se konkurence nepozná podle počtu firem, ale podle toho, kdo je vidět, když zákazník hledá.';
-if (mainTxt.indexOf(Q) < mainTxt.indexOf('GEO/AEO: součást každé služby') || mainTxt.indexOf(Q) > mainTxt.indexOf('Co jsem viděl na webech') || [...main.matchAll(/<blockquote/g)].length !== 1) e('one quote after the "what I do" section');
+if (mainTxt.indexOf(Q) < mainTxt.indexOf('GEO/AEO: součást každé služby') || mainTxt.indexOf(Q) > mainTxt.indexOf('Jak spolupracuji s překladatelskými agenturami?') || [...main.matchAll(/<blockquote/g)].length !== 1) e('one quote after the "what I do" section');
 // JSON-LD
 const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const by = (t) => ld.find((n) => n['@type'] === t);
