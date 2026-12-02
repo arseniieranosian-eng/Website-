@@ -79,7 +79,7 @@ const raw = {
     { lead: 'Cena.', text: 'Klienti se bojí neznámé částky. Web může ukázat, z čeho se cena skládá, nebo alespoň její rozsah.' },
     { lead: 'Chyby v účetnictví.', text: 'Klienti se bojí nedbalosti: když účetní operaci nepozná, může ji zapsat nepřesně a problém se ukáže až později. Web může ukázat, jak kancelář s nejasnými operacemi zachází, například že se nejdřív zeptá klienta.' },
   ],
-  painNote: 'Na tyto obavy odpovídají samostatné stránky služeb, srozumitelné ceny a FAQ s konkrétními otázkami.',
+  painNote: 'Proto pro účetní kanceláře dělám samostatné stránky služeb, srozumitelně uvedené ceny a FAQ s otázkami, které si klienti kladou nejčastěji.',
 
   // The remark of the consulted accounting firm about warm clients (30.11.2026): attributed, hedged ("často"), no promise of the number or the quality of enquiries.
   warmTitle: 'Čím se klienti z vyhledávání liší od klientů z reklamy?',
