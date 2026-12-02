@@ -1,6 +1,8 @@
 ---
 // /en/seo-for-translation-agencies-prague/ (brief of 28.11.2026): the English page for translation agencies in Prague. Structure and facts follow the Czech page (NicheLanding.astro + data/niche-translation-cs.ts); content: data/niche-translation-en.ts.
 // Not carried over: the video of the Czech review, the article cards, the other cities / niches. JSON-LD: the layout graph + WebPage + FAQPage (no HowTo, no Quotation, no Service / Offer, no Review).
+import FormatCards from '../components/FormatCards.astro';
+import { NICHE_PRICE } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import QuoteCaption from '../components/QuoteCaption.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
@@ -91,21 +93,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
       <div class="btn-row"><a class="btn btn--primary btn--lg" href={auditHref} data-cta="audit_block">{C.auditCta}</a></div>
 
       <h3>{C.priceTitle}</h3>
-      <p class="answer">{C.priceAnswer}</p>
-
-      <h3>{C.formatsTitle}</h3>
-      <p class="answer">{C.formatsAnswer}</p>
-      <div class="grid grid-2">
-        {C.formats.map((f) => (
-          <a class="card card--link" href={t(f.page)}>
-            <h3>{f.label}</h3>
-            <p><strong>{f.price}</strong></p>
-            <p>{f.what}</p>
-            <span class="link-arrow">{C.more}</span>
-          </a>
-        ))}
-      </div>
-      <p>{C.formatsNote}</p>
+      <FormatCards lang="en" monthly={NICHE_PRICE.translation.monthly} />
     </div>
   </section>
 

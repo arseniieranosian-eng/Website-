@@ -2,6 +2,7 @@
 // the 16-site observation of 25. 10. 2026 on Czech queries, fit, FAQ, closing block), no article cards, no Brno / other-industry links, prices 2,000 / 3,000 / 50,000 / 15,000 CZK with the rate note once,
 // 9 FAQ (57/49/48/52/57/57/48/54/42), the status "free" as of 28 November 2026 in FAQ 6, FAQPage 1:1 (euro estimates removed by the site rule), no forbidden JSON-LD types, English links only, hreflang cs / en / ru / x-default, linked from the English menu and the home block.
 import { readFileSync } from 'node:fs';
+import { checkFormatCards } from './format-cards-check.mjs';
 const errs = []; const e = (m) => errs.push(m);
 const P = 'dist/en/seo-for-accounting-firms-prague/index.html';
 const h = readFileSync(P, 'utf8');
@@ -27,7 +28,7 @@ const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1])
 const want = ['Is this page for you?', 'How does the cooperation work?', 'How much does it cost?', 'What did I find on the websites of accounting firms?', 'For whom does SEO make sense, and for whom not?', 'Frequently asked questions', 'Find out whether your website has technical errors'];
 if (h2.join('|') !== want.join('|')) e(`H2: ${h2}`);
 const ans = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]));
-if (ans.map(w).join() !== '48,65,71,55,54' || ans.some((a) => w(a) < 40 || w(a) > 60 && false)) e(`direct answers: ${ans.map(w)}`);
+if (ans.map(w).join() !== '48,65,15,55,54' || ans.some((a, i) => i !== 2 && w(a) < 40)) e(`direct answers: ${ans.map(w)}`);
 if (ans[4] && w(ans[4]) > 60) e('fit answer > 60');
 if (!ans[0].startsWith('This page is for accounting firms and tax advisers based in Prague')) e('for-you block');
 // cooperation table: header + 5 rows, links to English service pages
@@ -35,9 +36,7 @@ const tables = [...main.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
 if (tables.length !== 1 || (tables[0].match(/<tr>/g) || []).length !== 6 || (tables[0].match(/<th scope="col">/g) || []).length !== 3) e('one table: header + 5 rows x 3 columns');
 else for (const l of ['/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/']) if (!tables[0].includes(`href="${l}"`)) e(`table link ${l}`);
 // price block
-const price = ans[2] || '';
-if (price !== 'A consultation costs 2,000 CZK per hour (approx. €80), or 3,000 CZK (approx. €120) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050). Full SEO starts at 15,000 CZK per month (approx. €610). The audit is free. I am not a VAT payer, so the prices are final. EUR amounts are approximate, at the CNB rate of 27 November 2026 (24.435 CZK per EUR).') e('price answer');
-if ((main.match(/CNB rate of 27 November 2026 \(24\.435 CZK per EUR\)/g) || []).length !== 1) e('the rate note appears once');
+checkFormatCards(main, { lang: 'en', monthly: 15000 }, e); // price block: intro + 4 cards + rate note (brief of 02.12.2026)
 // observation (16 sites, 25. 10. 2026, Czech query, no names)
 const obsSec = (main.match(/What did I find on the websites of accounting firms\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
 if (!obsSec.includes('As of 25 October 2026') || !obsSec.includes('16 accounting firms') || !obsSec.includes('Czech-language query “účetní kancelář Praha”') || !obsSec.includes('This is my own observation, not a study.') || !obsSec.includes('The observation was made on Czech-language search queries on one day. It is not a rule for other sites.')) e('observation block');
@@ -63,9 +62,9 @@ if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i)
 // wording and amounts
 if (/4[–-]8 weeks|months 3[–-]6|significant|certified|\bEU\b|rating|tax return|deadline for|according to the law|by law/i.test(body.replace(/I do not promise a deadline/g, ''))) e('forbidden wording');
 const eur = [...body.matchAll(/€\s?[\d,]+/g)].map((m) => m[0].replace(/\s/g, ''));
-if (eur.some((x) => !['€610', '€2,050', '€80', '€120'].includes(x))) e(`EUR amounts: ${eur}`);
+if (eur.some((x) => !['€610', '€2,050', '€80', '€120', '€1,020'].includes(x))) e(`EUR amounts: ${eur}`);
 const czk = [...body.matchAll(/(?<![\d.])[\d,]+ CZK/g)].map((m) => m[0]);
-if (czk.some((x) => !['2,000 CZK', '3,000 CZK', '50,000 CZK', '15,000 CZK'].includes(x))) e(`CZK amounts: ${czk}`);
+if (czk.some((x) => !['2,000 CZK', '3,000 CZK', '50,000 CZK', '25,000 CZK', '15,000 CZK'].includes(x))) e(`CZK amounts: ${czk}`);
 // links: English pages only, no articles, no Brno / other industries
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
 const okLinks = ['https://isvik.cz/', '/en/about/', '/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/contact/'];

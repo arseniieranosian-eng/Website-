@@ -1,6 +1,8 @@
 ---
 // /en/seo-for-accounting-firms-prague/ (brief of 28.11.2026): the English page for accounting firms in Prague. Structure and facts follow the Czech page (NicheAccountingCsPage.astro + data/niche-accounting-cs.ts); content: data/niche-accounting-en.ts.
 // Not carried over: the 7 article cards, the "other cities" link, the blocks of the Czech data file that the Czech page does not render. JSON-LD: the layout graph + WebPage + FAQPage (no HowTo, no Quotation, no Service / Offer, no Review).
+import FormatCards from '../components/FormatCards.astro';
+import { NICHE_PRICE } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import ServiceArt from '../components/ServiceArt.astro';
 import { META } from '../i18n/meta';
@@ -55,7 +57,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
   <section class="section">
     <div class="container narrow">
       <h2>{C.price.title}</h2>
-      <p class="answer">{C.price.answer}</p>
+      <FormatCards lang="en" monthly={NICHE_PRICE.accounting.monthly} />
     </div>
   </section>
 

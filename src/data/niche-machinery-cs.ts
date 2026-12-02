@@ -20,7 +20,7 @@ const raw = {
   updatedLabel: 'Aktualizováno',
 
   lead: SUMMARIES['/seo-pro-strojirenske-firmy/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
-  heroAudit: 'Objednat bezplatný technický audit',
+  heroAudit: 'Chci bezplatný audit',
 
   diffTitle: 'Čím se SEO strojírenské firmy liší od jiných oborů?',
   diffAnswer: 'Zákazník z průmyslu může vybírat dodavatele podle technologií, kapacit a referencí a porovnávat jich víc. Web proto potřebuje samostatné stránky technologií, srozumitelné technické informace a jasnou cestu k poptávce. Vyhledávač i AI navíc musí číst katalogy v PDF a případné jazykové verze bez duplicit.',
@@ -107,7 +107,7 @@ const raw = {
 
   endTitle: 'Další krok',
   endText: 'Chcete vědět, jestli má váš web technické chyby, které brání indexaci stránek technologií nebo katalogů? Začněte bezplatným technickým auditem.',
-  endCta: 'Objednat bezplatný technický audit',
+  endCta: 'Chci bezplatný audit',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro strojírenské firmy',

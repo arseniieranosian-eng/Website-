@@ -80,7 +80,7 @@ if (/[Ѐ-ӿ]/.test(mainTxt)) e('Cyrillic letters in the Czech text');
 if (/B2B|×\s?3|\+200/.test(mainTxt)) e('no B2B ×3 / +200 %');
 // links
 const cnt = (re) => (main.match(re) || []).length;
-if (cnt(/href="\/audit-zdarma\/"/g) < 3 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 1 || cnt(/href="\/start-3-mesice\/"/g) < 1) e('links: audit-zdarma (≥3), konzultace, lokalni-seo-mapy exactly once, start');
+if (cnt(/href="\/audit-zdarma\/"/g) < 3 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 2 || cnt(/href="\/start-3-mesice\/"/g) < 1) e('links: audit-zdarma (≥3), konzultace, lokalni-seo-mapy twice (text + format card), start');
 if (/href="\/seo-pro-(?!zubni)/.test(main)) e('no links to other niche pages');
 if (/<form|<video/.test(main) || (main.match(/class="post-card/g) || []).length !== 6 || !/class="card card--link post-card" href="\/blog\/web-ordinace-nebo-mapy-a-katalogy\/"/.test(main) || main.indexOf('/blog/stomatologie-v-mapach-co-jsem-zjistil/') < 0 || main.indexOf('/blog/profil-zubni-ordinace-v-mapach/') < 0) e('no form / video; six article cards, the web/maps/catalogues article first (Další články: the maps observation, the profile how-to, the weak-competition, FAQ and channels articles)');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');

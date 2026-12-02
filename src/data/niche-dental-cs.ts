@@ -36,7 +36,7 @@ const raw = {
   // Replaced on 09.11.2026 (retro-audit P1 E, K10): no result of another niche on the YMYL page, no numbers.
   proof: 'Technický základ webu, stránky služeb a FAQ pro zubní ordinace. Bez slibů výsledku.',
   lead: SUMMARIES['/seo-pro-zubni-ordinace-praha/'],
-  heroAudit: 'Požádat o bezplatný audit',
+  heroAudit: 'Chci bezplatný audit',
 
   coopTitle: 'Jak probíhá spolupráce?',
   capacityLine: `Pracuji současně nejvýše se třemi firmami z jednoho oboru. K ${DENTAL_CAPACITY_DATE} obor zubní ordinace: volno.`,
@@ -85,7 +85,7 @@ const raw = {
 
   endTitle: 'Chcete vědět, jaké technické chyby má váš web?',
   endText: 'Bezplatný audit se týká jen technických chyb. Prezentaci pošlu do 24 hodin, bez hovoru a bez závazku.',
-  endCta: 'Požádat o bezplatný audit',
+  endCta: 'Chci bezplatný audit',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro zubní ordinace v Praze',

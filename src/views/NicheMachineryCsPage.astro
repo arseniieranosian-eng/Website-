@@ -1,6 +1,8 @@
 ---
 // Niche landing page "SEO a GEO/AEO pro strojírenské firmy" (cs), brief of 25.10.2026. Content: data/niche-machinery-cs.ts. Own structure: differences of the niche, 3 steps, for whom,
 // the observation block (16.11.2026), the audit example from the related niche, audit scope table and checklist, cooperation, FAQ, Další články (one article). No quote.
+import FormatCards from '../components/FormatCards.astro';
+import { NICHE_PRICE } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import { META } from '../i18n/meta';
@@ -104,7 +106,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
   <section class="section section--grey">
     <div class="container narrow">
       <h2>{C.priceTitle}</h2>
-      <p class="answer">{C.priceAnswer}</p>
+      <FormatCards lang="cs" monthly={NICHE_PRICE.machinery.monthly} scope={NICHE_PRICE.machinery.scope} />
     </div>
   </section>
 

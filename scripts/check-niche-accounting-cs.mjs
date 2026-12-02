@@ -52,7 +52,7 @@ const warm = (main.match(/Čím se klienti z vyhledávání liší od klientů z
 if (!warm.includes('Podle konzultace s ISVIK Business Consulting') || !warm.includes('často vstřícnější než z reklamy') || !warm.includes('nelze zaručit')) e('warm clients: attributed, hedged, no promise');
 const pain = (main.match(/Co klienty účetních trápí nejvíc\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
 if ((pain.match(/<li>/g) || []).length !== 3 || !pain.includes('Chybí zpětná vazba.') || !pain.includes('Cena.') || !pain.includes('Chyby v účetnictví.') || /půjčk|daňov|finančn\w+ úřad|zákon/i.test(pain)) e('three pains, no tax or legal statements');
-if (!/href="\/audit-zdarma\/">Požádat o bezplatný audit<\/a>/.test(hero) || !/href="\/konzultace\/">Konzultace<\/a>/.test(hero)) e('hero buttons');
+if (!/href="\/audit-zdarma\/">Chci bezplatný audit<\/a>/.test(hero) || !/href="\/konzultace\/">Domluvit konzultaci<\/a>/.test(hero)) e('hero buttons');
 for (const hd of SECTIONS.slice(1, 7)) if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
 // Tables: queries (header + 5), formats (header + 5 with a link in every row)
 const tbl = (from) => [...(main.match(new RegExp(`${from.replace(/[?.]/g, '\\$&')}[\\s\\S]*?</table>`)) || [''])[0].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));

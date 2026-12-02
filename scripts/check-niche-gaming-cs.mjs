@@ -50,7 +50,7 @@ if (!/Aktualizováno: <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2}\. \d{1,2}\. \d{
 if ((mainTxt.match(/esport aré/gi) || []).length > 2) e('"esport arény" at most twice (hero and "Pro koho")');
 const cnt = (re) => (main.match(re) || []).length;
 if (cnt(/href="\/audit-zdarma\/"/g) < 3 || cnt(/href="\/audit-zdarma\/"/g) > 4) e(`audit links: ${cnt(/href="\/audit-zdarma\/"/g)} (hero, audit section, CTA)`);
-if (cnt(/href="\/konzultace\/"/g) !== 1 || cnt(/href="\/seo-a-geo\/"/g) !== 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 1) e('consulting / SEO a GEO/AEO / maps once each');
+if (cnt(/href="\/konzultace\/"/g) !== 2 || cnt(/href="\/seo-a-geo\/"/g) !== 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 2) e('consulting / SEO a GEO/AEO / maps once each');
 if (cnt(/href="\/start-3-mesice\/"/g) < 1 || cnt(/href="\/full-seo\/"/g) < 1) e('Start / Full SEO linked');
 if (cnt(/class="btn btn--primary/g) !== 2) e('two buttons: hero and the closing CTA');
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);

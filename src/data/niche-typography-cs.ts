@@ -19,7 +19,7 @@ const raw = {
   updatedLabel: 'Aktualizováno',
 
   lead: SUMMARIES['/seo-pro-tiskarny-a-polygrafii/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
-  heroAudit: 'Objednat bezplatný technický audit',
+  heroAudit: 'Chci bezplatný audit',
 
   diffTitle: 'Čím se SEO tiskárny liší od jiných oborů?',
   diffAnswer: 'Web tiskárny může obsahovat široký katalog služeb a produktů s variantami, formáty a tiražemi, k tomu kalkulačku nebo konfigurátor. Taková struktura může vytvářet duplicity a stránky, které vyhledávač nevidí. Poptávají také firmy i jednotlivci, takže se u webu mísí dotazy B2B a B2C.',
@@ -104,7 +104,7 @@ const raw = {
 
   endTitle: 'Další krok',
   endText: 'Chcete vědět, jestli má váš web technické chyby, které brání indexaci? Začněte bezplatným technickým auditem.',
-  endCta: 'Objednat bezplatný technický audit',
+  endCta: 'Chci bezplatný audit',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro tiskárny a polygrafii',

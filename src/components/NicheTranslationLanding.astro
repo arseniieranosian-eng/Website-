@@ -11,10 +11,10 @@ import { pageProps } from '../lib/page';
 import { lastModified } from '../lib/lastmod';
 import RelatedPosts from './RelatedPosts.astro';
 import ExpertNote from './ExpertNote.astro';
-import ServiceCards from './ServiceCards.astro';
+import FormatCards from './FormatCards.astro';
 import DoArt from './DoArt.astro';
 import { nicheTranslationSchemas } from '../lib/schema-niche-translation';
-import { priceLineCs } from '../data/niche-prices';
+import { priceLineCs, NICHE_PRICE } from '../data/niche-prices';
 
 interface Props { C: any; V: any; pageKey: PageKey; files: string[]; modifiedFallback: string }
 const { C, V, pageKey, files, modifiedFallback } = Astro.props;
@@ -136,14 +136,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
       <div class="btn-row"><a class="btn btn--primary btn--lg" href={t('audit')}>{C.auditCta}</a></div>
 
       <h3>{C.priceTitle}</h3>
-      <p class="answer">{C.priceAnswer}</p>
-
-      <h3>{C.formatsTitle}</h3>
-      <p class="answer">{C.formatsAnswer}</p>
-    </div>
-    <div class="container">
-      <ServiceCards lang={lang} art fullSeoMonthly={C.fullSeoMonthly} />
-      <p>{C.formatsNote}</p>
+      <FormatCards lang="cs" monthly={NICHE_PRICE.translation.monthly} />
     </div>
   </section>
 

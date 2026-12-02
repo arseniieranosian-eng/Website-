@@ -41,7 +41,7 @@ if (/GEO(?!\/AEO)/.test(mainTxt)) e('"GEO" only together with AEO');
 if (!/Aktualizováno: <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2}\. \d{1,2}\. \d{4}<\/time>/.test(h)) e('visible date');
 const cnt = (re) => (main.match(re) || []).length;
 if (cnt(/href="\/audit-zdarma\/"/g) !== 3) e(`audit links: ${cnt(/href="\/audit-zdarma\/"/g)} (hero, audit section, CTA)`);
-for (const l of ['/konzultace/', '/start-3-mesice/', '/full-seo/', '/seo-a-geo/']) if (cnt(new RegExp(`href="${l}"`, 'g')) !== 1) e(`${l} once`);
+for (const l of ['/konzultace/', '/start-3-mesice/', '/full-seo/', '/seo-a-geo/']) if (cnt(new RegExp(`href="${l}"`, 'g')) !== (l === '/seo-a-geo/' ? 1 : 2)) e(`${l}: text link + format card`);
 if (cnt(/href="\/pripadove-studie\/seo-tiskarna\/"/g) < 1 || cnt(/href="\/pripadove-studie\/seo-tiskarna\/"/g) > 2) e('case link 1–2 times');
 if (cnt(/class="btn btn--primary/g) !== 2) e('two buttons: hero and the closing CTA');
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);

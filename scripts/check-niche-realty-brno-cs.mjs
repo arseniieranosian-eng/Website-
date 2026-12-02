@@ -67,7 +67,7 @@ if (/(^|[^A-Za-z])GEO(?!\/AEO| a AEO)/.test(mainTxt)) e('bare GEO (use GEO/AEO)'
 for (const hd of hs) if (/web realitní kancelář Brno|marketing realitní kancelář/i.test(hd)) e(`keyword not allowed in a heading: ${hd}`);
 // links
 const cnt = (re) => (main.match(re) || []).length;
-if (cnt(/href="\/audit-zdarma\/"/g) < 2 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 1 || cnt(/href="\/pripadove-studie\/seo-prekladatelska-agentura\/"/g) !== 1 || cnt(/href="\/pripadove-studie\/rozbor-webu-realitni-kancelare-praha\/"/g) < 1 || cnt(/href="\/recenze\/"/g) !== 1) e('links: audit-zdarma, konzultace, lokalni-seo-mapy once, translation case once (strip), review of the Prague agency, recenze once');
+if (cnt(/href="\/audit-zdarma\/"/g) < 2 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 2 || cnt(/href="\/pripadove-studie\/seo-prekladatelska-agentura\/"/g) !== 1 || cnt(/href="\/pripadove-studie\/rozbor-webu-realitni-kancelare-praha\/"/g) < 1 || cnt(/href="\/recenze\/"/g) !== 1) e('links: audit-zdarma, konzultace, lokalni-seo-mapy twice (text + format card), translation case once (strip), review of the Prague agency, recenze once');
 if (/seo-pro-prekladatelske-agentury-brno/.test(main)) e('no link to the Brno translation niche page');
 if (/<form/.test(main)) e('no form');
 const related = (main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0];

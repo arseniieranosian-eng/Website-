@@ -853,3 +853,10 @@ ul, ol { margin-bottom: var(--flow); }
 @media (max-width: 420px) { .stack-chart__row { grid-template-columns: 3.6rem 1fr; gap: 8px; } .stack-chart__seg { font-size: 0.82rem; } }
 /* long labels (the maps article: "Odpověď majitele · Mapy.com"): the label above the bar on narrow screens */
 @media (max-width: 560px) { .stack-chart--long .stack-chart__row { grid-template-columns: 1fr; gap: 4px; } .stack-chart--long .stack-chart__label { font-size: 0.88rem; } }
+
+/* Format cards of the niche pages ("Kolik to stojí?", FormatCards.astro) */
+.format-card { display: flex; flex-direction: column; }
+.format-card h3 { margin-top: 0; }
+.format-card p { margin: 0 0 8px; }
+.format-card__price { color: var(--text); }
+.format-card .link-arrow { margin-top: auto; padding-top: 8px; }

@@ -70,7 +70,7 @@ if (/(^|[^A-Za-z])GEO(?!\/AEO| a AEO)/.test(mainTxt)) e('bare GEO (use GEO/AEO)'
 for (const hd of hs) if (/web účetní kancelář Brno|marketing účetní kancelář/i.test(hd)) e(`keyword not allowed in a heading: ${hd}`);
 // links
 const cnt = (re) => (main.match(re) || []).length;
-if (cnt(/href="\/audit-zdarma\/"/g) < 2 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 1 || cnt(/href="\/pripadove-studie\/seo-prekladatelska-agentura\/"/g) !== 0) e('links: audit-zdarma, konzultace, lokalni-seo-mapy once, no case of another industry (30.11.2026)');
+if (cnt(/href="\/audit-zdarma\/"/g) < 2 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 2 || cnt(/href="\/pripadove-studie\/seo-prekladatelska-agentura\/"/g) !== 0) e('links: audit-zdarma, konzultace, lokalni-seo-mapy twice (text + the maps format card of 02.12.2026), no case of another industry (30.11.2026)');
 if (/seo-pro-prekladatelske-agentury-brno/.test(main)) e('no link to the Brno translation niche page');
 if (/<form/.test(main)) e('no form');
 const related = (main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0];

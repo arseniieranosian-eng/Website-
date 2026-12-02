@@ -62,8 +62,8 @@ const raw = {
   proof: 'U překladatelské agentury: poptávky z formulářů +65–70 % měsíc po měsíci tři měsíce po sobě (březen–září 2026).',
   proofLink: 'případová studie',
   lead: SUMMARIES['/seo-pro-realitni-kancelare-brno/'],
-  heroAudit: 'Požádat o bezplatný audit',
-  heroConsulting: 'Konzultace',
+  heroAudit: 'Chci bezplatný audit',
+  heroConsulting: 'Domluvit konzultaci',
 
   seenTitle: 'Co jsem viděl v Brně?',
   // Replaced on 07.11.2026 (brief of 07.11.2026, part 2): the new dated observation; the statement about the map block was not measured again, so it stays as a separate paragraph with its old date and query.
@@ -110,8 +110,8 @@ const raw = {
 
   endTitle: 'Chcete vědět, jaké technické chyby má váš web?',
   endText: 'Bezplatný audit se týká jen technických chyb. Prezentaci pošlu do 24 hodin, bez hovoru a bez závazku.',
-  endCta: 'Požádat o bezplatný audit',
-  endConsulting: 'Konzultace',
+  endCta: 'Chci bezplatný audit',
+  endConsulting: 'Domluvit konzultaci',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro realitní kanceláře v Brně',

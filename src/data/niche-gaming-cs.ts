@@ -21,7 +21,7 @@ const raw = {
   updatedLabel: 'Aktualizováno',
 
   lead: SUMMARIES['/seo-pro-pocitacove-herny-praha/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
-  heroAudit: 'Chci bezplatný technický audit',
+  heroAudit: 'Chci bezplatný audit',
 
   diffTitle: 'Čím se SEO počítačové herny liší od jiných oborů?',
   diffAnswer: 'Zájemce o počítačovou hernu hledá hlavně v okolí a chce rychle zjistit tři věci: kolik to stojí, jak si rezervovat místo a co je v nabídce. Web proto potřebuje samostatné stránky tarifů, vybavení, rezervací a akcí a stejné údaje jako profil na mapách.',
@@ -105,7 +105,7 @@ const raw = {
 
   endTitle: 'Další krok',
   endText: 'Chcete vědět, jestli má váš web technické chyby, které brání indexaci stránek tarifů nebo rezervací? Začněte bezplatným technickým auditem.',
-  endCta: 'Chci bezplatný technický audit',
+  endCta: 'Chci bezplatný audit',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro počítačové herny',

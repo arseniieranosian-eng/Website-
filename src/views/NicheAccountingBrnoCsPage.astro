@@ -1,6 +1,8 @@
 ---
 // Niche landing page "SEO pro účetní kanceláře v Brně" (cs), brief of 31.10.2026. Built only when NICHE_READY.nicheAccountingBrno is true (routes.ts); needs B2 (data/niche-accounting-brno-cs.ts).
 // Own structure from the brief. No quote, no video, no Review / Offer markup.
+import FormatCards from '../components/FormatCards.astro';
+import { NICHE_PRICE } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import { META } from '../i18n/meta';
@@ -49,7 +51,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
   <section class="section section--grey">
     <div class="container narrow">
       <h2>{C.priceTitle}</h2>
-      <p class="answer">{C.priceAnswer}</p>
+      <FormatCards lang="cs" monthly={NICHE_PRICE.accounting.monthly} scope={NICHE_PRICE.accounting.scope} />
     </div>
   </section>
 

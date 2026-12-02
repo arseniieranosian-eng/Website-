@@ -33,8 +33,8 @@ const raw = {
   // line under the H1 (rule B): the translation-agency case only; Brno is not mentioned here
   priceLine: priceLineCs('accounting'), // under the hero buttons (brief of 03.12.2026)
   lead: SUMMARIES['/seo-pro-ucetni-kancelare-brno/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
-  heroAudit: 'Požádat o bezplatný audit',
-  heroConsulting: 'Konzultace',
+  heroAudit: 'Chci bezplatný audit',
+  heroConsulting: 'Domluvit konzultaci',
 
   // The remark of the consulted accounting firm about warm clients (30.11.2026): the city does not matter, so the text is the one of the Prague page (one source: niche-accounting-cs.ts).
   warmTitle: NICHE_ACCOUNTING_CS.warmTitle,
@@ -80,8 +80,8 @@ const raw = {
 
   endTitle: 'Chcete vědět, jaké technické chyby má váš web?',
   endText: 'Bezplatný audit se týká jen technických chyb. Prezentaci pošlu do 24 hodin, bez hovoru a bez závazku.',
-  endCta: 'Požádat o bezplatný audit',
-  endConsulting: 'Konzultace',
+  endCta: 'Chci bezplatný audit',
+  endConsulting: 'Domluvit konzultaci',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro účetní kanceláře v Brně',

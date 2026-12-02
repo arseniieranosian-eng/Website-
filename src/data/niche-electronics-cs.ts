@@ -31,7 +31,7 @@ const raw = {
   updatedLabel: 'Aktualizováno',
 
   lead: SUMMARIES['/seo-pro-obchody-s-elektronikou/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
-  heroAudit: 'Chci bezplatný technický audit',
+  heroAudit: 'Chci bezplatný audit',
 
   diffTitle: 'Čím se SEO obchodu s technikou liší od jiných oborů?',
   diffAnswer: 'Obchod s technikou má velký katalog, filtry podle parametrů, varianty produktů a rychle se měnící nabídku. Hlavní práce proto spočívá v tom, aby vyhledávač viděl správné stránky kategorií a produktů a nenarážel na duplicity z filtrů, variant a vyprodaného zboží.',
@@ -132,7 +132,7 @@ const raw = {
   articlesMore: 'Číst článek',
   endTitle: 'Další krok',
   endText: 'Chcete vědět, jestli má váš e-shop technické chyby, které brání indexaci kategorií nebo produktů? Začněte bezplatným technickým auditem.',
-  endCta: 'Chci bezplatný technický audit',
+  endCta: 'Chci bezplatný audit',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro obchody s elektronikou',

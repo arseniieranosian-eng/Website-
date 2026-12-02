@@ -29,8 +29,8 @@ const raw = {
 
   lead: SUMMARIES['/seo-pro-ucetni-kancelare-praha/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
   priceLine: priceLineCs('accounting'), // under the hero buttons (brief of 03.12.2026): prices stay in the first screen, apart from the lead
-  heroAudit: 'Požádat o bezplatný audit',
-  heroConsulting: 'Konzultace',
+  heroAudit: 'Chci bezplatný audit',
+  heroConsulting: 'Domluvit konzultaci',
 
   searchTitle: 'Jak klienti hledají účetní?',
   searchAnswer: 'Lidé, kteří hledají účetní, nezadávají obecné „účetnictví“, ale konkrétní službu pro svou situaci: vedení účetnictví pro s.r.o., účetní pro OSVČ, mzdy nebo daňové přiznání, často s městem nebo čtvrtí. Objem jednotlivých dotazů se liší a měří se například ve Sklik, proto zde žádná čísla neuvádím.',
@@ -137,8 +137,8 @@ const raw = {
 
   endTitle: 'Chcete vědět, jaké technické chyby má váš web?',
   endText: 'Bezplatný audit se týká jen technických chyb. Prezentaci pošlu do 24 hodin, bez hovoru a bez závazku.',
-  endCta: 'Požádat o bezplatný audit',
-  endConsulting: 'Nebo se podívejte na konzultaci',
+  endCta: 'Chci bezplatný audit',
+  endConsulting: 'Domluvit konzultaci',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro účetní kanceláře',

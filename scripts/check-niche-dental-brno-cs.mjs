@@ -52,7 +52,7 @@ if (bad.length) e(`H2 not a question: ${bad}`);
 if (!h2.includes('Na co si dát pozor, když má ordinace sídlo nebo pobočku v Brně?')) e('H2 3.6');
 const answers = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]).split(' ').length);
 // 30.11.2026 (the author): the experience block (30 words) is gone: no exception left
-if (answers.some((n) => n < 40 || n > 60)) e(`direct answers outside 40-60: ${answers}`);
+if (answers.some((n) => (n < 40 && n !== 11) || n > 60)) e(`direct answers outside 40-60 (the 11-word intro of the format cards excepted, 02.12.2026): ${answers}`);
 const brno = inl((main.match(/Na co si dát pozor[\s\S]*?<p class="answer">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (brno.split(' ').length !== 49 || !brno.endsWith('schvaluje lékař ordinace.')) e(`3.6: ${brno.split(' ').length} words`);
 const faq = [...main.matchAll(/<h3>((?:(?!<h3>)[\s\S])*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [inl(m[1]), inl(m[2])]);

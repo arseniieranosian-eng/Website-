@@ -3,6 +3,7 @@
 // English caption, the capacity line and the status "free" dated 28 November 2026, 3 steps, audit block (37 words, 6 "not included"), price answer (71) with the rate note once, 4 format cards with the prices of the brief, 9 FAQ (48/49/54/54/52/49/52/47/54) =
 // all three "Get a free audit" buttons lead to /en/free-audit/?niche=translation-agencies (funnel of 28.11.2026), FAQPage (euro estimates in brackets removed from the markup by the site rule), no forbidden JSON-LD types, English links only (case page /en/case-studies/seo-translation-agency-half-year/), hreflang cs / en / ru / x-default on the three pages.
 import { readFileSync } from 'node:fs';
+import { checkFormatCards } from './format-cards-check.mjs';
 const errs = []; const e = (m) => errs.push(m);
 const P = 'dist/en/seo-for-translation-agencies-prague/index.html';
 const h = readFileSync(P, 'utf8');
@@ -46,10 +47,7 @@ if (!coop.includes('I work with no more than three firms from one industry at th
 if (!/free\b/.test(coop) || /volno/i.test(main)) e('status');
 const aud = (main.match(/What does the free audit include\?<\/h3>[\s\S]*?<\/section>/) || [''])[0];
 if (w(inl((aud.match(/<p class="answer">([\s\S]*?)<\/p>/) || [, ''])[1])) !== 37 || [...aud.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]).join('|') !== 'keywords|competition|maps|visibility in AI search|page speed|mobile version' || !/href="\/en\/free-audit\/\?niche=translation-agencies" data-cta="audit_block">Get a free audit<\/a>/.test(aud)) e('audit block');
-const price = (main.match(/How much does it cost\?<\/h3>[\s\S]*?<\/section>/) || [''])[0];
-if (w(inl((price.match(/<p class="answer">([\s\S]*?)<\/p>/) || [, ''])[1])) !== 71 || (txt(main).match(/24\.435 CZK per EUR/g) || []).length < 1) e('price answer');
-const cards = [...(main.match(/Which formats of cooperation are there\?<\/h3>[\s\S]*?<\/section>/) || [''])[0].matchAll(/<a class="card card--link" href="([^"]+)">[\s\S]*?<h3>([^<]*)<\/h3>[\s\S]*?<strong>([^<]*)<\/strong>/g)].map((m) => [m[1], m[2], inl(m[3])]);
-if (JSON.stringify(cards) !== JSON.stringify([['/en/consulting/', 'Consulting', 'from 2,000 CZK (approx. €80)'], ['/en/3-month-start/', '3-month start', '50,000 CZK (approx. €2,050)'], ['/en/full-seo/', 'Full SEO for a year', 'from 15,000 CZK per month (approx. €610)'], ['/en/maps/', 'Maps (Google + Mapy.com)', 'priced separately']]) || !main.includes('I cannot guarantee time or result.')) e(`format cards: ${JSON.stringify(cards)}`);
+checkFormatCards(main, { lang: 'en', monthly: 15000 }, e); // price block: intro + 4 cards + rate note (brief of 02.12.2026)
 if (!/href="\/en\/reviews\/">Client reviews<\/a>/.test(main)) e('reviews link');
 const faq = [...(main.match(/Frequently asked questions<\/h2>[\s\S]*?<\/section>/) || [''])[0].matchAll(/<h3>((?:(?!<h3>)[\s\S])*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [inl(m[1]), inl(m[2])]);
 if (faq.length !== 9 || faq.map(([, a]) => w(a)).join() !== '48,49,54,54,52,49,52,48,54') e(`FAQ: ${faq.map(([, a]) => w(a))}`);
@@ -64,7 +62,7 @@ if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i)
 const body = txt(main);
 if (/4[–-]8 weeks|months 3[–-]6|significant|certified|sworn|\bEU\b|rating/i.test(body)) e('forbidden wording');
 const eur = [...body.matchAll(/€\s?[\d,]+/g)].map((m) => m[0].replace(/\s/g, ''));
-if (eur.some((x) => !['€610', '€2,050', '€80', '€120'].includes(x))) e(`EUR amounts: ${eur}`);
+if (eur.some((x) => !['€610', '€2,050', '€80', '€120', '€1,020'].includes(x))) e(`EUR amounts: ${eur}`);
 if ((main.match(/href="\/en\/free-audit\/\?niche=translation-agencies"/g) || []).length !== 3 || /href="\/en\/free-audit\/"/.test(main)) e('the three audit buttons must carry ?niche=translation-agencies');
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
 const related = (main.match(/<h2[^>]*>Related articles<\/h2>[\s\S]*?<\/section>/) || [''])[0];

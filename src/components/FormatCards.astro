@@ -1,0 +1,50 @@
+---
+// "Kolik to stojí?" block of the niche pages (brief of 02.12.2026): an intro line + four format cards instead of the price paragraph.
+// The niche page is the entrance of the funnel: the free audit comes first, the format is chosen after it. One shared component for cs and en;
+// the only per-page values are the Full SEO monthly price (niche-prices.ts) and the optional "depends on the size of the site" line.
+// The cards are plain cards (no JSON-LD, no Product/Offer); the links inside are text links, not buttons, so they do not compete with the main CTA.
+import { META } from '../i18n/meta';
+import { path } from '../i18n/routes';
+
+interface Props { lang: 'cs' | 'en'; monthly: number; scope?: boolean; intro?: boolean }
+const { lang, monthly, scope = false, intro = true } = Astro.props;
+const NB = ' ';
+const kc = (n: number) => (lang === 'cs' ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) : n.toLocaleString('en-US')) + NB + (lang === 'cs' ? 'Kč' : 'CZK');
+const eur = (n: number) => `${Math.round(n / 24.435 / 10) * 10}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const e = (n: number) => `(approx.${NB}€${eur(n)})`;
+const name = (k: 'consulting' | 'start' | 'fullSeo' | 'maps') => META[k][lang].name;
+const T = lang === 'cs' ? {
+  intro: 'Začnete bezplatným auditem technických chyb. Formát spolupráce vybereme až po něm.',
+  more: ['Více o konzultaci', 'Více o SEO Startu', 'Více o Full SEO', 'Více o mapách'],
+  cards: [
+    { k: 'consulting', price: `od ${kc(2000)} za hodinu`, line: `${kc(3000)} s auditem a plánem na 12${NB}měsíců`, text: 'Rozhovor o webu a dalším postupu.' },
+    { k: 'start', price: `${kc(50000)} za 3${NB}měsíce`, line: `${kc(25000)} na začátku, dalších ${kc(25000)} po dohodě`, text: 'Písemná smlouva.' },
+    { k: 'fullSeo', price: `od ${kc(monthly)} měsíčně`, line: 'Roční písemná smlouva, každý měsíc se platí předem.', text: scope ? 'Cena podle rozsahu webu.' : '' },
+    { k: 'maps', price: 'Samostatně za zvláštní cenu, součástí Startu i Full SEO.', line: 'Minimální délka 4 měsíce.', text: '', plain: true },
+  ],
+  note: '',
+} : {
+  intro: 'You start with a free audit of technical errors. We choose the format after it.',
+  more: ['Learn more', 'Learn more', 'Learn more', 'Learn more'],
+  cards: [
+    { k: 'consulting', price: `from ${kc(2000)} per hour ${e(2000)}`, line: `${kc(3000)} ${e(3000)} with an audit and a 12-month plan`, text: '' },
+    { k: 'start', price: `${kc(50000)} for 3 months ${e(50000)}`, line: `${kc(25000)} ${e(25000)} at the start, another ${kc(25000)} by agreement`, text: 'Written contract.' },
+    { k: 'fullSeo', price: `from ${kc(monthly)} per month ${e(monthly)}`, line: 'One-year written contract, each month paid in advance.', text: scope ? 'The price depends on the size of the website.' : '' },
+    { k: 'maps', price: 'Priced separately; included in Start and Full SEO.', line: 'Minimum 4 months.', text: '', plain: true },
+  ],
+  note: 'Prices are in Czech koruna. Euro amounts are approximate, at the Czech National Bank rate of 27 November 2026: 1 EUR = 24.435 CZK.',
+};
+---
+{intro && <p class="answer">{T.intro}</p>}
+<div class="grid grid-2 format-cards">
+  {T.cards.map((c, i) => (
+    <div class="card format-card">
+      <h3>{name(c.k as any)}</h3>
+      <p class={c.plain ? 'format-card__price format-card__price--plain' : 'format-card__price'}>{c.plain ? c.price : <strong>{c.price}</strong>}</p>
+      <p>{c.line}</p>
+      {c.text && <p>{c.text}</p>}
+      <a class="link-arrow" href={path(c.k as any, lang)}>{T.more[i]}</a>
+    </div>
+  ))}
+</div>
+{T.note && <p class="muted small">{T.note}</p>}
