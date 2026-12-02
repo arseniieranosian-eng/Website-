@@ -7,7 +7,7 @@ const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
 const URL_PATH = '/seo-pro-strojirenske-firmy/';
 const NAME = 'SEO a GEO/AEO pro strojírenské firmy'; // the breadcrumb label (META name)
 const H1 = 'SEO a GEO/AEO pro strojírenské firmy: poptávky z Googlu a AI';
-const TITLE = 'SEO pro strojírenské firmy a výrobu | Eranosian';
+const TITLE = 'SEO pro strojírenské firmy od 20 000 Kč/měs';
 const DESC = 'Dělám SEO a GEO/AEO pro strojírenské a výrobní firmy: stránky technologií, PDF katalogy, poptávkový formulář. Audit zdarma.';
 const SECTIONS = [H1, 'Co pro strojírenskou firmu dělám?', 'Pro koho je to a pro koho ne?', 'Co vidím na webech strojírenských firem?', 'Ukázka auditu ze související oblasti', 'Co obsahuje bezplatný audit a co ne?', 'Jak spolupráce probíhá?', 'Kolik to stojí?', 'Časté otázky', 'Další články', 'Další krok'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/seo-a-geo/', '/o-mne/'];
@@ -23,7 +23,7 @@ const main = (h.match(/<main[\s\S]*?<\/main>/) || [h])[0];
 const mainTxt = txt(main);
 const title = norm(dec(h.match(/<title>([\s\S]*?)<\/title>/)[1]));
 const desc = norm(dec(h.match(/<meta name="description" content="([^"]*)"/)[1]));
-if (title !== TITLE || title.length > 55) e(`title: ${title} (${title.length})`);
+if (title !== TITLE || title.length > 50) e(`title: ${title} (${title.length})`);
 if (desc !== DESC || desc.length > 150) e(`description: ${desc} (${desc.length})`);
 if (title.replace(/ \| Eranosian$/, '') === H1) e('title must differ from H1');
 if (!h.includes(`<link rel="canonical" href="${BASE}${URL_PATH}">`)) e('canonical');

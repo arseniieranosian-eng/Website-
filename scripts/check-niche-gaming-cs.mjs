@@ -7,7 +7,7 @@ const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
 const URL_PATH = '/seo-pro-pocitacove-herny-praha/';
 const NAME = 'SEO a GEO/AEO pro počítačové herny v Praze'; // the breadcrumb label (META name)
 const H1 = 'SEO a GEO/AEO pro počítačové herny v Praze: rezervace z Googlu a AI';
-const TITLE = 'SEO pro počítačové herny a herní kluby | Eranosian';
+const TITLE = 'SEO pro počítačové herny od 15 000 Kč/měs';
 const DESC = 'Dělám SEO a GEO/AEO pro počítačové herny a herní kluby v Praze: služby, tarify, rezervace, akce, FAQ. Technický audit zdarma.';
 const SECTIONS = [H1, 'Co pro počítačovou hernu dělám?', 'Pro koho je to a pro koho ne?', 'Co obsahuje bezplatný audit a co ne?', 'Jak spolupráce probíhá?', 'Kolik to stojí?', 'Časté otázky', 'Další krok'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/seo-a-geo/', '/o-mne/'];
@@ -23,7 +23,7 @@ const main = (h.match(/<main[\s\S]*?<\/main>/) || [h])[0];
 const mainTxt = txt(main);
 const title = norm(dec(h.match(/<title>([\s\S]*?)<\/title>/)[1]));
 const desc = norm(dec(h.match(/<meta name="description" content="([^"]*)"/)[1]));
-if (title !== TITLE || title.length > 55 || title.length < 50) e(`title: ${title} (${title.length})`);
+if (title !== TITLE || title.length > 50) e(`title: ${title} (${title.length})`);
 if (desc !== DESC || desc.length > 150) e(`description: ${desc} (${desc.length})`);
 if (title.replace(/ \| Eranosian$/, '') === H1 || /Mapy/.test(title)) e('title must differ from H1 and not contain "Mapy"');
 if (!h.includes(`<link rel="canonical" href="${BASE}${URL_PATH}">`)) e('canonical');

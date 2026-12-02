@@ -7,7 +7,7 @@ const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
 const URL_PATH = '/seo-pro-realitni-kancelare-praha/';
 const NAME = 'SEO pro realitní kanceláře v Praze'; // the breadcrumb label (META name)
 const H1 = 'SEO a GEO/AEO pro realitní kanceláře v Praze: poptávky z Googlu a AI';
-const TITLE = 'SEO pro realitní kanceláře Praha | Eranosian';
+const TITLE = 'SEO pro realitní kanceláře Praha od 24 000 Kč/měs';
 const DESC = 'Dělám SEO a GEO/AEO pro realitní kanceláře v Praze: stránky nabídek a čtvrtí, indexace, Mapy.com. Bezplatný technický audit.';
 const SECTIONS = [H1, 'Co pro realitní kancelář v Praze konkrétně dělám?', 'Jak spolupracuji s realitními kancelářemi?', 'Co zahrnuje bezplatný audit?', 'Kolik to stojí?', 'Jaké formáty spolupráce existují?', 'Co říkají klienti?', 'Často kladené otázky', 'Zjistěte, jestli má váš web technické chyby'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/recenze/', '/o-mne/', '/kontakt/', '/seo-pro-prekladatelske-agentury-praha/'];
@@ -34,7 +34,7 @@ const mainTxt = txt(main);
 const body = txt(h);
 const title = norm(dec(h.match(/<title>([\s\S]*?)<\/title>/)[1]));
 const desc = norm(dec(h.match(/<meta name="description" content="([^"]*)"/)[1]));
-if (title !== TITLE || title.length > 55) e(`title: ${title} (${title.length})`);
+if (title !== TITLE || title.length > 50) e(`title: ${title} (${title.length})`);
 if (desc !== DESC || desc.length > 150) e(`description: ${desc} (${desc.length})`);
 if (title.replace(/ \| Eranosian$/, '') === H1) e('title must differ from H1');
 if (!h.includes(`<link rel="canonical" href="${BASE}${URL_PATH}">`)) e('canonical');
@@ -87,7 +87,7 @@ const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\
 const by = (t) => ld.find((n) => n['@type'] === t);
 const wp = ld.find((n) => n['@type'] === 'WebPage' && n['@id'] === `${BASE}${URL_PATH}#webpage`);
 const sv = ld.find((n) => n['@type'] === 'Service' && n['@id'] === `${BASE}${URL_PATH}#service`);
-if (!wp || wp.name !== 'SEO pro realitní kanceláře Praha' || wp.description !== DESC || wp.about['@id'] !== sv?.['@id'] || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
+if (!wp || wp.name !== TITLE || wp.description !== DESC || wp.about['@id'] !== sv?.['@id'] || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
 if (!sv || sv.areaServed !== 'Praha' || sv.audience?.audienceType !== 'realitní kanceláře' || sv.offers) e('Service: Praha, audience, no offers');
 const how = by('HowTo');
 const coop = (main.match(/Jak spolupracuji s realitními kancelářemi\?[\s\S]*?<\/section>/) || [''])[0];

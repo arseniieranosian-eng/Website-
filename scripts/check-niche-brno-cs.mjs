@@ -7,7 +7,7 @@ const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
 const URL_PATH = '/seo-pro-prekladatelske-agentury-brno/';
 const NAME = 'SEO pro překladatelské agentury v Brně'; // the breadcrumb label (META name)
 const H1 = 'SEO a GEO/AEO pro překladatelské agentury v Brně: poptávky z Googlu a AI';
-const TITLE = 'SEO pro překladatelské agentury Brno | Eranosian';
+const TITLE = 'SEO překladatelské agentury Brno od 15 000 Kč/měs';
 const DESC = 'Pomáhám překladatelským agenturám v Brně s B2B poptávkami přes Google a Mapy.com. Prezentace bezplatného auditu do 24 hodin.';
 const SECTIONS = [H1, 'Co pro překladatelskou agenturu v Brně konkrétně dělám?', 'Jak to funguje v praxi? Případová studie', 'Jak spolupracuji s překladatelskými agenturami?', 'Co zahrnuje bezplatný audit?', 'Kolik to stojí?', 'Jaké formáty spolupráce existují?', 'Co říkají klienti?', 'Další články pro agentury', 'Často kladené otázky', 'Zjistěte, jestli má váš web technické chyby'];
 const LINKS = ['/audit-zdarma/', '/pripadove-studie/seo-prekladatelska-agentura/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/recenze/', '/o-mne/', '/kontakt/', '/seo-pro-prekladatelske-agentury-praha/'];
@@ -34,7 +34,7 @@ const mainTxt = txt(main);
 const body = txt(h);
 const title = norm(dec(h.match(/<title>([\s\S]*?)<\/title>/)[1]));
 const desc = norm(dec(h.match(/<meta name="description" content="([^"]*)"/)[1]));
-if (title !== TITLE || title.length > 55) e(`title: ${title} (${title.length})`);
+if (title !== TITLE || title.length > 50) e(`title: ${title} (${title.length})`);
 if (desc !== DESC || desc.length > 150) e(`description: ${desc} (${desc.length})`);
 if (title.replace(/ \| Eranosian$/, '') === H1) e('title must differ from H1');
 if (!h.includes(`<link rel="canonical" href="${BASE}${URL_PATH}">`)) e('canonical');
@@ -86,7 +86,7 @@ const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\
 const by = (t) => ld.find((n) => n['@type'] === t);
 const wp = ld.find((n) => n['@type'] === 'WebPage' && n['@id'] === `${BASE}${URL_PATH}#webpage`);
 const sv = ld.find((n) => n['@type'] === 'Service' && n['@id'] === `${BASE}${URL_PATH}#service`);
-if (!wp || wp.name !== 'SEO pro překladatelské agentury Brno' || wp.description !== DESC || wp.about['@id'] !== sv?.['@id'] || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
+if (!wp || wp.name !== TITLE || wp.description !== DESC || wp.about['@id'] !== sv?.['@id'] || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
 if (!sv || sv.areaServed !== 'Brno' || sv.audience?.audienceType !== 'překladatelské agentury' || sv.offers) e('Service: Praha, audience, no offers');
 const how = by('HowTo');
 const coop = (main.match(/Jak spolupracuji s překladatelskými agenturami\?[\s\S]*?<\/section>/) || [''])[0];

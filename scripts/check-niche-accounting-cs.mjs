@@ -7,7 +7,7 @@ const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
 const URL_PATH = '/seo-pro-ucetni-kancelare-praha/';
 const NAME = 'SEO pro účetní kanceláře v Praze'; // the breadcrumb label (META name)
 const H1 = 'SEO a GEO/AEO pro účetní kanceláře v Praze: poptávky z Googlu a AI';
-const TITLE = 'SEO pro účetní kanceláře Praha | Eranosian';
+const TITLE = 'SEO pro účetní kanceláře Praha od 15 000 Kč/měs';
 const DESC = 'Dělám SEO a GEO/AEO pro účetní kanceláře v Praze: stránky služeb, FAQ a struktura webu. Bezplatný audit technických chyb.';
 const SECTIONS = [H1, 'Co klienty účetních trápí nejvíc?', 'Čím se klienti z vyhledávání liší od klientů z reklamy?', 'Jak spolupráce vypadá?', 'Kolik to stojí?', 'Co jsem zjistil na webech účetních kanceláří?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má váš web?'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/seo-a-geo/', '/o-mne/'];
@@ -25,7 +25,7 @@ const main = (h.match(/<main[\s\S]*?<\/main>/) || [h])[0];
 const mainTxt = txt(main);
 const title = norm(dec(h.match(/<title>([\s\S]*?)<\/title>/)[1]));
 const desc = norm(dec(h.match(/<meta name="description" content="([^"]*)"/)[1]));
-if (title !== TITLE || title.length > 55) e(`title: ${title} (${title.length})`);
+if (title !== TITLE || title.length > 50) e(`title: ${title} (${title.length})`);
 if (desc !== DESC || desc.length > 150) e(`description: ${desc} (${desc.length})`);
 if (title.replace(/ \| Eranosian$/, '') === H1) e('title must differ from H1');
 if (/více klientů|garantovaně|za 24 hodin/i.test(title + ' ' + desc)) e('no "více klientů / garantovaně / za 24 hodin" in the meta');
@@ -68,7 +68,7 @@ const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\
 const by = (t) => ld.filter((n) => n['@type'] === t);
 const wp = by('WebPage').find((n) => n['@id'] === `${BASE}${URL_PATH}#webpage`);
 const sv = by('Service').find((n) => n['@id'] === `${BASE}${URL_PATH}#service`);
-if (!wp || wp.name !== 'SEO pro účetní kanceláře Praha' || wp.description !== DESC || wp.about['@id'] !== sv?.['@id'] || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
+if (!wp || wp.name !== TITLE || wp.description !== DESC || wp.about['@id'] !== sv?.['@id'] || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
 if (!sv || sv.areaServed !== 'Praha' || sv.serviceType !== 'SEO a GEO/AEO pro účetní kanceláře' || sv.offers) e('Service: Praha, serviceType, no Offer');
 const fq = by('FAQPage')[0];
 const visFaq = [...main.matchAll(/<div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>/g)].map((m) => [txt(m[1]), txt(m[2])]);

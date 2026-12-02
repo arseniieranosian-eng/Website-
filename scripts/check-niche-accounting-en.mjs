@@ -13,7 +13,7 @@ const w = (s) => s.split(' ').length;
 const title = dec(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
 const desc = dec(h.match(/<meta name="description" content="([^"]*)"/)[1]);
 const h1 = txt((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]);
-if (title !== 'SEO for Accounting Firms in Prague | Eranosian' || title.length !== 46) e(`title ${title.length}`);
+if (title !== 'Accounting Firm SEO Prague from 15,000 CZK/mo' || title.length !== 45) e(`title ${title.length}`);
 if (desc !== 'SEO and GEO/AEO for accounting firms in Prague: site structure, service pages, FAQ and a free audit of technical errors.' || desc.length !== 120 || /free audit/i.test(desc) && /\b(get|request|order)\b/i.test(desc)) e(`description ${desc.length}`);
 if (h1 !== 'SEO and GEO/AEO for accounting firms in Prague: enquiries from Google and AI' || h1.length !== 76 || title.replace(/ \| Eranosian$/, '') === h1) e('H1');
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/en/seo-for-accounting-firms-prague/">') || !h.includes('<html lang="en"')) e('canonical / lang');

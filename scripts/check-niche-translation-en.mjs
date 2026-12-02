@@ -14,7 +14,7 @@ const w = (s) => s.split(' ').length;
 const title = dec(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
 const desc = dec(h.match(/<meta name="description" content="([^"]*)"/)[1]);
 const h1 = txt((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]);
-if (title !== 'SEO for Translation Agencies in Prague | Eranosian' || title.length !== 50) e(`title ${title.length}`);
+if (title !== 'Translation Agency SEO Prague from 15,000 CZK/mo' || title.length !== 48) e(`title ${title.length}`);
 if (desc !== 'SEO and GEO/AEO for translation agencies in Prague: language pairs, services, B2B pages and a free audit of technical errors.' || desc.length !== 125) e(`description ${desc.length}`);
 if (h1 !== 'SEO and GEO/AEO for translation agencies in Prague: enquiries from Google and AI' || h1.length !== 80 || title.replace(/ \| Eranosian$/, '') === h1) e('H1');
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/en/seo-for-translation-agencies-prague/">') || !h.includes('<html lang="en"')) e('canonical / lang');

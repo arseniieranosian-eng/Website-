@@ -14,7 +14,7 @@ const inl = (s) => txt(s.replace(/<[^>]+>/g, ''));
 const title = txt(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
 const desc = h.match(/<meta name="description" content="([^"]*)"/)[1];
 const h1 = txt((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]);
-if (title !== 'SEO pro zubní ordinace Brno | Eranosian' || title.length !== 39) e(`title ${title.length}`);
+if (title !== 'SEO pro zubní ordinace Brno od 24 000 Kč/měs' || title.length !== 44) e(`title ${title.length}`);
 if (h1 !== 'SEO a GEO/AEO pro zubní ordinace v Brně: stránky služeb a FAQ' || h1.length !== 61) e(`H1 ${h1.length}`);
 if (desc !== 'SEO a GEO/AEO pro zubní ordinace v Brně: audit technických chyb webu, stránky služeb a FAQ. Výsledek ani termín nezaručuji.' || desc.length !== 123) e(`description ${desc.length}`);
 if (title.replace(/ \| Eranosian$/, '') === h1 || /požádejte|\d\s*Kč|zaručuji(?! )/.test(desc.replace('nezaručuji', ''))) e('Title must differ from H1; no CTA / price in the Description');

@@ -1,5 +1,10 @@
 import type { Lang, PageKey } from './routes';
 import { META_UK } from './meta-uk';
+import { NICHE_PRICE, type NicheId } from '../data/niche-prices';
+
+// Title of the niche pages (brief of 02.12.2026): "<key> od <Full SEO price> Kč/měs" (cs) / "<key> from <price> CZK/mo" (en), no brand, at most 50 characters; the price is the niche price of the page (data/niche-prices.ts, one source).
+const nicheTitleCs = (key: string, id: NicheId) => `${key} od ${String(NICHE_PRICE[id].monthly).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč/měs`;
+const nicheTitleEn = (key: string, id: NicheId) => `${key} from ${String(NICHE_PRICE[id].monthly).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} CZK/mo`;
 
 // Unique title / meta description / H1 for every page and language.
 // `name` is the short label used in navigation and breadcrumbs.
@@ -854,7 +859,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheBrno: {
     cs: {
       name: 'SEO pro překladatelské agentury v Brně',
-      title: 'SEO pro překladatelské agentury Brno | Eranosian',
+      title: nicheTitleCs('SEO překladatelské agentury Brno', 'translation'),
       description: 'Pomáhám překladatelským agenturám v Brně s B2B poptávkami přes Google a Mapy.com. Prezentace bezplatného auditu do 24 hodin.',
       h1: 'SEO a GEO/AEO pro překladatelské agentury v Brně: poptávky z Googlu a AI',
     },
@@ -869,13 +874,13 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheAccounting: {
     cs: {
       name: 'SEO pro účetní kanceláře v Praze',
-      title: 'SEO pro účetní kanceláře Praha | Eranosian',
+      title: nicheTitleCs('SEO pro účetní kanceláře Praha', 'accounting'),
       description: 'Dělám SEO a GEO/AEO pro účetní kanceláře v Praze: stránky služeb, FAQ a struktura webu. Bezplatný audit technických chyb.',
       h1: 'SEO a GEO/AEO pro účetní kanceláře v Praze: poptávky z Googlu a AI',
     },
     en: {
       name: 'SEO for accounting firms in Prague',
-      title: 'SEO for Accounting Firms in Prague | Eranosian',
+      title: nicheTitleEn('Accounting Firm SEO Prague', 'accounting'),
       description: 'SEO and GEO/AEO for accounting firms in Prague: site structure, service pages, FAQ and a free audit of technical errors.',
       h1: 'SEO and GEO/AEO for accounting firms in Prague: enquiries from Google and AI',
     },
@@ -889,7 +894,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheAccountingBrno: {
     cs: {
       name: 'SEO pro účetní kanceláře v Brně',
-      title: 'SEO pro účetní kanceláře Brno: GEO/AEO | Eranosian',
+      title: nicheTitleCs('SEO pro účetní kanceláře Brno', 'accounting'),
       description: 'Dělám SEO a GEO/AEO pro účetní kanceláře v Brně: stránky služeb, FAQ, struktura pro vyhledávání i AI. Požádejte o bezplatný audit.',
       h1: 'SEO a GEO/AEO pro účetní kanceláře v Brně: poptávky z Googlu a AI',
     },
@@ -899,7 +904,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheDental: {
     cs: {
       name: 'SEO pro zubní ordinace v Praze',
-      title: 'SEO pro zubní ordinace Praha | Eranosian',
+      title: nicheTitleCs('SEO pro zubní ordinace Praha', 'dental'),
       description: 'Dělám SEO a GEO/AEO pro zubní ordinace v Praze: technický základ webu, stránky služeb, FAQ. Požádejte o bezplatný technický audit.',
       h1: 'SEO a GEO/AEO pro zubní ordinace v Praze: poptávky z Googlu a AI',
     },
@@ -909,7 +914,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheDentalBrno: {
     cs: {
       name: 'SEO pro zubní ordinace Brno',
-      title: 'SEO pro zubní ordinace Brno | Eranosian',
+      title: nicheTitleCs('SEO pro zubní ordinace Brno', 'dental'),
       description: 'SEO a GEO/AEO pro zubní ordinace v Brně: audit technických chyb webu, stránky služeb a FAQ. Výsledek ani termín nezaručuji.',
       h1: 'SEO a GEO/AEO pro zubní ordinace v Brně: stránky služeb a FAQ',
     },
@@ -919,7 +924,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheRealtyBrno: {
     cs: {
       name: 'SEO pro realitní kanceláře v Brně',
-      title: 'SEO pro realitní kanceláře Brno | Eranosian',
+      title: nicheTitleCs('SEO pro realitní kanceláře Brno', 'realty'),
       description: 'Dělám SEO a GEO/AEO pro realitní kanceláře v Brně: nabídky, lokality, indexace, FAQ. Požádejte o bezplatný technický audit.',
       h1: 'SEO a GEO/AEO pro realitní kanceláře v Brně: poptávky z Googlu a AI',
     },
@@ -939,7 +944,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheElectronics: {
     cs: {
       name: 'SEO pro obchody s elektronikou',
-      title: 'SEO pro obchody s elektronikou | Eranosian',
+      title: nicheTitleCs('SEO pro obchody s elektronikou', 'electronics'),
       description: 'Dělám SEO a GEO/AEO pro obchody s elektronikou a technikou: kategorie, filtry, varianty produktů, FAQ. Bezplatný technický audit.',
       h1: 'SEO a GEO/AEO pro obchody s elektronikou: objednávky z Googlu a AI',
     },
@@ -954,7 +959,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheGaming: {
     cs: {
       name: 'SEO a GEO/AEO pro počítačové herny v Praze',
-      title: 'SEO pro počítačové herny a herní kluby | Eranosian',
+      title: nicheTitleCs('SEO pro počítačové herny', 'gaming'),
       description: 'Dělám SEO a GEO/AEO pro počítačové herny a herní kluby v Praze: služby, tarify, rezervace, akce, FAQ. Technický audit zdarma.',
       h1: 'SEO a GEO/AEO pro počítačové herny v Praze: rezervace z Googlu a AI',
     },
@@ -969,7 +974,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheMachinery: {
     cs: {
       name: 'SEO a GEO/AEO pro strojírenské firmy',
-      title: 'SEO pro strojírenské firmy a výrobu | Eranosian',
+      title: nicheTitleCs('SEO pro strojírenské firmy', 'machinery'),
       description: 'Dělám SEO a GEO/AEO pro strojírenské a výrobní firmy: stránky technologií, PDF katalogy, poptávkový formulář. Audit zdarma.',
       h1: 'SEO a GEO/AEO pro strojírenské firmy: poptávky z Googlu a AI',
     },
@@ -979,7 +984,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheTypography: {
     cs: {
       name: 'SEO a GEO/AEO pro tiskárny a polygrafii',
-      title: 'SEO pro tiskárny a polygrafii | Eranosian',
+      title: nicheTitleCs('SEO pro tiskárny a polygrafii', 'printing'),
       description: 'Dělám SEO a GEO/AEO pro tiskárny a polygrafické firmy: katalog, varianty produktů, kalkulačky, FAQ. Technický audit zdarma.',
       h1: 'SEO a GEO/AEO pro tiskárny a polygrafii: poptávky z Googlu a AI',
     },
@@ -999,7 +1004,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheRealty: {
     cs: {
       name: 'SEO pro realitní kanceláře v Praze',
-      title: 'SEO pro realitní kanceláře Praha | Eranosian',
+      title: nicheTitleCs('SEO pro realitní kanceláře Praha', 'realty'),
       description: 'Dělám SEO a GEO/AEO pro realitní kanceláře v Praze: stránky nabídek a čtvrtí, indexace, Mapy.com. Bezplatný technický audit.',
       h1: 'SEO a GEO/AEO pro realitní kanceláře v Praze: poptávky z Googlu a AI',
     },
@@ -1014,7 +1019,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nichePardubice: {
     cs: {
       name: 'SEO pro překladatelské agentury v Pardubicích',
-      title: 'SEO překladatelských agentur Pardubice | Eranosian',
+      title: nicheTitleCs('SEO agentur překladů Pardubice', 'translation'),
       description: 'Dělám SEO a GEO/AEO pro překladatelské agentury v Pardubicích: jazykové páry, služby, Mapy.com. Bezplatný audit technických chyb.',
       h1: 'SEO a GEO/AEO pro překladatelské agentury v Pardubicích: poptávky z Googlu a AI',
     },
@@ -1029,13 +1034,13 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   nicheTranslation: {
     cs: {
       name: 'SEO pro překladatelské agentury v Praze',
-      title: 'SEO pro překladatelské agentury Praha | Eranosian',
+      title: nicheTitleCs('SEO překladatelské agentury Praha', 'translation'),
       description: 'Dělám SEO a GEO/AEO pro překladatelské agentury v Praze: jazykové páry, služby, B2B stránky. Bezplatný audit technických chyb.',
       h1: 'SEO a GEO/AEO pro překladatelské agentury v Praze: poptávky z Googlu a AI',
     },
     en: {
       name: 'SEO for translation agencies in Prague',
-      title: 'SEO for Translation Agencies in Prague | Eranosian',
+      title: nicheTitleEn('Translation Agency SEO Prague', 'translation'),
       description: 'SEO and GEO/AEO for translation agencies in Prague: language pairs, services, B2B pages and a free audit of technical errors.',
       h1: 'SEO and GEO/AEO for translation agencies in Prague: enquiries from Google and AI',
     },
