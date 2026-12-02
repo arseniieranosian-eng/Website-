@@ -1,6 +1,7 @@
 // Post-build check of the Russian niche landing /ru/seo-dlya-perevodcheskih-agentstv-praga/ (brief of 24.10.2026): meta, section order, answer-first, lists/tables, case lines with windows,
 // no absolute figures / names, no prices, no guarantees, FAQ = JSON-LD, Service without Offer, hreflang pair with the Czech page, inbound links, one capacity date everywhere.
 import { readFileSync } from './fs-clean.mjs';
+import { readFileSync as rawRead } from 'node:fs';
 
 const BASE = 'https://seo-eranosian.com';
 const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
@@ -10,7 +11,8 @@ const NAME = 'SEO для переводческих агентств в Праг
 const H1 = 'SEO и GEO/AEO для переводческих агентств в Праге: заявки из Google и ИИ';
 const TITLE = 'SEO для бюро переводов в Праге | Eranosian';
 const DESC = 'Делаю SEO и GEO/AEO для бюро переводов и агентств в Праге: страницы языковых пар, языковые версии, кейс. Бесплатный аудит.';
-const SECTIONS = [H1, 'Что я делаю для переводческого агентства?', 'Как это работает на практике?', 'Как я работаю с агентствами?', 'Что входит в бесплатный аудит?', 'Сколько это стоит?', 'Какие форматы сотрудничества есть?', 'Что говорят клиенты?', 'Частые вопросы', 'Закажите бесплатный технический аудит'];
+const SECTIONS = [H1, 'Как это работает на практике?', 'Что я делаю для переводческого агентства?', 'Как я работаю с агентствами?', 'Что говорят клиенты?', 'Частые вопросы', 'Закажите бесплатный технический аудит']; // audit / price / formats are H3 inside the cooperation block (2.12.2026)
+const H3S = ['Что входит в бесплатный аудит?', 'Сколько это стоит?', 'Какие форматы сотрудничества есть?'];
 const LINKS = ['/ru/besplatnyj-audit/', '/ru/konsultacii/', '/ru/start-3-mesyaca/', '/ru/full-seo/', '/ru/karty/', '/ru/seo-i-geo/', '/ru/kejsy/seo-perevodcheskoe-agentstvo-polgoda/', '/ru/otzyvy/', '/ru/obo-mne/'];
 const FORBIDDEN = ['гарантирую', 'гарантированно', 'первое место', 'топ-1', 'SEO агентств', 'нотариальн', 'заверенн', 'KB P', 'Quantum', 'Correct', 'AggregateRating', 'аудит за 24 часа', ' ×8', '×8 ', 'июнь к маю', 'GEO(?!/AEO)'];
 const dec = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -47,7 +49,19 @@ if (cnt(/href="\/ru\/kejsy\/seo-perevodcheskoe-agentstvo-polgoda\/"/g) < 1 || cn
 if (cnt(/class="btn btn--primary/g) !== 2) e('two buttons: hero and the closing CTA');
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (lead !== SUM['/ru/seo-dlya-perevodcheskih-agentstv-praga/'].replace(/\u00a0/g, ' ') && lead !== SUM['/ru/seo-dlya-perevodcheskih-agentstv-praga/']) e('summary block text'); const sw = lead.split(/\s+/).length; if (sw < 6 || sw > 60 || /\d/.test(lead.replace(/24/g, '').replace(/\d[\d\s]*Kč/g, ''))) e(`summary block: ${sw} words, no numbers except 24`);
-for (const hd of SECTIONS.slice(1, 7)) if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
+for (const hd of SECTIONS.slice(1, 4)) {
+  const m = h.match(new RegExp(`${hd.replace(/[?.«»]/g, '\\$&')}</h2>\\s*<p class="answer">([\\s\\S]*?)</p>`));
+  if (!m) { e(`answer-first: ${hd}`); continue; }
+}
+for (const hd of H3S) {
+  const m = h.match(new RegExp(`${hd.replace(/[?.«»]/g, '\\$&')}</h3>\\s*<p class="answer">([\\s\\S]*?)</p>`));
+  if (!m) { e(`answer-first h3: ${hd}`); continue; }
+}
+if (JSON.stringify([...h.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => txt(m[1])).filter((x) => H3S.includes(x))) !== JSON.stringify(H3S)) e('h3 order: audit, price, formats');
+const hRaw = rawRead('dist/ru/seo-dlya-perevodcheskih-agentstv-praga/index.html', 'utf8');
+const tocN = ((hRaw.match(/<nav[^>]*class="[^"]*toc[^"]*"[\s\S]*?<\/nav>/) || [''])[0].match(/<li/g) || []).length;
+if (tocN < 4 || tocN > 6) e(`contents: 4-6 items, got ${tocN}`);
+if (!/class="muted small hero-price">Консультация от 2\u00a0000\u00a0Kč, Full SEO для переводческих агентств от 15\u00a0000\u00a0Kč в месяц\. Остальные шаги выбираете после аудита\./.test(hRaw)) e('hero price line');
 // Steps, H3s, case lines, audit table + checklist
 if ([...(main.match(/<ol class="steps">([\s\S]*?)<\/ol>/) || [, ''])[1].matchAll(/<li><span>/g)].length !== 4) e('four steps');
 const h3 = [...main.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map((m) => txt(m[1]));

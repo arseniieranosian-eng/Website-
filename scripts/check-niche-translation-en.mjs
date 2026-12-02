@@ -20,12 +20,14 @@ if (h1 !== 'SEO and GEO/AEO for translation agencies in Prague: enquiries from G
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/en/seo-for-translation-agencies-prague/">') || !h.includes('<html lang="en"')) e('canonical / lang');
 if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a> · Published: <time datetime="[\d-]+">[\d.]+<\/time> · Updated: <time datetime="[\d-]+">[\d.]+<\/time>/.test(h)) e('byline');
 const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
-if (w(lead) !== 71 || !lead.startsWith('I work on SEO and GEO/AEO for translation agencies in Prague:') || !lead.endsWith('(approx. €610).')) e(`intro ${w(lead)}`);
+if (w(lead) !== 54 || !lead.startsWith('I work on SEO and GEO/AEO for translation agencies in Prague:') || !lead.endsWith('with no call and no obligation.')) e(`intro ${w(lead)}`);
 if (!/On this page/.test(main)) e('table of contents');
+if (!/<p class="muted small hero-price">A consultation costs from 2,000 CZK \(approx\. €80\), Full SEO from 15,000 CZK per month \(approx\. €610\)\. You choose the other steps after the audit\.<\/p>/.test(main)) e('hero price line');
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-const want = ['Is this page for you?', 'What do I do for a translation agency?', 'How does it work in practice? A case study', 'How do I work with translation agencies?', 'What does the free audit include?', 'How much does it cost?', 'Which formats of cooperation are there?', 'What do clients say?', 'Frequently asked questions', 'Related articles', 'Find out whether your website has technical errors'];
+const want = ['Is this page for you?', 'How does it work in practice? A case study', 'What do I do for a translation agency?', 'How do I work with translation agencies?', 'What do clients say?', 'Frequently asked questions', 'Related articles', 'Find out whether your website has technical errors'];
 if (h2.join('|') !== want.join('|')) e(`H2: ${h2}`);
-const ans = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]));
+const ans0 = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]));
+const ans = [ans0[0], ans0[2], ans0[1], ...ans0.slice(3)]; // order on the page: for you, case, what I do (restructured 2.12.2026)
 if (w(ans[0]) !== 54) e(`"Is this page for you?" ${w(ans[0])}`);
 if (w(ans[1]) !== 43) e(`what-I-do intro ${w(ans[1])}`);
 const doH3 = [...main.matchAll(/<div class="do-item">[\s\S]*?<h3>([^<]*)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [m[1], w(inl(m[2]))]);
@@ -39,14 +41,14 @@ if (!c2.includes('in June enquiries grew 8× compared with May (form and e-mail)
 if (/real (enquiries|number|growth)|in total|overall|over 4 months|4 months|half-year|half a year|six months|over 3 years|\+775/i.test(inl(caseSec).replace('seo-translation-agency-half-year', ''))) e('case: no total, no duration, no foreign figures');
 if (!/<a class="link-arrow" href="\/en\/case-studies\/seo-translation-agency-half-year\/">Read the full case study<\/a>/.test(caseSec)) e('case link');
 if (!caseSec.includes('Google AI Overview for the Czech query “překlady Praha”, captured 16 October 2026; the agency’s logo is blurred.') || !/niche-ai-overview-prekladatelska-agentura\.webp/.test(caseSec)) e('AI Overview screenshot + caption');
-const coop = (main.match(/How do I work with translation agencies\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
+const coop = (main.match(/How do I work with translation agencies\?<\/h2>[\s\S]*?(?=<h3>|<\/section>)/) || [''])[0];
 if (!coop.includes('I work with no more than three firms from one industry at the same time.') || !coop.includes('Status for translation agencies as of 28 November 2026: free.') || (coop.match(/<li>/g) || []).length !== 3) e('capacity line, dated status, 3 steps');
 if (!/free\b/.test(coop) || /volno/i.test(main)) e('status');
-const aud = (main.match(/What does the free audit include\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
+const aud = (main.match(/What does the free audit include\?<\/h3>[\s\S]*?<\/section>/) || [''])[0];
 if (w(inl((aud.match(/<p class="answer">([\s\S]*?)<\/p>/) || [, ''])[1])) !== 37 || [...aud.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]).join('|') !== 'keywords|competition|maps|visibility in AI search|page speed|mobile version' || !/href="\/en\/free-audit\/\?niche=translation-agencies" data-cta="audit_block">Get a free audit<\/a>/.test(aud)) e('audit block');
-const price = (main.match(/How much does it cost\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
+const price = (main.match(/How much does it cost\?<\/h3>[\s\S]*?<\/section>/) || [''])[0];
 if (w(inl((price.match(/<p class="answer">([\s\S]*?)<\/p>/) || [, ''])[1])) !== 71 || (txt(main).match(/24\.435 CZK per EUR/g) || []).length < 1) e('price answer');
-const cards = [...(main.match(/Which formats of cooperation are there\?<\/h2>[\s\S]*?<\/section>/) || [''])[0].matchAll(/<a class="card card--link" href="([^"]+)">[\s\S]*?<h3>([^<]*)<\/h3>[\s\S]*?<strong>([^<]*)<\/strong>/g)].map((m) => [m[1], m[2], inl(m[3])]);
+const cards = [...(main.match(/Which formats of cooperation are there\?<\/h3>[\s\S]*?<\/section>/) || [''])[0].matchAll(/<a class="card card--link" href="([^"]+)">[\s\S]*?<h3>([^<]*)<\/h3>[\s\S]*?<strong>([^<]*)<\/strong>/g)].map((m) => [m[1], m[2], inl(m[3])]);
 if (JSON.stringify(cards) !== JSON.stringify([['/en/consulting/', 'Consulting', 'from 2,000 CZK (approx. €80)'], ['/en/3-month-start/', '3-month start', '50,000 CZK (approx. €2,050)'], ['/en/full-seo/', 'Full SEO for a year', 'from 15,000 CZK per month (approx. €610)'], ['/en/maps/', 'Maps (Google + Mapy.com)', 'priced separately']]) || !main.includes('I cannot guarantee time or result.')) e(`format cards: ${JSON.stringify(cards)}`);
 if (!/href="\/en\/reviews\/">Client reviews<\/a>/.test(main)) e('reviews link');
 const faq = [...(main.match(/Frequently asked questions<\/h2>[\s\S]*?<\/section>/) || [''])[0].matchAll(/<h3>((?:(?!<h3>)[\s\S])*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [inl(m[1]), inl(m[2])]);

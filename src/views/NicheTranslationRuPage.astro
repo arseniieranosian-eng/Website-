@@ -3,6 +3,7 @@
 // Content: data/niche-translation-ru.ts. Own section order of the brief; no prices, no quote, no video, no agency names.
 import Base from '../layouts/Base.astro';
 import DoArt from '../components/DoArt.astro';
+import { priceLineRu } from '../data/niche-prices';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
@@ -26,23 +27,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--grey">
-    <div class="container narrow">
-      <h2>{C.doTitle}</h2>
-      <p class="answer">{C.doAnswer}</p>
-      <ol class="steps">{C.do.map((x) => <li><span>{x}</span></li>)}</ol>
-      {C.doParts.map((p) => (
-        <div class="do-item">
-          <DoArt kind={p.art} />
-          <div>
-            <h3>{p.h}</h3>
-            <p>{p.text}{p.link && <>{' '}<a href={t(p.link.page)}>{p.link.text}</a>.</>}</p>
-          </div>
-        </div>
-      ))}
+      <p class="muted small hero-price">{priceLineRu('translation')}</p>
     </div>
   </section>
 
@@ -65,16 +50,29 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
 
   <section class="section section--grey">
     <div class="container narrow">
-      <h2>{C.coopTitle}</h2>
-      <p class="answer">{C.coopAnswer}</p>
-      <p>{C.coopLinks.map((l, i) => <>{i > 0 && ' · '}<a class="link-arrow" href={t(l.page)}>{l.text}</a></>)}</p>
-      <p class="muted small">{C.coopNote}</p>
+      <h2>{C.doTitle}</h2>
+      <p class="answer">{C.doAnswer}</p>
+      <ol class="steps">{C.do.map((x) => <li><span>{x}</span></li>)}</ol>
+      {C.doParts.map((p) => (
+        <div class="do-item">
+          <DoArt kind={p.art} />
+          <div>
+            <h3>{p.h}</h3>
+            <p>{p.text}{p.link && <>{' '}<a href={t(p.link.page)}>{p.link.text}</a>.</>}</p>
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 
   <section class="section">
     <div class="container narrow">
-      <h2>{C.auditTitle}</h2>
+      <h2>{C.coopTitle}</h2>
+      <p class="answer">{C.coopAnswer}</p>
+      <p>{C.coopLinks.map((l, i) => <>{i > 0 && ' · '}<a class="link-arrow" href={t(l.page)}>{l.text}</a></>)}</p>
+      <p class="muted small">{C.coopNote}</p>
+
+      <h3>{C.auditTitle}</h3>
       <p class="answer">{C.auditAnswer}</p>
       <div class="table-wrap">
         <table class="compare">
@@ -85,31 +83,23 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
       <p>{C.auditChecksLead}</p>
       <ul class="checks">{C.auditChecks.map((x) => <li>{x}</li>)}</ul>
       <p>{C.auditNote}{' '}{C.auditLead}{' '}<a href={t('audit')}>{C.auditLink}</a>.</p>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container narrow">
-      <h2>{C.priceTitle}</h2>
+      <h3>{C.priceTitle}</h3>
       <p class="answer">{C.priceAnswer}</p>
-    </div>
-  </section>
 
-  <section class="section section--grey">
-    <div class="container narrow">
-      <h2>{C.formatsTitle}</h2>
+      <h3>{C.formatsTitle}</h3>
       <p class="answer">{C.formatsAnswer}</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--grey">
     <div class="container narrow">
-      <h2>{C.reviewsTitle}</h2>
+      <h2 data-toc="no">{C.reviewsTitle}</h2>
       <p>{C.reviewsText}{' '}<a href={t('reviews')}>{C.reviewsLink}</a>.</p>
     </div>
   </section>
 
-  <section class="section section--grey">
+  <section class="section">
     <div class="container narrow">
       <h2>{C.faqTitle}</h2>
       <div class="faq-open">{C.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>

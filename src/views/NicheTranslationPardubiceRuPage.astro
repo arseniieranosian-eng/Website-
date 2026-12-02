@@ -6,6 +6,7 @@ import DoArt from '../components/DoArt.astro';
 import ServiceArt from '../components/ServiceArt.astro';
 import YoutubeFacade from '../components/YoutubeFacade.astro';
 import QuoteCaption from '../components/QuoteCaption.astro';
+import { priceLineRu } from '../data/niche-prices';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
@@ -30,6 +31,7 @@ const cite = new URL(t('nichePardubice'), site).href;
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
       </div>
+      <p class="muted small hero-price">{priceLineRu('translation')}</p>
     </div>
   </section>
 
@@ -42,6 +44,24 @@ const cite = new URL(t('nichePardubice'), site).href;
         <img src={C.serpImage.src} width={C.serpImage.width} height={C.serpImage.height} alt={C.serpImage.alt} loading="lazy" decoding="async" />
         <figcaption>{C.serpImage.caption}</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.practiceTitle}</h2>
+      <p class="answer">{C.practiceAnswer}</p>
+      {C.practiceLine && <p>{C.practiceLine}</p>}
+      <p><a class="link-arrow" href={t('caseHalf')}>{C.practiceLink}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.videoTitle}</h2>
+      <p class="answer">{C.videoAnswer}</p>
+      <YoutubeFacade {...C.video} />
+      {C.weak && <p>{C.weak.text}{' '}<a href={path('postWeakSeo', 'ru')}>{C.weak.linkText}</a></p>}
     </div>
   </section>
 
@@ -67,41 +87,15 @@ const cite = new URL(t('nichePardubice'), site).href;
 
   <section class="section">
     <div class="container narrow">
-      <h2>{C.videoTitle}</h2>
-      <p class="answer">{C.videoAnswer}</p>
-      <YoutubeFacade {...C.video} />
-      {C.weak && <p>{C.weak.text}{' '}<a href={path('postWeakSeo', 'ru')}>{C.weak.linkText}</a></p>}
-    </div>
-  </section>
-
-  <section class="section section--grey">
-    <div class="container narrow">
-      <h2>{C.practiceTitle}</h2>
-      <p class="answer">{C.practiceAnswer}</p>
-      {C.practiceLine && <p>{C.practiceLine}</p>}
-      <p><a class="link-arrow" href={t('caseHalf')}>{C.practiceLink}</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container narrow">
       <h2>{C.coopTitle}</h2>
       <p class="answer">{C.coopAnswer}</p>
       <ol class="steps">{C.coopSteps.map((x) => <li><span>{x}</span></li>)}</ol>
-    </div>
-  </section>
 
-  <section class="section section--grey">
-    <div class="container narrow">
-      <h2>{C.auditTitle}</h2>
+      <h3>{C.auditTitle}</h3>
       <p class="answer">{C.auditAnswer}</p>
       <div class="btn-row"><a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a></div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container narrow">
-      <h2>{C.formatsTitle}</h2>
+      <h3>{C.formatsTitle}</h3>
       <p class="answer">{C.formatsAnswer}</p>
       <div class="grid grid-2">
         {C.formats.map((f) => (
@@ -118,7 +112,7 @@ const cite = new URL(t('nichePardubice'), site).href;
 
   <section class="section section--grey">
     <div class="container narrow">
-      <h2>{C.reviewsTitle}</h2>
+      <h2 data-toc="no">{C.reviewsTitle}</h2>
       <p>{C.reviewsText}{' '}<a href={t('reviews')}>{C.reviewsLink}</a>.</p>
     </div>
   </section>

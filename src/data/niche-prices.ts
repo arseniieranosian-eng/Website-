@@ -34,6 +34,10 @@ export const priceLineCs = (id: NicheId) => {
   const p = NICHE_PRICE[id];
   return `Konzultace od ${cs(PRICES.questions)}, Full SEO pro ${p.cs} od ${cs(p.monthly)} měsíčně${p.scope ? ' podle rozsahu webu' : ''}. Ostatní kroky vybíráte až po auditu.`;
 };
+export const priceLineRu = (id: NicheId) => {
+  const p = NICHE_PRICE[id];
+  return `Консультация от ${ru(PRICES.questions)}, Full SEO для ${p.ru} от ${ru(p.monthly)} в месяц${p.scope ? ' в зависимости от объёма сайта' : ''}. Остальные шаги выбираете после аудита.`;
+};
 export const priceAnswerRu = (id: NicheId) => {
   const p = NICHE_PRICE[id];
   return `Консультация стоит ${ru(PRICES.questions)} в час, или ${ru(PRICES.audit)} с аудитом сайта и планом на 12 месяцев. Пакет Start стоит ${ru(START_PRICE)} за три месяца. Full SEO для ${p.ru} начинается от ${ru(p.monthly)} в месяц${p.scope ? ' в зависимости от объёма сайта' : ''}. Начать можно с бесплатного технического аудита, который ничего не стоит и ни к чему не обязывает.`;

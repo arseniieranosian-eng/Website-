@@ -33,8 +33,10 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={auditHref} data-cta="hero">{C.heroAudit}</a>
       </div>
+      <p class="muted small hero-price">{C.priceLine}</p>
     </div>
   </section>
+
 
   <!-- IS THIS PAGE FOR YOU? -->
   <section class="section section--tight">
@@ -44,18 +46,6 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
     </div>
   </section>
 
-  <!-- WHAT I DO + author quote -->
-  <section class="section section--grey">
-    <div class="container narrow">
-      <h2>{C.doTitle}</h2>
-      <p class="answer">{C.doIntro}</p>
-      {C.do.map((x) => <div class="do-item"><DoArt kind={x.art} /><div><h3>{x.h}</h3><p>{x.text}</p></div></div>)}
-      <figure class="quote-fig" style="margin-top: 28px">
-        <blockquote cite={url}><p>{C.quote}</p></blockquote>
-        <QuoteCaption lang={lang} />
-      </figure>
-    </div>
-  </section>
 
   <!-- CASE -->
   <section class="section">
@@ -71,41 +61,41 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
     </div>
   </section>
 
-  <!-- HOW I WORK -->
+
+  <!-- WHAT I DO + author quote -->
   <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.doTitle}</h2>
+      <p class="answer">{C.doIntro}</p>
+      {C.do.map((x) => <div class="do-item"><DoArt kind={x.art} /><div><h3>{x.h}</h3><p>{x.text}</p></div></div>)}
+      <figure class="quote-fig" style="margin-top: 28px">
+        <blockquote cite={url}><p>{C.quote}</p></blockquote>
+        <QuoteCaption lang={lang} />
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- HOW I WORK: capacity + steps; audit, price and formats follow as sub-sections (one block, restructured 2.12.2026) -->
+  <section class="section">
     <div class="container narrow">
       <h2>{C.coopTitle}</h2>
       <p class="answer">{C.coopCapacity}</p>
       <p>{C.coopStatus}</p>
       <ol class="steps">{C.coopSteps.map((s) => <li><span>{s}</span></li>)}</ol>
-    </div>
-  </section>
 
-  <!-- FREE AUDIT -->
-  <section class="section">
-    <div class="container narrow">
-      <h2>{C.auditTitle}</h2>
+      <h3>{C.auditTitle}</h3>
       <p class="answer">{C.auditAnswer}</p>
       <p>{C.auditNotLead}</p>
       <ul class="checks">{C.auditNot.map((x) => <li>{x}</li>)}</ul>
       <div class="btn-row"><a class="btn btn--primary btn--lg" href={auditHref} data-cta="audit_block">{C.auditCta}</a></div>
-    </div>
-  </section>
 
-  <!-- PRICE -->
-  <section class="section section--grey">
-    <div class="container narrow">
-      <h2>{C.priceTitle}</h2>
+      <h3>{C.priceTitle}</h3>
       <p class="answer">{C.priceAnswer}</p>
-    </div>
-  </section>
 
-  <!-- FORMATS -->
-  <section class="section">
-    <div class="container">
-      <h2>{C.formatsTitle}</h2>
+      <h3>{C.formatsTitle}</h3>
       <p class="answer">{C.formatsAnswer}</p>
-      <div class="grid grid-4">
+      <div class="grid grid-2">
         {C.formats.map((f) => (
           <a class="card card--link" href={t(f.page)}>
             <h3>{f.label}</h3>
@@ -119,13 +109,15 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
     </div>
   </section>
 
+
   <!-- REVIEWS -->
   <section class="section section--grey">
     <div class="container narrow">
-      <h2>{C.reviewsTitle}</h2>
+      <h2 data-toc="no">{C.reviewsTitle}</h2>
       <p><a class="link-arrow" href={t('reviews')}>{C.reviewsLink}</a></p>
     </div>
   </section>
+
 
   <!-- FAQ -->
   <section class="section">
@@ -135,14 +127,16 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
     </div>
   </section>
 
+
   <!-- RELATED ARTICLES (two cards, after the FAQ) -->
   <section class="section section--grey">
     <div class="container narrow">
-      <h2>{C.moreTitle}</h2>
+      <h2 data-toc="no">{C.moreTitle}</h2>
       <p class="muted">{C.moreLead}</p>
       <RelatedPosts lang={lang} keys={['postLangVersionsEn', 'postNoEnquiriesEn']} more={C.moreMore} />
     </div>
   </section>
+
 
   <!-- FINAL CTA -->
   <section class="section section--tight">

@@ -6,7 +6,7 @@ import { CASE_LINE } from './case-summary';
 
 // Placeholders: the author sets the real dates at publication (the status date below is the author's decision of 28.11.2026).
 export const NICHE_TRANSLATION_EN_PUBLISHED = '2026-11-28';
-export const NICHE_TRANSLATION_EN_UPDATED = '2026-11-30';
+export const NICHE_TRANSLATION_EN_UPDATED = '2026-12-02';
 export const NICHE_TRANSLATION_EN_STATUS_DATE = '28 November 2026';
 
 export const NICHE_TRANSLATION_EN = {
@@ -16,7 +16,8 @@ export const NICHE_TRANSLATION_EN = {
   publishedLabel: 'Published',
   updatedLabel: 'Updated',
 
-  lead: 'I work on SEO and GEO/AEO for translation agencies in Prague: pages for language pairs and services, B2B pages and correct language versions of the site. You can work with me in English. I start with a free audit of technical errors: a short presentation within 24 hours, with no call and no obligation. A consultation costs from 2,000 CZK (approx. €80), Full SEO from 15,000 CZK per month (approx. €610).',
+  lead: 'I work on SEO and GEO/AEO for translation agencies in Prague: pages for language pairs and services, B2B pages and correct language versions of the site. You can work with me in English. I start with a free audit of technical errors: a short presentation within 24 hours, with no call and no obligation.',
+  priceLine: 'A consultation costs from 2,000 CZK (approx. €80), Full SEO from 15,000 CZK per month (approx. €610). You choose the other steps after the audit.',
   heroAudit: 'Get a free audit',
 
   forTitle: 'Is this page for you?',
