@@ -79,7 +79,7 @@ const raw = {
     { lead: 'Cena.', text: 'Klienti se bojí neznámé částky. Web může ukázat, z čeho se cena skládá, nebo alespoň její rozsah.' },
     { lead: 'Chyby v účetnictví.', text: 'Klienti se bojí nedbalosti: když účetní operaci nepozná, může ji zapsat nepřesně a problém se ukáže až později. Web může ukázat, jak kancelář s nejasnými operacemi zachází, například že se nejdřív zeptá klienta.' },
   ],
-  painNote: 'Proto pro účetní kanceláře dělám samostatné stránky služeb, srozumitelně uvedené ceny a FAQ s otázkami, které si klienti kladou nejčastěji.',
+  painNote: 'Co s tím dělám já: nejdřív projdu váš web a do 24 hodin pošlu bezplatný audit technických chyb. Pak upravuji strukturu webu, stránky služeb a FAQ. Pracuji nejvýše se třemi firmami z jednoho oboru. Daně a účetní pravidla nekomentuji: texty o nich musí napsat nebo schválit sama kancelář.', // 02.12.2026 (brief 6a): the first-person block "what I do" instead of the abstract sentence; facts: the audit (24 h) and the capacity limit from this page's FAQ; the YMYL line only on the accounting pages
 
   // The remark of the consulted accounting firm about warm clients (30.11.2026): attributed, hedged ("často"), no promise of the number or the quality of enquiries.
   warmTitle: 'Čím se klienti z vyhledávání liší od klientů z reklamy?',
