@@ -1,10 +1,10 @@
 ---
-// Telegram-style "video circle" of the author. Rendered ONLY if public/media/kruzek-2.mp4 exists at build time;
+// Telegram-style "video circle" of the author. Rendered ONLY if public/media/kruzek-3.mp4 exists at build time;
 // otherwise it falls back to the plain avatar (or renders nothing with `overlay`, used on top of a large photo), so the hero is unchanged until the video is added.
 import { existsSync } from 'node:fs';
 interface Props { lang?: 'cs' | 'en' | 'ru' | 'uk'; alt: string; label?: string; overlay?: boolean }
 const { lang = 'cs', alt, label, overlay = false } = Astro.props;
-const has = existsSync('public/media/kruzek-2.mp4');
+const has = existsSync('public/media/kruzek-3.mp4');
 const poster = '/images/author-2-avatar.jpg'; // preview = the author's photo, not a video frame
 const L = { cs: 'Přehrát video: kdo jsem a jak pracuji', en: 'Play video: who I am and how I work', ru: 'Смотреть видео: кто я и как работаю', uk: 'Дивитись відео: хто я і як працюю' }[lang];
 ---
@@ -16,7 +16,7 @@ const L = { cs: 'Přehrát video: kdo jsem a jak pracuji', en: 'Play video: who 
     </button>
     <div class="kr__layer" data-kr-layer hidden role="dialog" aria-modal="true" aria-label={label || L}>
       <div class="kr__stage" data-kr-stage>
-        <video class="kr__video" data-kr-video playsinline preload="none" poster={poster}><source src="/media/kruzek-2.mp4" type="video/mp4" /></video>
+        <video class="kr__video" data-kr-video playsinline preload="none" poster={poster}><source src="/media/kruzek-3.mp4" type="video/mp4" /></video>
         <svg class="kr__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="kr__prog" data-kr-prog cx="50" cy="50" r="49" pathLength="100" /></svg>
         <span class="kr__pause" aria-hidden="true"></span>
         <span class="kr__time" data-kr-time>0:00</span>
