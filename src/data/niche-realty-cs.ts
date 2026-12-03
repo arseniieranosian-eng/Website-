@@ -177,7 +177,7 @@ const raw = {
   reviewsAnswer: NICHE_SHARED_CS.reviews.answer,
   reviewsLink: NICHE_SHARED_CS.reviews.link,
 
-  articles: { title: 'Další články', lead: 'Praktické články pro majitele realitních kanceláří.', more: 'Číst článek', keys: ['postRealtySmall', 'postRealtyPortals', 'postRealtyNoLeads', 'postRealtyListings'] as const, all: { text: 'Všechny články pro realitní kanceláře', href: '/blog/#realty' } },
+  articles: { title: 'Další články', lead: 'Praktické články pro majitele realitních kanceláří.', more: 'Číst článek', keys: ['postRealtySmall', 'postKolikStojiRealty', 'postRealtyNoLeads', 'postRealtyPortals'] as const, all: { text: 'Všechny články pro realitní kanceláře', href: '/blog/#realty' } },
 
   faqTitle: 'Často kladené otázky',
   faq: [

@@ -355,6 +355,17 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     ru: { name: 'Страницы услуг агентства недвижимости', title: 'Страницы услуг агентства недвижимости', description: 'Страницы услуг агентства недвижимости', h1: 'Как описать услуги агентства недвижимости на сайте?' },
     uk: { name: 'Сторінки послуг агентства нерухомості', title: 'Сторінки послуг агентства нерухомості', description: 'Сторінки послуг агентства нерухомості', h1: 'Як описати послуги агентства нерухомості на сайті?' },
   },
+  postKolikStojiRealty: {
+    cs: {
+      name: 'Kolik stojí SEO pro realitní kancelář',
+      title: 'Cena SEO pro realitní kancelář od 24 000 Kč/měs',
+      description: 'Ceny SEO pro realitní kanceláře: konzultace, Start na 3 měsíce a Full SEO. Z čeho se cena skládá a co zahrnuje.',
+      h1: 'Kolik stojí SEO pro realitní kancelář a z čeho se cena skládá?',
+    },
+    en: { name: 'How much SEO costs for a real estate agency', title: 'How much SEO costs for a real estate agency', description: 'How much SEO costs for a real estate agency', h1: 'How much does SEO cost for a real estate agency?' },
+    ru: { name: 'Сколько стоит SEO для агентства недвижимости', title: 'Сколько стоит SEO для агентства недвижимости', description: 'Сколько стоит SEO для агентства недвижимости', h1: 'Сколько стоит SEO для агентства недвижимости?' },
+    uk: { name: 'Скільки коштує SEO для агентства нерухомості', title: 'Скільки коштує SEO для агентства нерухомості', description: 'Скільки коштує SEO для агентства нерухомості', h1: 'Скільки коштує SEO для агентства нерухомості?' },
+  },
   postMakleriRealty: {
     cs: {
       name: 'Makléři na webu realitní kanceláře',

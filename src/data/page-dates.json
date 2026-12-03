@@ -100,5 +100,6 @@
  "src/views/Service.astro": "2026-11-03",
  "src/views/StartCsPage.astro": "2026-12-01",
  "src/views/StartPage.astro": "2026-11-02",
- "src/views/StartUkPage.astro": "2026-11-02"
+ "src/views/StartUkPage.astro": "2026-11-02",
+ "src/views/PostKolikStojiRealtyCsPage.astro": "2026-12-03"
 }

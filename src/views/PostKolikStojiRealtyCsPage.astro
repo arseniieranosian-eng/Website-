@@ -1,0 +1,161 @@
+---
+// Blog article "Kolik stojí SEO pro realitní kancelář a z čeho se cena skládá?" (cs), brief of 03.12.2026. Content: data/post-kolik-stoji-realty-cs.ts.
+// About the PRICE, not the result. Body links: the three service pages (source line, K4), the audit (closing CTA), /o-mne/ (byline), /kontakt/ (K7) and ONE link each to the Praha / Brno niche pages in H2-1;
+// the articles are linked only through the cards at the end (rule F). The calculator is a small inline script: it calls no network, stores nothing (no localStorage, no cookie) and sends nothing to analytics.
+import Base from '../layouts/Base.astro';
+import QuoteCaption from '../components/QuoteCaption.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import { META } from '../i18n/meta';
+import { path } from '../i18n/routes';
+import { pageProps } from '../lib/page';
+import { postKolikStojiRealtySchemas } from '../lib/schema-post-kolik-stoji-realty';
+import { POST_KOLIK_STOJI_REALTY_CS as C, POST_KOLIK_STOJI_REALTY_PUBLISHED as PUBLISHED, CALC_PRICES } from '../data/post-kolik-stoji-realty-cs';
+
+const lang = C.lang;
+const site = Astro.site!;
+const [y, mo, d] = PUBLISHED.split('-').map(Number);
+const pubText = `${d}. ${mo}. ${y}`;
+const t = (k: Parameters<typeof path>[0]) => path(k, lang);
+const OG = '/images/blog/og-kolik-stoji-seo-pro-realitni-kancelar.png';
+const cite = new URL(path('postKolikStojiRealty', lang), site).href;
+const words = JSON.stringify(C).replace(/"[a-zA-Z0-9]+":/g, ' ').split(/\s+/).length;
+const minutes = Math.max(3, Math.ceil(words / 200));
+---
+<Base {...pageProps('postKolikStojiRealty', lang)} ogType="article" ogImage={OG} schema={postKolikStojiRealtySchemas(site, C)}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <img class="post-cover" src={C.cover.src} width={C.cover.width} height={C.cover.height} alt={C.cover.alt} decoding="async" fetchpriority="high" />
+      <h1>{META.postKolikStojiRealty.cs.h1}</h1>
+      <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.publishedLabel}: <time datetime={PUBLISHED}>{pubText}</time> · {C.readLabel}: {minutes} {C.readUnit}</p>
+      <p class="lead">{C.lead}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container narrow">
+      <h2>{C.priceTitle}</h2>
+      <p class="answer">{C.priceAnswer}</p>
+      <p class="small muted">{C.sourceLabel} {C.source.before} <a href={t('consulting')}>{C.source.consulting}</a>{C.source.mid1} <a href={t('start')}>{C.source.start}</a> {C.source.mid2} <a href={t('fullSeo')}>{C.source.full}</a> {C.source.after}</p>
+      <p>{C.landingLead} <a href={t('nicheRealty')}>{C.landingPraha}</a> · <a href={t('nicheRealtyBrno')}>{C.landingBrno}</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.partsTitle}</h2>
+      <p class="answer">{C.partsAnswer}</p>
+      <figure class="quote-fig">
+        <blockquote cite={cite}><p>{C.quote}</p></blockquote>
+        <QuoteCaption lang={lang} />
+      </figure>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr>{C.parts.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{C.parts.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p>{C.partsNote}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.formatsTitle}</h2>
+      <p class="answer">{C.formatsAnswer}</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr>{C.formats.head.map((h, i) => i === 0 ? <th scope="col"><span class="sr-only">Parametr</span></th> : <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{C.formats.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.diffTitle}</h2>
+      <p class="answer">{C.diffAnswer}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.notTitle}</h2>
+      <p class="answer">{C.notAnswer}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.calcTitle}</h2>
+      <p class="answer">{C.calcAnswer}</p>
+      <div class="card price-calc" data-calc data-consulting={CALC_PRICES.consulting} data-start={CALC_PRICES.start} data-full={CALC_PRICES.fullYear} data-less={C.calc.lessThan} data-hint={C.calc.hint}>
+        <div class="field">
+          <label for="calc-commission">{C.calc.label}</label>
+          <input id="calc-commission" type="text" inputmode="numeric" autocomplete="off" placeholder={C.calc.placeholder} maxlength="14" data-calc-input />
+        </div>
+        <div aria-live="polite" data-calc-out>
+          <p class="muted small" data-calc-hint>{C.calc.hint}</p>
+          <ul class="calc-rows" data-calc-list hidden>
+            <li>{C.calc.rowConsulting} <strong data-calc-c></strong> {C.calc.times}</li>
+            <li>{C.calc.rowStart} <strong data-calc-s></strong> {C.calc.times}</li>
+            <li>{C.calc.rowFull} <strong data-calc-f></strong> {C.calc.times}</li>
+          </ul>
+        </div>
+        <p class="muted small">{C.calc.note}</p>
+        <noscript><p class="muted small">{C.calc.noscript}</p></noscript>
+      </div>
+      <p>{C.calc.example}</p>
+<script is:inline>
+(function () {
+  var box = document.querySelector('[data-calc]');
+  if (!box) return;
+  var input = box.querySelector('[data-calc-input]');
+  var hint = box.querySelector('[data-calc-hint]');
+  var list = box.querySelector('[data-calc-list]');
+  var price = { c: +box.dataset.consulting, s: +box.dataset.start, f: +box.dataset.full };
+  var fmt = new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function show(v, el) { el.textContent = v < 0.1 ? box.dataset.less : fmt.format(v); }
+  function update() {
+    var raw = input.value.replace(/[\s ]/g, '');
+    var ok = /^\d+$/.test(raw);
+    var n = ok ? parseInt(raw, 10) : 0;
+    if (!ok || n <= 0 || n > 100000000) { list.hidden = true; hint.hidden = false; return; }
+    show(price.c / n, box.querySelector('[data-calc-c]'));
+    show(price.s / n, box.querySelector('[data-calc-s]'));
+    show(price.f / n, box.querySelector('[data-calc-f]'));
+    hint.hidden = true; list.hidden = false;
+  }
+  input.addEventListener('input', update);
+})();
+</script>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.faqTitle}</h2>
+      <div class="faq-open">{C.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <p class="muted">{C.disclosure}</p>
+      <div class="post-cta">
+        <p class="post-cta__title">{C.endTitle}</p>
+        <p class="post-cta__text">{C.endText}</p>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href={t('audit')}>{C.endCta}</a></div>
+      </div>
+      <p class="muted">{C.mistake.before} <a href={t('contact')}>{C.mistake.link}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.moreTitle}</h2>
+      <RelatedPosts lang={lang} keys={['postRealtySmall', 'postRealtyNoLeads', 'postRealtyPortals']} more={C.moreMore} />
+    </div>
+  </section>
+</Base>
+
