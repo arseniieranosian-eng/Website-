@@ -72,7 +72,7 @@ if (ld.some((n) => ['AggregateRating', 'Review', 'Service', 'Offer'].includes(n[
 if (JSON.stringify(ld.filter((n) => n['@type'] !== 'Person' && n['@type'] !== 'ProfessionalService' && n['@type'] !== 'WebSite')).match(/alumniOf|hasCredential|KB P|QUBIS|Unimenty/)) e('no clients / credentials in the markup');
 if (norm(wp.name) !== title || norm(wp.description) !== desc || wp.inLanguage !== 'cs') e('ProfilePage name / description / inLanguage');
 if (wp['@id'] !== `${BASE}${URL_PATH}#webpage` || wp.mainEntity['@id'] !== person['@id'] || wp.isPartOf['@id'] !== by('WebSite')['@id']) e('ProfilePage ids / mainEntity = Person / isPartOf');
-if (!date || date[1] !== wp.dateModified) e(`dateModified ${wp.dateModified} must match the visible date`);
+if (!date || date[1] !== String(wp.dateModified).slice(0, 10) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(wp.dateModified)) e(`dateModified ${wp.dateModified} must be an ISO datetime with a time zone, on the visible date`);
 if (fq.mainEntity.length !== 5 || !fq.mainEntity.every((q) => body.includes(norm(q.name)) && body.includes(norm(q.acceptedAnswer.text)))) e('5 FAQ Q/A not visible verbatim');
 if (bc['@id'] !== wp.breadcrumb['@id'] || bc.itemListElement.map((i) => i.name).join(' > ') !== 'Domů > O mně' || bc.itemListElement.at(-1).item) e('breadcrumb');
 
