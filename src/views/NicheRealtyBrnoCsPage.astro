@@ -2,7 +2,7 @@
 // Niche landing page "SEO pro realitní kanceláře v Brně" (cs), brief of 31.10.2026. Built only when NICHE_READY.nicheRealtyBrno is true (routes.ts); needs B2 (data/niche-realty-brno-cs.ts).
 // Own structure from the brief. No quote, no video, no Review / Offer markup.
 import FormatCards from '../components/FormatCards.astro';
-import { NICHE_PRICE } from '../data/niche-prices';
+import { NICHE_PRICE, REALTY_PRICE_WHY } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import ExpertNote from '../components/ExpertNote.astro';
@@ -73,6 +73,11 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     <div class="container narrow">
       <h2>{C.coopTitle}</h2>
       <FormatCards lang="cs" monthly={NICHE_PRICE.realty.monthly} scope={NICHE_PRICE.realty.scope} />
+      <div class="price-why">
+        <h3>{REALTY_PRICE_WHY.title}</h3>
+        <p>{REALTY_PRICE_WHY.text}</p>
+        <p>{REALTY_PRICE_WHY.linkLead}{' '}<a href={t('postKolikStojiRealty')}>{REALTY_PRICE_WHY.linkText}</a></p>
+      </div>
     </div>
   </section>
 

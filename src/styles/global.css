@@ -893,3 +893,7 @@ html.kr-open { overflow: hidden; }
 .price-calc { padding: 22px; margin: 18px 0; display: grid; gap: 14px; }
 .calc-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .calc-rows li { display: block; }
+
+.price-why { margin-top: 28px; }
+.price-why h3 { margin: 0 0 8px; }
+.price-why p { margin: 0 0 10px; }

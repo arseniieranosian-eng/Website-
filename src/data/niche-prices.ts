@@ -1,3 +1,4 @@
+import { walk } from '../lib/cs-typo';
 // Full SEO price per niche (brief of 01.11.2026, "Ceny Full SEO po nišách"): ONE value per niche, the same in every city and language version, "od" (minimum per month), without VAT.
 // The "Kolik to stojí?" block (cs) / "Сколько это стоит?" (ru) and the price FAQ of every niche page are built from here, so two versions of the price text can never exist on one page.
 // Consultation (2 000 / 3 000 Kč) and Start (50 000 Kč) come from the shared sources; the general Full SEO price (fullseo-shared.ts) stays the minimum, "od 15 000 Kč".
@@ -44,3 +45,12 @@ export const priceAnswerRu = (id: NicheId) => {
 };
 export const priceFaqCs = (id: NicheId, obor: string) => ({ q: `Kolik stojí SEO pro ${obor}?`, a: priceAnswerCs(id) });
 export const priceFaqRu = (id: NicheId, niche: string) => ({ q: `Сколько стоит SEO для ${niche}?`, a: priceAnswerRu(id) });
+
+// 03.12.2026: the explanation of the real-estate price under the format cards (Praha and Brno pages): one text for both, the link leads to the article about the price.
+// Text is the author's brief (the author confirms it before publishing); the price in the subheading comes from NICHE_PRICE (= the card of Full SEO = the Title).
+export const REALTY_PRICE_WHY = walk({
+  title: `Proč od ${String(NICHE_PRICE.realty.monthly).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč měsíčně?`,
+  text: 'Cena Full SEO závisí na rozsahu práce a oboru. U realitní kanceláře ji nejvíc určuje počet stránek, které je třeba udržet v pořádku: nabídky, lokality, makléři a texty. Přesný rozsah poznám až po bezplatném auditu technických chyb, roční smlouvu uzavírám teprve po něm.',
+  linkLead: 'Celé vysvětlení a kalkulačka:',
+  linkText: 'Kolik stojí SEO pro realitní kancelář?',
+});

@@ -7,7 +7,7 @@
 // The build stops if the flag is on and the market observations are missing. Shared wording (capacity rule, audit "not" list, formats, reviews,
 // closing text) comes from niche-shared.ts. No guarantees, no prices, no blog links, "já", the word "agentura" is never used about the author.
 // The quote is a draft for the author's approval.
-import { NICHE_PRICE, priceAnswerCs, priceFaqCs } from './niche-prices';
+import { NICHE_PRICE, priceAnswerCs, priceFaqCs, REALTY_PRICE_WHY } from './niche-prices';
 import SUMMARIES from './niche-summaries.json';
 import { NICHE_SHARED_CS, WEAK_COMP_CS } from './niche-shared';
 import { NICHE_READY } from '../i18n/routes';
@@ -166,6 +166,7 @@ const raw = {
   priceTitle: 'Kolik to stojí?',
   priceAnswer: priceAnswerCs('realty'),
   fullSeoMonthly: NICHE_PRICE.realty.monthly,
+  priceWhy: REALTY_PRICE_WHY, // 03.12.2026: explanation of the price + link to the price article (the author's brief)
   formatsTitle: NICHE_SHARED_CS.formats.title,
   formatsAnswer: NICHE_SHARED_CS.formats.answer,
   formats: NICHE_SHARED_CS.formats.table,

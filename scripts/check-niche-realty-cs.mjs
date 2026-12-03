@@ -73,9 +73,9 @@ if (!mainTxt.includes('Pracuji současně nejvýše se třemi firmami z jednoho 
 if (/zbývá|volných míst|\d ze 3/.test(mainTxt)) e('no counter / places left');
 // Audit
 if (!mainTxt.includes('Bezplatný audit zkontroluje technické chyby webu: indexaci, duplicitní obsah a další technické problémy. U realitních kanceláří se dívám zvlášť na indexaci nabídek a duplicity z filtrů.') || !mainTxt.includes('Výsledek dostanete jako krátkou prezentaci do 24 hodin')) e('audit wording');
-// Price block: intro line + four format cards (brief of 02.12.2026); the word "smlouva" only inside the cards (our own service contract)
+// Price block: intro line + four format cards (brief of 02.12.2026); the word "smlouva" only inside the cards and the price explanation (03.12.2026) (our own service contract)
 checkFormatCards(main, { lang: 'cs', monthly: 24000 }, e);
-if (/smlouv/.test(txt(main.replace(/<div class="card format-card">[\s\S]*?<\/div>/g, '')))) e('smlouv outside the format cards');
+if (/smlouv/.test(txt(main.replace(/<div class="card format-card">[\s\S]*?<\/div>/g, '').replace(/<div class="price-why">[\s\S]*?<\/div>/g, '')))) e('smlouv outside the format cards');
 // Table of the control areas: 6 rows, 3 columns, worded as areas of the check
 const rowsA = [...(main.match(/Jaké oblasti u webů realitních kanceláří kontroluji jako první\?[\s\S]*?<\/table>/) || [''])[0].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
 if (/Jaké mám zkušenosti s weby nemovitostí\?/.test(mainTxt) && !/zkušenost|projekt/i.test(mainTxt)) e('experience block must carry confirmed content');
