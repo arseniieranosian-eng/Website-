@@ -10,12 +10,14 @@
 import { NICHE_PRICE, priceAnswerCs, priceFaqCs } from './niche-prices';
 import SUMMARIES from './niche-summaries.json';
 import { NICHE_SHARED_CS, WEAK_COMP_CS } from './niche-shared';
-import { NICHE_REALTY_BRNO_STATUS_DATE as STATUS_DATE } from './niche-realty-brno-cs';
 import { NICHE_READY } from '../i18n/routes';
 import { CASE_RAZBOR_CS } from './case-razbor-cs';
 import { walk } from '../lib/cs-typo';
 
 export const NICHE_REALTY_PUBLISHED = '2026-10-22';
+// Status of the niche ("volno") confirmed by the author for 03.12.2026 (brief of 03.12.2026); the Brno page keeps its own date (niche-realty-brno-cs.ts).
+export const NICHE_REALTY_STATUS_DATE = '3. 12. 2026';
+const STATUS_DATE = NICHE_REALTY_STATUS_DATE;
 
 // Verified observations of the Google.cz / Seznam results for Praha (portals, maps, firms, formats) with the date of the check. Missing.
 export const NICHE_REALTY_MARKET: null | { checked: string; observations: string[] } = {
@@ -47,7 +49,7 @@ export const NICHE_REALTY_VIDEO: null | {
 // Since 26.10.2026 the block ends with a pointer to the review of one Prague agency's website (it replaces the dormant "Moje pozorování" list, which is not rendered: showAreas is false).
 export const NICHE_REALTY_EXPERIENCE: null | { title: string; answer: string; points?: string[]; pointer?: { text: string; link: string } } = {
   title: 'Jaké mám zkušenosti s weby nemovitostí?',
-  answer: 'V říjnu 2026 jsem zpracoval SEO audit a strategii propagace na 12 měsíců pro web z oboru nemovitostí. Jde o čerstvý audit, ne o dokončenou práci. Název klienta nezveřejňuji.',
+  answer: 'V říjnu 2026 jsem zpracoval SEO audit a také strategii propagace na 12 měsíců pro web z oboru nemovitostí. Jde o čerstvý audit, ne o dokončenou práci. Název klienta nezveřejňuji.',
   points: [
     'Audit zahrnoval současný technický stav webu, srovnání s konkurencí a plán na 12 měsíců.',
   ],
@@ -71,6 +73,7 @@ const raw = {
   showAreas: false,
   lead: SUMMARIES['/seo-pro-realitni-kancelare-praha/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
   heroAudit: 'Chci bezplatný audit',
+  heroConsulting: 'Domluvit konzultaci', // secondary CTA of the first screen (brief of 03.12.2026); the other one is in the final block
   heroVideoLink: 'Podívat se na rozbor webů',
 
   whyTitle: 'Proč realitní kanceláře potřebují SEO?',
@@ -133,13 +136,15 @@ const raw = {
   auditExample: {
     title: 'Jak vypadá můj rozbor webu realitní kanceláře?',
     answer: 'Takto vypadá rozbor s plánem na 12 měsíců: současný stav, upřímné zhodnocení konkurence a realistické směry růstu. Ukázky jsou z prezentace pro malou realitní kancelář v Praze z října 2026, údaje klienta jsou skryté. Je to příklad postupu, ne výsledek: co se po rozboru udělalo, zde neuvádím.',
-    paragraphs: ['Co jsem viděl na webu a které tři směry jsem navrhl, popisuje samostatný rozbor.'],
+    // 03.12.2026: the block "Jaké mám zkušenosti s weby nemovitostí?" is merged in here (one sentence, caveats kept) and the block closes with the audit / consultation line
+    paragraphs: ['Co jsem viděl na webu a které tři směry jsem navrhl, popisuje samostatný rozbor.', 'V říjnu 2026 jsem pro konkrétní web z oboru nemovitostí zpracoval SEO audit a také strategii propagace na 12 měsíců. Audit zahrnoval současný technický stav webu, srovnání s konkurencí a plán na 12 měsíců. Je to čerstvá práce, která není dokončená, a název klienta nezveřejňuji.'],
     link: { page: 'caseRazbor' as const, text: 'Co jsem navrhl pro web malé realitní kanceláře v Praze?' },
     slides: CASE_RAZBOR_CS.slides,
     caption: CASE_RAZBOR_CS.slidesCaption,
+    closing: 'Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 3 000 Kč.',
   },
 
-  experience: NICHE_REALTY_EXPERIENCE,
+  experience: null as null | typeof NICHE_REALTY_EXPERIENCE, // merged into the audit example block (03.12.2026); NICHE_REALTY_EXPERIENCE stays above as the source of the sentence
 
   coopTitle: 'Jak spolupracuji s realitními kancelářemi?',
   // capacity: the shared sentence, but the closing sentence is the status of the niche with its date (brief of 10.11.2026), as on the Brno page
@@ -166,11 +171,13 @@ const raw = {
   formats: NICHE_SHARED_CS.formats.table,
   formatsNote: NICHE_SHARED_CS.formats.note,
 
+  hideReviews: true, // the reviews block is removed from this page (brief of 03.12.2026); /recenze/ and the footer links stay
+  faqFirst: true, // order at the end of the page: price → FAQ → other articles → final block
   reviewsTitle: NICHE_SHARED_CS.reviews.title,
   reviewsAnswer: NICHE_SHARED_CS.reviews.answer,
   reviewsLink: NICHE_SHARED_CS.reviews.link,
 
-  articles: { title: 'Další články', lead: 'Praktické články pro majitele realitních kanceláří.', more: 'Číst článek', keys: ['postRealty', 'postRealtyNoLeads', 'postRealtySmall', 'postRealtyListings', 'postRealtyPortals', 'postRealtyDistricts', 'postRealtyPragueDistricts', 'postRealtyLocal', 'postWeakSeoRealty', 'postFaqRealty', 'postServicesRealty', 'postMakleriRealty'] as const },
+  articles: { title: 'Další články', lead: 'Praktické články pro majitele realitních kanceláří.', more: 'Číst článek', keys: ['postRealtySmall', 'postRealtyPortals', 'postRealtyNoLeads', 'postRealtyListings'] as const, all: { text: 'Všechny články pro realitní kanceláře', href: '/blog/#realty' } },
 
   faqTitle: 'Často kladené otázky',
   faq: [
@@ -186,9 +193,12 @@ const raw = {
   endText: 'Bezplatný audit ukáže technické chyby webu realitní kanceláře: indexaci, duplicity z filtrů a další technické problémy. Krátkou prezentaci pošlu do 24 hodin, bez hovoru a bez závazků.',
   endCta: NICHE_SHARED_CS.end.cta,
   endContact: NICHE_SHARED_CS.end.contact,
+  endConsulting: 'Domluvit konzultaci',
   otherCitiesLead: 'Další města:',
   otherCities: [...(NICHE_READY.nicheRealtyBrno ? [{ page: 'nicheRealtyBrno' as const, label: 'Brno' }] : [])],
   otherNiches: { lead: 'Další obory:', items: [{ page: 'nicheTranslation' as const, label: 'Překladatelské agentury v Praze' }] },
+  // the other cities / industries are shown under the final block, in small print (brief of 03.12.2026)
+  linksBelow: { lead: 'Jiné obory a města:', items: [...(NICHE_READY.nicheRealtyBrno ? [{ page: 'nicheRealtyBrno' as const, label: 'Brno' }] : []), { page: 'nicheTranslation' as const, label: 'Překladatelské agentury v Praze' }] },
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro realitní kanceláře',

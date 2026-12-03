@@ -10,7 +10,7 @@ const NAME = 'SEO pro realitní kanceláře v Praze'; // the breadcrumb label (M
 const H1 = 'SEO a GEO/AEO pro realitní kanceláře v Praze: poptávky z Googlu a AI';
 const TITLE = 'SEO pro realitní kanceláře Praha od 24 000 Kč/měs';
 const DESC = 'Dělám SEO a GEO/AEO pro realitní kanceláře v Praze: stránky nabídek a čtvrtí, indexace, Mapy.com. Bezplatný technický audit.';
-const SECTIONS = [H1, 'Co pro realitní kancelář v Praze konkrétně dělám?', 'Jak spolupracuji s realitními kancelářemi?', 'Co zahrnuje bezplatný audit?', 'Kolik to stojí?', 'Co říkají klienti?', 'Často kladené otázky', 'Zjistěte, jestli má váš web technické chyby'];
+const SECTIONS = [H1, 'Co pro realitní kancelář v Praze konkrétně dělám?', 'Jak spolupracuji s realitními kancelářemi?', 'Co zahrnuje bezplatný audit?', 'Kolik to stojí?', 'Často kladené otázky', 'Zjistěte, jestli má váš web technické chyby'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/recenze/', '/o-mne/', '/kontakt/', '/seo-pro-prekladatelske-agentury-praha/'];
 const FORBIDDEN = ['prodej bytu Praha', 'marketing realitní kanceláře', 'SEO realitní kancelář Praha', 'realitní makléř', 'provize', 'garantuj', 'zaručeně', 'první místo', 'první pozice', '×8', '×24', '+400', 'SEO agentura Pardubice', 'SEO agentura v Pardubicích', 'SEO překladatelské služby', 'jak získat klienty', ' my ', 'AggregateRating', '3 chyby', '5k'];
 
@@ -49,7 +49,7 @@ if (JSON.stringify(hsNoVideo) !== JSON.stringify(SECTIONS)) e(`section order: ${
 const mainNoReviewer = mainTxt.replace('Obsah konzultovala a věcně zkontrolovala Katariina Kofanova, realitní makléřka.', ''); // the reviewer line (author's statement of 05.11.2026) names her profession
 for (const f of FORBIDDEN) if (mainNoReviewer.includes(f)) e(`forbidden text: ${f}`);
 for (const l of LINKS) if (!h.includes(`href="${l}"`)) e(`missing internal link ${l}`);
-if (/href="\/blog\/(?!(?:proc-prekladatelska-agentura-nema-poptavky|jak-ziskat-klienty-pro-prekladatelskou-agenturu|jak-ziskat-b2b-klienty-pro-prekladatelskou-agenturu|jak-ziskat-klienty-pro-realitni-kancelar|proc-web-realitni-kancelare-neprinasi-poptavky|slabe-seo-konkurence-realitni-kancelare|faq-na-webu-realitni-kancelare|stranky-sluzeb-realitni-kancelare|makleri-na-webu-realitni-kancelare|ma-seo-smysl-pro-malou-realitni-kancelar|nabidky-nemovitosti-seo-indexace-duplicity|vlastni-web-nebo-realitni-portaly|stranky-ctvrti-a-lokalit-realitni-kancelare|lokalni-pritomnost-realitni-kancelare|prazske-mestske-casti-a-ctvrti-web-realitni-kancelare)\/)|<form/.test(main)) e("no blog links except the agency articles for agencies, no form on this page");
+if (/href="\/blog\/(?!#realty"|(?:proc-prekladatelska-agentura-nema-poptavky|jak-ziskat-klienty-pro-prekladatelskou-agenturu|jak-ziskat-b2b-klienty-pro-prekladatelskou-agenturu|jak-ziskat-klienty-pro-realitni-kancelar|proc-web-realitni-kancelare-neprinasi-poptavky|slabe-seo-konkurence-realitni-kancelare|faq-na-webu-realitni-kancelare|stranky-sluzeb-realitni-kancelare|makleri-na-webu-realitni-kancelare|ma-seo-smysl-pro-malou-realitni-kancelar|nabidky-nemovitosti-seo-indexace-duplicity|vlastni-web-nebo-realitni-portaly|stranky-ctvrti-a-lokalit-realitni-kancelare|lokalni-pritomnost-realitni-kancelare|prazske-mestske-casti-a-ctvrti-web-realitni-kancelare)\/)|<form/.test(main)) e("no blog links except the agency articles for agencies, no form on this page");
 // "agentura" is never used about the author
 if (/\b(jsem|moje|naše|moji|my jsme)\b[^.]{0,30}\bagentur/i.test(mainTxt)) e('"agentura" about the author');
 // Hero: the direct answer, the date, the button; no quote, no numbers of the case
@@ -60,7 +60,7 @@ const hero = main.slice(0, heroEnd);
 if (/<blockquote|65–70|×3/.test(hero) || !/href="\/audit-zdarma\/">Chci bezplatný audit<\/a>/.test(hero)) e('hero: button, no quote, no case numbers');
 if (!/Aktualizováno: <time datetime="\d{4}-\d{2}-\d{2}">/.test(h)) e('visible date');
 // Answer-first
-for (const hd of SECTIONS.slice(1, 6)) {
+for (const hd of SECTIONS.slice(1, 5)) {
   if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
 }
 // No case study in this niche: no translation-case numbers, no AI Overview / ChatGPT claim, no screenshot
@@ -68,8 +68,8 @@ if (/65–70|trojnásobně|rostly poptávky|ChatGPT/i.test(mainTxt)) e('no case 
 if (/<img src="\/images\/niche-ai-overview/.test(main) || /KB P|kb-?preklady|Přikop|Correct/i.test(h)) e('no screenshots, no client or third-party name');
 if (!/Zkontrolováno: \d/.test(mainTxt)) e('market observations with the date of the check');
 // Capacity rule: one source, the date, the three steps
-if (!/Další obory:[\s\S]*seo-pro-prekladatelske-agentury-praha/.test(main)) e('Další obory: translation agencies Praha');
-if (!mainTxt.includes('Pracuji současně nejvýše se třemi firmami z jednoho oboru. Je to omezení kapacity, ne příslib výlučnosti') || !mainTxt.includes('Stav pro obor realitní služby uvádím vždy s datem, k 10. 11. 2026: volno.')) e('capacity rule');
+if (!/Jiné obory a města:[\s\S]*seo-pro-prekladatelske-agentury-praha/.test(main)) e('Jiné obory a města: translation agencies Praha (under the final block, 03.12.2026)');
+if (!mainTxt.includes('Pracuji současně nejvýše se třemi firmami z jednoho oboru. Je to omezení kapacity, ne příslib výlučnosti') || !mainTxt.includes('Stav pro obor realitní služby uvádím vždy s datem, k 3. 12. 2026: volno.')) e('capacity rule');
 if (/zbývá|volných míst|\d ze 3/.test(mainTxt)) e('no counter / places left');
 // Audit
 if (!mainTxt.includes('Bezplatný audit zkontroluje technické chyby webu: indexaci, duplicitní obsah a další technické problémy. U realitních kanceláří se dívám zvlášť na indexaci nabídek a duplicity z filtrů.') || !mainTxt.includes('Výsledek dostanete jako krátkou prezentaci do 24 hodin')) e('audit wording');
@@ -107,6 +107,24 @@ if (!bc || bc.itemListElement.length !== 2 || bc.itemListElement[1].name !== NAM
 // Inbound links: home, the Prague page (Další města), the case study
 for (const [f, what] of [['dist/index.html', 'home'], ['dist/seo-pro-prekladatelske-agentury-praha/index.html', 'translation Prague page']]) if (!readFileSync(f, 'utf8').includes(`href="${URL_PATH}"`)) e(`inbound link missing on the ${what}`);
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
+// Commercial edit of 03.12.2026: no reviews block, one merged "rozbor" block, FAQ before the articles, 4 article cards, final block, status date, CTA hierarchy
+if (/Co říkají klienti|href="\/recenze\/"/.test(main)) e('no reviews block / link to /recenze/ in the page body');
+if (/Jaké mám zkušenosti s weby nemovitostí/.test(mainTxt)) e('the experience block is merged into the rozbor block');
+const ex = (main.match(/Jak vypadá můj rozbor webu realitní kanceláře\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
+const exW = txt(ex).split(' ').length;
+if (exW < 150 || exW > 190) e(`rozbor block: ${exW} words (150-190)`);
+if (!txt(ex).includes('ne výsledek') || !txt(ex).includes('není dokončená') || !txt(ex).endsWith('Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 3 000 Kč.')) e('rozbor block: caveats and the closing line');
+if ((mainTxt.match(/k 3\. 12\. 2026: volno/g) || []).length !== 2 || /10\. 11\. 2026/.test(mainTxt)) e('status "k 3. 12. 2026: volno" in the cooperation block and in FAQ 6 only; no 10. 11. 2026');
+const arts = (main.match(/<h2[^>]*>Další články<\/h2>[\s\S]*?<\/section>/) || [''])[0];
+const artHrefs = [...arts.matchAll(/<a class="card card--link post-card" href="([^"]+)"/g)].map((m) => m[1]);
+if (JSON.stringify(artHrefs) !== JSON.stringify(['/blog/ma-seo-smysl-pro-malou-realitni-kancelar/', '/blog/vlastni-web-nebo-realitni-portaly/', '/blog/proc-web-realitni-kancelare-neprinasi-poptavky/', '/blog/nabidky-nemovitosti-seo-indexace-duplicity/'])) e('four article cards in the given order: ' + JSON.stringify(artHrefs));
+if (!/<a class="link-arrow" href="\/blog\/#realty">Všechny články pro realitní kanceláře<\/a>/.test(arts)) e('link to all articles → /blog/#realty');
+const iFaq = main.indexOf('Často kladené otázky</h2>'), iArt = main.indexOf('Další články</h2>'), iEnd = main.indexOf('Zjistěte, jestli má váš web technické chyby</h2>'), iPrice = main.indexOf('Kolik to stojí?</h2>');
+if (!(iPrice < iFaq && iFaq < iArt && iArt < iEnd)) e('order: price → FAQ → articles → final block');
+const endBlock = (main.match(/<section class="section section--dark cta-band">[\s\S]*?<\/section>/) || [''])[0];
+if (!/href="\/audit-zdarma\/">Chci bezplatný audit<\/a>/.test(endBlock) || !/href="\/konzultace\/">Domluvit konzultaci<\/a>/.test(endBlock) || /Napište mi|\/kontakt\//.test(endBlock) || /Další města|Další obory|Brno/.test(endBlock)) e('final block: audit + "Domluvit konzultaci", no "Napište mi", the other cities / industries are under the block');
+if (!/Jiné obory a města:[\s\S]*nicheRealtyBrno|Jiné obory a města:[\s\S]*seo-pro-realitni-kancelare-brno/.test(main)) e('Jiné obory a města: Brno link');
+if ((main.match(/>Domluvit konzultaci</g) || []).length !== 2) e('"Domluvit konzultaci" exactly twice (first screen + final block)');
 const wc = mainTxt.split(/\s+/).length;
 if (wc < 700) e(`too short: ${wc} words`);
 

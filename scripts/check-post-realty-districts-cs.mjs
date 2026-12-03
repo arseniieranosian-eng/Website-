@@ -80,7 +80,8 @@ if (existsSync('dist/en/blog/neighbourhood-pages-for-a-real-estate-agency-websit
 const robots = readFileSync('dist/robots.txt', 'utf8');
 if (/User-agent: (GPTBot|ClaudeBot|PerplexityBot)[\s\S]{0,40}Disallow: \//.test(robots)) e('robots.txt must not block AI bots');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`${BASE}${URL_PATH}`)) e('the page must be in the sitemap');
-if (!readFileSync('dist/seo-pro-realitni-kancelare-praha/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('the landing page links to the article');
+// 03.12.2026 (brief of the Prague real-estate page): the landing page no longer lists this article among its four cards; the article stays linked from the blog
+// if (!readFileSync('dist/seo-pro-realitni-kancelare-praha/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('the landing page links to the article');
 if (mainTxt.split(/\s+/).length < 600) e(`too short: ${mainTxt.split(/\s+/).length} words`);
 
 if (errors.length) {

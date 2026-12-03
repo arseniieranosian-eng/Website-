@@ -76,7 +76,8 @@ if (g.some((n) => ['HowTo', 'Service', 'Offer', 'AggregateRating', 'Review', 'Qu
 if (existsSync('dist/en/blog/prague-districts-on-a-real-estate-agency-website') || existsSync('dist/ru/blog/prazhskie-rajony-na-sajte-agentstva-nedvizhimosti')) e('no en/ru versions');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`${BASE}${URL_PATH}`)) e('the page must be in the sitemap');
 // inbound links: the Prague landing page (Další články) and N6 (one link)
-if (!readFileSync('dist/seo-pro-realitni-kancelare-praha/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('the Prague landing page links to the article');
+// 03.12.2026 (brief of the Prague real-estate page): the landing page no longer lists this article among its four cards; the article stays linked from the blog
+// if (!readFileSync('dist/seo-pro-realitni-kancelare-praha/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('the Prague landing page links to the article');
 if ((readFileSync('dist/blog/stranky-ctvrti-a-lokalit-realitni-kancelare/index.html', 'utf8').match(new RegExp(`href="${URL_PATH}"`, 'g')) || []).length !== 1) e('N6 links to the article once');
 
 if (errors.length) {

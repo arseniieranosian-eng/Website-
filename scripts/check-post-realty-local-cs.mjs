@@ -78,7 +78,7 @@ if (existsSync('dist/en/blog/local-presence-of-a-real-estate-agency') || existsS
 const robots = readFileSync('dist/robots.txt', 'utf8');
 if (/User-agent: (GPTBot|ClaudeBot|PerplexityBot)[\s\S]{0,40}Disallow: \//.test(robots)) e('robots.txt must not block AI bots');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`${BASE}${URL_PATH}`)) e('the page must be in the sitemap');
-if (!readFileSync('dist/seo-pro-realitni-kancelare-praha/index.html', 'utf8').includes(`href="${URL_PATH}"`) || !readFileSync('dist/lokalni-seo-mapy/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('the landing page and the maps service page link to the article');
+if (!readFileSync('dist/lokalni-seo-mapy/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('the landing page and the maps service page link to the article');
 if (mainTxt.split(/\s+/).length < 900) e(`too short: ${mainTxt.split(/\s+/).length} words`);
 
 if (errors.length) {

@@ -37,6 +37,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
+        {C.heroConsulting && <a class="btn btn--secondary btn--lg" href={t('consulting')}>{C.heroConsulting}</a>}
         {V && <a class="link-arrow" href="#rozbor-webu">{C.heroVideoLink}</a>}
       </div>
     </div>
@@ -170,6 +171,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
           </figure>
         ))}
         {C.auditExample.caption && <p class="muted small">{C.auditExample.caption}</p>}
+        {C.auditExample.closing && <p>{C.auditExample.closing}</p>}
       </div>
     </section>
   )}
@@ -246,6 +248,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
   </section>
   )}
 
+  {!C.hideReviews && (
   <!-- REVIEWS (shared source: only a link while there are no reviews from translation agencies) -->
   <section class="section section--grey">
     <div class="container narrow">
@@ -254,6 +257,17 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
       <p><a class="link-arrow" href={t('reviews')}>{C.reviewsLink}</a></p>
     </div>
   </section>
+  )}
+
+  {C.faqFirst && (
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.faqTitle}</h2>
+      <div class="faq-open">{C.faq.map((f: any) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </div>
+  </section>
+  )}
 
   <!-- OTHER ARTICLES FOR AGENCIES -->
   {C.articles && (
@@ -262,10 +276,12 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
         <h2>{C.articles.title}</h2>
         <p>{C.articles.lead}</p>
         <RelatedPosts lang={lang} keys={[...C.articles.keys]} more={C.articles.more} />
+        {C.articles.all && <p class="small"><a class="link-arrow" href={C.articles.all.href}>{C.articles.all.text}</a></p>}
       </div>
     </section>
   )}
 
+  {!C.faqFirst && (
   <!-- FAQ -->
   <section class="section">
     <div class="container narrow">
@@ -273,6 +289,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
       <div class="faq-open">{C.faq.map((f: any) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
     </div>
   </section>
+  )}
 
   <!-- FINAL CTA -->
   {C.reviewer && (
@@ -286,16 +303,23 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
       <div>
         <h2>{C.endTitle}</h2>
         <p>{C.endText}</p>
-        {C.otherCities && C.otherCities.length > 0 && <p>{C.otherCitiesLead} {C.otherCities.map((o: any, i: number) => <>{i > 0 && ', '}<a href={t(o.page)}>{o.label}</a></>)}</p>}
-        {C.otherNiches && C.otherNiches.items.length > 0 && <p>{C.otherNiches.lead} {C.otherNiches.items.map((o: any, i: number) => <>{i > 0 && ', '}<a href={t(o.page)}>{o.label}</a></>)}</p>}
+        {!C.linksBelow && C.otherCities && C.otherCities.length > 0 && <p>{C.otherCitiesLead} {C.otherCities.map((o: any, i: number) => <>{i > 0 && ', '}<a href={t(o.page)}>{o.label}</a></>)}</p>}
+        {!C.linksBelow && C.otherNiches && C.otherNiches.items.length > 0 && <p>{C.otherNiches.lead} {C.otherNiches.items.map((o: any, i: number) => <>{i > 0 && ', '}<a href={t(o.page)}>{o.label}</a></>)}</p>}
         <p class="small">{C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
       </div>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.endCta}</a>
-        <a class="btn btn--ghost-light btn--lg" href={t('contact')}>{C.endContact}</a>
+        {C.endConsulting ? <a class="btn btn--ghost-light btn--lg" href={t('consulting')}>{C.endConsulting}</a> : <a class="btn btn--ghost-light btn--lg" href={t('contact')}>{C.endContact}</a>}
       </div>
     </div>
   </section>
+  {C.linksBelow && (
+    <section class="section section--tight">
+      <div class="container narrow">
+        <p class="small muted">{C.linksBelow.lead} {C.linksBelow.items.map((o: any, i: number) => <>{i > 0 && ', '}<a href={t(o.page)}>{o.label}</a></>)}</p>
+      </div>
+    </section>
+  )}
 </Base>
 <script>
   document.querySelectorAll<HTMLElement>('.niche-video').forEach((fig) => {
