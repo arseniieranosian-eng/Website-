@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 interface Props { lang?: 'cs' | 'en' | 'ru' | 'uk'; alt: string; label?: string; overlay?: boolean }
 const { lang = 'cs', alt, label, overlay = false } = Astro.props;
 const has = existsSync('public/media/kruzek.mp4');
-const poster = existsSync('public/media/kruzek-poster.jpg') ? '/media/kruzek-poster.jpg' : '/images/author-2-avatar.jpg';
+const poster = '/images/author-2-avatar.jpg'; // preview = the author's photo, not a video frame
 const L = { cs: 'Přehrát video: kdo jsem a jak pracuji', en: 'Play video: who I am and how I work', ru: 'Смотреть видео: кто я и как работаю', uk: 'Дивитись відео: хто я і як працюю' }[lang];
 ---
 {has ? (
@@ -17,7 +17,8 @@ const L = { cs: 'Přehrát video: kdo jsem a jak pracuji', en: 'Play video: who 
     <div class="kr__layer" data-kr-layer hidden role="dialog" aria-modal="true" aria-label={label || L}>
       <div class="kr__stage" data-kr-stage>
         <video class="kr__video" data-kr-video playsinline preload="none" poster={poster}><source src="/media/kruzek.mp4" type="video/mp4" /></video>
-        <svg class="kr__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="kr__track" cx="50" cy="50" r="48" /><circle class="kr__prog" data-kr-prog cx="50" cy="50" r="48" pathLength="100" /></svg>
+        <svg class="kr__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="kr__prog" data-kr-prog cx="50" cy="50" r="49" pathLength="100" /></svg>
+        <span class="kr__pause" aria-hidden="true"></span>
         <span class="kr__time" data-kr-time>0:00</span>
       </div>
       <button type="button" class="kr__close" data-kr-close aria-label="×">×</button>
@@ -32,7 +33,7 @@ const L = { cs: 'Přehrát video: kdo jsem a jak pracuji', en: 'Play video: who 
   var layer=root.querySelector('[data-kr-layer]'),v=root.querySelector('[data-kr-video]'),stage=root.querySelector('[data-kr-stage]'),
       prog=root.querySelector('[data-kr-prog]'),tm=root.querySelector('[data-kr-time]');
   var fmt=function(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-  function open(){layer.hidden=false;document.documentElement.classList.add('kr-open');v.currentTime=0;v.muted=false;v.play().catch(function(){});}
+  function open(){layer.hidden=false;stage.classList.remove('is-paused');document.documentElement.classList.add('kr-open');v.currentTime=0;v.muted=false;v.play().catch(function(){});}
   function close(){v.pause();layer.hidden=true;document.documentElement.classList.remove('kr-open');}
   root.querySelector('[data-kr-open]').addEventListener('click',open);
   root.querySelector('[data-kr-close]').addEventListener('click',close);
@@ -42,6 +43,8 @@ const L = { cs: 'Přehrát video: kdo jsem a jak pracuji', en: 'Play video: who 
     if(e.key==='ArrowLeft')v.currentTime=Math.max(0,v.currentTime-5);
     if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause();}});
   v.addEventListener('timeupdate',function(){var d=v.duration||1;prog.style.strokeDashoffset=String(100-100*v.currentTime/d);tm.textContent=fmt(v.currentTime)+' / '+fmt(d);});
+  v.addEventListener('pause',function(){if(!layer.hidden&&!v.ended)stage.classList.add('is-paused');});
+  v.addEventListener('play',function(){stage.classList.remove('is-paused');});
   v.addEventListener('ended',function(){v.currentTime=0;});
   // Telegram-like: drag around the ring to rewind/forward; a tap in the middle toggles pause
   var seeking=false;
