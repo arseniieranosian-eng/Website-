@@ -10,7 +10,7 @@ import { WEAK_COMP_CS } from './niche-shared';
 
 export const NICHE_REALTY_BRNO_PUBLISHED = '2026-10-31';
 // Capacity status of the niche (the same status as on the Prague page; update on both pages together, the date on the day of publication [?]6).
-export const NICHE_REALTY_BRNO_STATUS_DATE = '10. 11. 2026'; // status of the niche confirmed by the author on 10.11.2026: volno (the same date and wording as on the Praha page)
+export const NICHE_REALTY_BRNO_STATUS_DATE = '3. 12. 2026'; // status of the niche confirmed by the author for 03.12.2026: volno (the same date and wording as on the Praha page)
 
 // The list of the Brno city districts (29), for the future article. Source given by the author on 31.10.2026: the Czech Wikipedia list (names 1–15) completed with the other 14 names read from the map of the city districts the author sent (names match the map); replace the source by brno.cz / Statut města Brna when it is reachable. Shape: { count, source: { label, url }, names: [...] }.
 export const NICHE_REALTY_BRNO_DISTRICTS: null | { count: number; lead: string; source: { label: string; url: string }; names: { name: string; url: string }[] } = {
@@ -76,15 +76,14 @@ const raw = {
   doMaps: 'Mapy a místní profily:',
   doMapsLink: 'SEO pro Mapy',
 
-  expTitle: 'Jaké mám zkušenosti s weby nemovitostí?',
-  expAnswer: 'V říjnu 2026 jsem zpracoval SEO audit a strategii na 12 měsíců pro web z oboru nemovitostí. Z Prahy mohu ukázat rozbor webu malé realitní kanceláře jako příklad postupu, ne jako výsledek pro Brno. Případová studie z Prahy je uvedena s touto poznámkou.',
-  expLink: 'Rozbor webu malé realitní kanceláře (příklad z Prahy)',
-
-  // Example of the author's review (the Prague case): the same slides as on the case page, client data hidden (brief of 06.11.2026); an example of the procedure, not a result for Brno.
+  // 03.12.2026 (commercial edit): "Jaké mám zkušenosti s weby nemovitostí?" is merged into this block; the caveats (example from Prague, not a result for Brno; client data hidden) stay
   exTitle: 'Jak vypadá můj rozbor webu realitní kanceláře?',
-  exAnswer: 'Takto vypadá rozbor s plánem na 12 měsíců: současný stav, upřímné zhodnocení konkurence a realistické směry růstu. Ukázky jsou z prezentace pro malou realitní kancelář z Prahy z října 2026, údaje klienta jsou skryté. Je to příklad postupu z Prahy, ne výsledek pro Brno.',
+  exAnswer: 'V říjnu 2026 jsem zpracoval SEO audit a strategii na 12 měsíců pro web z oboru nemovitostí. Rozbor s plánem na 12 měsíců vypadá takto: současný stav, upřímné zhodnocení konkurence a realistické směry růstu.',
+  exMore: 'Z Prahy mohu ukázat rozbor webu malé realitní kanceláře jako příklad postupu, ne jako výsledek pro Brno. Ukázky jsou z prezentace pro malou realitní kancelář z Prahy z října 2026, údaje klienta jsou skryté. Případová studie z Prahy je uvedena s touto poznámkou.',
+  expLink: 'Rozbor webu malé realitní kanceláře (příklad z Prahy)',
   exSlides: CASE_RAZBOR_CS.slides,
   exCaption: CASE_RAZBOR_CS.slidesCaption,
+  exClosing: 'Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 3 000 Kč.',
 
   coopTitle: 'Jak spolupracuji s realitními kancelářemi a kolik to stojí?',
   coopAnswer: priceAnswerCs('realty'),
@@ -94,8 +93,6 @@ const raw = {
 
   fitTitle: 'Pro koho SEO dává smysl a pro koho ne?',
   fitAnswer: 'SEO dává smysl realitní kanceláři, která má jasně popsané služby, chce poptávky z vlastního webu a je ochotná web průběžně doplňovat. Hodí se i kanceláři, která už má nabídky na portálech a chce k nim přidat poptávky z vlastního webu a z odpovědí AI.',
-  reviewsLead: 'Recenze klientů:',
-  reviewsLink: 'Recenze',
 
   faqTitle: 'Časté otázky',
   faq: [
@@ -107,6 +104,7 @@ const raw = {
 
   articlesTitle: 'Další články',
   articlesMore: 'Číst článek',
+  articlesAll: { text: 'Všechny články pro realitní kanceláře', href: '/blog/#realty' },
 
   endTitle: 'Chcete vědět, jaké technické chyby má váš web?',
   endText: 'Bezplatný audit se týká jen technických chyb. Prezentaci pošlu do 24 hodin, bez hovoru a bez závazku.',

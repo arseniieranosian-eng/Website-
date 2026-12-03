@@ -37,7 +37,7 @@ const alts = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)"/g)].map((m
 if (alts.some((a) => !['cs', 'cs-CZ', 'x-default'].includes(a))) e(`hreflang: ${alts}`);
 if ((main.match(/<h1[ >]/g) || []).length !== 1 || txt((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]) !== H1) e('H1');
 const hs = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-const SECTIONS = ['Co jsem viděl v Brně?', 'Co pro realitní kancelář v Brně konkrétně dělám?', 'Jaké mám zkušenosti s weby nemovitostí?', 'Jak vypadá můj rozbor webu realitní kanceláře?', 'Jak spolupracuji s realitními kancelářemi a kolik to stojí?', 'Co zahrnuje bezplatný audit?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
+const SECTIONS = ['Co jsem viděl v Brně?', 'Co pro realitní kancelář v Brně konkrétně dělám?', 'Jak vypadá můj rozbor webu realitní kanceláře?', 'Jak spolupracuji s realitními kancelářemi a kolik to stojí?', 'Co zahrnuje bezplatný audit?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
 if (JSON.stringify(hs) !== JSON.stringify(SECTIONS)) e(`section order: ${JSON.stringify(hs)}`);
 // direct answers 40–60 words
 for (const m of main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)) { const n = words(txt(m[1])); if (n < 6 || n > 60) e(`answer length ${n}: ${txt(m[1]).slice(0, 50)}`); }
@@ -67,11 +67,11 @@ if (/(^|[^A-Za-z])GEO(?!\/AEO| a AEO)/.test(mainTxt)) e('bare GEO (use GEO/AEO)'
 for (const hd of hs) if (/web realitní kancelář Brno|marketing realitní kancelář/i.test(hd)) e(`keyword not allowed in a heading: ${hd}`);
 // links
 const cnt = (re) => (main.match(re) || []).length;
-if (cnt(/href="\/audit-zdarma\/"/g) < 2 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 2 || cnt(/href="\/pripadove-studie\/seo-prekladatelska-agentura\/"/g) !== 1 || cnt(/href="\/pripadove-studie\/rozbor-webu-realitni-kancelare-praha\/"/g) < 1 || cnt(/href="\/recenze\/"/g) !== 1) e('links: audit-zdarma, konzultace, lokalni-seo-mapy twice (text + format card), translation case once (strip), review of the Prague agency, recenze once');
+if (cnt(/href="\/audit-zdarma\/"/g) < 2 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 2 || cnt(/href="\/pripadove-studie\/seo-prekladatelska-agentura\/"/g) !== 1 || cnt(/href="\/pripadove-studie\/rozbor-webu-realitni-kancelare-praha\/"/g) < 1 || cnt(/href="\/recenze\/"/g) !== 0) e('links: audit-zdarma, konzultace, lokalni-seo-mapy twice (text + format card), translation case once (strip), review of the Prague agency, no recenze link in the text (03.12.2026)');
 if (/seo-pro-prekladatelske-agentury-brno/.test(main)) e('no link to the Brno translation niche page');
 if (/<form/.test(main)) e('no form');
 const related = (main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0];
-if ([...related.matchAll(/href="(\/blog\/[^"]+)"/g)].length !== 12) e('Další články: twelve cards (with the Brno districts, the weak-SEO, the FAQ, the services and the brokers article)');
+if ([...related.matchAll(/href="(\/blog\/[^"#]+)"/g)].length !== 4) e('Další články: four cards (03.12.2026)');
 for (const f of ['dist/seo-pro-realitni-kancelare-praha/index.html']) if (!readFileSync(f, 'utf8').includes(URL_PATH)) e('link from the Prague page to Brno ("Další města")');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 if (errors.length) { console.error('✗ check-niche-realty-brno-cs:\n  - ' + errors.join('\n  - ')); process.exit(1); }
