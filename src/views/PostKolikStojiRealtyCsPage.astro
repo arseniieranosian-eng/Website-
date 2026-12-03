@@ -97,9 +97,9 @@ const minutes = Math.max(3, Math.ceil(words / 200));
         <div aria-live="polite" data-calc-out>
           <p class="muted small" data-calc-hint>{C.calc.hint}</p>
           <ul class="calc-rows" data-calc-list hidden>
-            <li>{C.calc.rowConsulting} <strong data-calc-c></strong> {C.calc.times}</li>
-            <li>{C.calc.rowStart} <strong data-calc-s></strong> {C.calc.times}</li>
-            <li>{C.calc.rowFull} <strong data-calc-f></strong> {C.calc.times}</li>
+            <li><span class="calc-rows__label">{C.calc.rowConsulting}</span> <span class="calc-rows__value"><strong data-calc-c></strong> {C.calc.times}</span></li>
+            <li><span class="calc-rows__label">{C.calc.rowStart}</span> <span class="calc-rows__value"><strong data-calc-s></strong> {C.calc.times}</span></li>
+            <li><span class="calc-rows__label">{C.calc.rowFull}</span> <span class="calc-rows__value"><strong data-calc-f></strong> {C.calc.times}</span></li>
           </ul>
         </div>
         <p class="muted small">{C.calc.note}</p>

@@ -897,3 +897,5 @@ html.kr-open { overflow: hidden; }
 .price-why { margin-top: 28px; }
 .price-why h3 { margin: 0 0 8px; }
 .price-why p { margin: 0 0 10px; }
+.calc-rows__label { display: block; }
+.calc-rows__value { display: block; font-size: 1.1rem; }
