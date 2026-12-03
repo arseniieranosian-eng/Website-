@@ -27,6 +27,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
+        <a class="btn btn--secondary btn--lg" href={t('consulting')}>{C.heroConsulting}</a>
       </div>
     </div>
   </section>
@@ -41,19 +42,18 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="co-vidim-na-webech-obchodu-s-elektronikou">
     <div class="container narrow">
       <h2>{C.seeTitle}</h2>
       <p class="answer">{C.seeAnswer}</p>
-      <p class="muted small">{C.seeNote}</p>
-      <p>{C.seeLead}</p>
-      <ul class="checks">{C.see.map((x) => <li>{x}</li>)}</ul>
-      <p>{C.seeAfter}</p>
-      <p><a class="link-arrow" href={t('consulting')}>{C.seeLink}</a></p>
+      <p>{C.seeLinkLead}{' '}<a class="link-arrow" href={t('postElectronicsObs')}>{C.seeLinkText}</a></p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
+      </div>
     </div>
   </section>
 
-  <section class="section section--grey">
+  <section class="section section--grey" id="pro-koho-je-to-a-pro-koho">
     <div class="container narrow">
       <h2>{C.forTitle}</h2>
       <p class="answer">{C.forAnswer}</p>
@@ -113,9 +113,11 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
         <h2>{C.endTitle}</h2>
         <p>{C.endText}</p>
         <p class="small">{C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
+        <p>{C.endStatus}</p>
       </div>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.endCta}</a>
+        <a class="btn btn--ghost-light btn--lg" href={t('consulting')}>{C.endConsulting}</a>
       </div>
     </div>
   </section>

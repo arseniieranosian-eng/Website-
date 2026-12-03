@@ -16,7 +16,7 @@ import { NICHE_PRICE, priceAnswerCs, priceFaqCs } from './niche-prices';
 
 // Publication date of this address (the brief: 25. 10. 2026); do NOT bump it when the page is edited (dateModified comes from git, so it moves with price edits).
 export const NICHE_ELECTRONICS_PUBLISHED = '2026-10-25';
-export const ELECTRONICS_CAPACITY_DATE = '12. 11. 2026'; // brief of 13.11.2026 (the status of the niche is dated with the author's check of 12. 11. 2026)
+export const ELECTRONICS_CAPACITY_DATE = '3. 12. 2026'; // brief of 03.12.2026 (the status of the niche is confirmed by the author for this date; the observation of 12. 11. 2026 keeps its own date)
 const [PAY1, PAY2] = START_PAYMENTS;
 const Q = fmtKc(PRICES.questions);
 const A = fmtKc(PRICES.audit);
@@ -32,6 +32,7 @@ const raw = {
 
   lead: SUMMARIES['/seo-pro-obchody-s-elektronikou/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
   heroAudit: 'Chci bezplatný audit',
+  heroConsulting: 'Domluvit konzultaci',
 
   diffTitle: 'Čím se SEO obchodu s technikou liší od jiných oborů?',
   diffAnswer: 'Obchod s technikou má velký katalog, filtry podle parametrů, varianty produktů a rychle se měnící nabídku. Hlavní práce proto spočívá v tom, aby vyhledávač viděl správné stránky kategorií a produktů a nenarážel na duplicity z filtrů, variant a vyprodaného zboží.',
@@ -57,22 +58,13 @@ const raw = {
   doGeoLead: 'GEO/AEO je součástí každé služby, popisuji ho na stránce',
   doGeoLink: 'SEO a GEO/AEO',
 
-  seeTitle: 'Co vidím na webech obchodů s elektronikou a co s tím dělám?',
-  // brief of 13.11.2026: the observation of 12.11.2026 (30 organic results, 12 shop sites); the numbers are those of the article /blog/obchody-s-elektronikou-praha-co-jsem-zjistil/ (FAQ 0 on category / product level, 5 general; blog 8 of 12 without;
-  // short answer 0 of 12; structured data 9 of 12). The pair "structured data" is not a problem any more, it is one sentence after the list (seeAfter). The pair about the question headings is replaced by the short answer
-  // (the headings were not measured on 12.11.2026); its "what I do" part is kept as it was (open question reported to the author).
-  seeAnswer: 'K 12. 11. 2026 jsem prošel 30 výsledků pro dotaz „obchod s elektronikou Praha“ (počítač, poloha Praha). Bylo mezi nimi 12 webů obchodů. Je to můj pozorovací vzorek, ne průzkum trhu. Tyto body nejsou součástí bezplatného auditu, řeší se v konzultaci a v balíčku Start.',
-  seeNote: 'Pozorování vychází z prvních 30 organických výsledků a nevysvětluje, proč jsou weby na svých pozicích.',
-  seeLead: 'Problém a co nabízím:',
-  see: [
-    'žádný z 12 webů nemá FAQ na úrovni kategorie nebo produktu, obecné FAQ pro celý web má pět webů → sada otázek a formát odpovědí',
-    'blog nemá osm z 12 webů → struktura blogu a témata článků',
-    'na stránce kategorie nemá krátkou odpověď žádný z 12 webů (co kategorie obsahuje a jak vybírat) → nadpisy sekcí ve formě otázky',
-  ],
-  seeAfter: 'Strukturovaná data má devět z 12 webů (podle zdroje stránky).',
-  seeLink: 'Rozebrat můj web na konzultaci',
+  // 03.12.2026 (commercial edit): the observation block is a short trust demo with a link to the research article; the list "Problém a co nabízím", the structured-data sentence and the sentence about the paid scope are removed
+  seeTitle: 'Co jsem zjistil na webech obchodů s elektronikou?',
+  seeAnswer: 'Dne 12. 11. 2026 jsem prošel prvních 30 organických výsledků hledání „obchod s elektronikou Praha“ (počítač, poloha Praha). Dvanáct z nich byly weby obchodů. Ani jeden nemá FAQ u kategorií nebo produktů a osm nemá blog. Je to můj pozorovací vzorek, ne průzkum trhu, a nevysvětluje, proč jsou weby na svých pozicích.',
+  seeLinkLead: 'Celé pozorování:',
+  seeLinkText: 'Co jsem zjistil na webech obchodů s elektronikou v Praze',
 
-  forTitle: 'Pro koho je to a pro koho ne?',
+  forTitle: 'Pro koho je to?',
   forNext: 'Co bezplatný audit obsahuje:',
   forAnswer: 'Služba je pro internetové obchody s elektronikou a technikou v Praze i pro prodejny s e-shopem, které chtějí, aby je zájemci našli v Google a v odpovědích AI. Začínáme technickým základem e-shopu a postupně přidáváme strukturu kategorií, odpovědi na časté dotazy a přípravu na odpovědi AI.',
 
@@ -133,6 +125,8 @@ const raw = {
   endTitle: 'Další krok',
   endText: 'Chcete vědět, jestli má váš e-shop technické chyby, které brání indexaci kategorií nebo produktů? Začněte bezplatným technickým auditem.',
   endCta: 'Chci bezplatný audit',
+  endConsulting: 'Domluvit konzultaci',
+  endStatus: `K ${ELECTRONICS_CAPACITY_DATE} je obor obchodů s elektronikou volný.`,
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro obchody s elektronikou',
