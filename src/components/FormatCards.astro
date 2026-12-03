@@ -42,7 +42,7 @@ const T = lang === 'cs' ? {
 <div class="grid grid-2 format-cards">
   {T.cards.map((c, i) => (
     <div class="card format-card">
-      {photoOf(c.k) ? <img class:list={['svc-card-photo', photoOf(c.k)!.wide && 'svc-card-photo--wide']} src={photoOf(c.k)!.src} width={photoOf(c.k)!.width} height={photoOf(c.k)!.height} alt="" loading="lazy" decoding="async" /> : <span class="svc-card-art"><ServiceArt kind={c.k as any} size={96} lang={lang} /></span>}
+      {photoOf(c.k) ? <img class={c.k === 'maps' ? 'svc-card-photo svc-card-photo--left' : 'svc-card-photo'} src={photoOf(c.k)!.src} width={photoOf(c.k)!.width} height={photoOf(c.k)!.height} alt="" loading="lazy" decoding="async" /> : <span class="svc-card-art"><ServiceArt kind={c.k as any} size={96} lang={lang} /></span>}
       <h3>{name(c.k as any)}</h3>
       <p class={c.plain ? 'format-card__price format-card__price--plain' : 'format-card__price'}>{c.plain ? c.price : <strong>{c.price}</strong>}</p>
       <p>{c.line}</p>

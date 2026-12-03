@@ -854,9 +854,13 @@ ul, ol { margin-bottom: var(--flow); }
 /* long labels (the maps article: "Odpověď majitele · Mapy.com"): the label above the bar on narrow screens */
 @media (max-width: 560px) { .stack-chart--long .stack-chart__row { grid-template-columns: 1fr; gap: 4px; } .stack-chart--long .stack-chart__label { font-size: 0.88rem; } }
 
-/* Format cards of the niche pages ("Kolik to stojí?", FormatCards.astro) */
-.format-card { display: flex; flex-direction: column; }
-.format-card h3 { margin-top: 0; }
+/* Format cards of the niche pages ("Kolik to stojí?", FormatCards.astro): the whole card is clickable (the text link is stretched over the card), all four photos have the same 3:2 box */
+.format-card { display: flex; flex-direction: column; position: relative; font-size: 1.05rem; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.format-card:hover { border-color: #c6cfe0; box-shadow: var(--shadow); transform: translateY(-2px); }
+.format-card h3 { margin-top: 0; font-size: 1.3rem; }
 .format-card p { margin: 0 0 8px; }
-.format-card__price { color: var(--text); }
-.format-card .link-arrow { margin-top: auto; padding-top: 8px; }
+.format-card__price { color: var(--text); font-size: 1.12rem; }
+.format-card .svc-card-photo { aspect-ratio: 3 / 2; width: 100%; height: auto; object-fit: cover; }
+.format-card .svc-card-photo--left { object-position: left center; } /* the maps photo is 16:9 with its caption on the left: crop the right side, keep the caption */
+.format-card .link-arrow { margin-top: auto; padding-top: 8px; font-size: 1.05rem; }
+.format-card .link-arrow::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
