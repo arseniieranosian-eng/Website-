@@ -53,7 +53,7 @@ for (const hd of SECTIONS.slice(1, 8)) if (!new RegExp(`${hd.replace(/[?.:]/g, '
 if (!mainTxt.includes('Jsem SEO specialista, proto může být moje hodnocení zaujaté.')) e('bias disclosure');
 // Channel table: header + 7 rows × 4 columns, no numbers (the 7th row, an employee who wins clients by cold calls etc., was added on 30.11.2026)
 const rows = [...main.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
-if (rows.length !== 8 || !rows[7][0].startsWith('Zaměstnanec pro získávání klientů') || rows[0].join('|') !== 'Kanál|Odkud klient přichází|Kdy se hodí|Omezení' || rows.some((r) => r.length !== 4)) e('channel table: header + 7 rows × 4 columns');
+if (rows.length !== 8 || !rows[7][0].startsWith('Obchodní zástupce (interní nebo externí)') || rows[0].join('|') !== 'Kanál|Odkud klient přichází|Kdy se hodí|Omezení' || rows.some((r) => r.length !== 4)) e('channel table: header + 7 rows × 4 columns');
 if (rows.slice(1).some((r) => /\d/.test(r.join(' ')))) e('no numbers in the channel table');
 if (!/podrobnosti na stránce \(<a href="\/lokalni-seo-mapy\/">Mapy<\/a>\)/.test(main.replace(/\u00a0/g, ' '))) e('maps link in the table row');
 if (([...(main.match(/Jak vybrat kanál, když není čas na všechno\?[\s\S]*?<ul class="checks">([\s\S]*?)<\/ul>/) || [, ''])[1].matchAll(/<li>/g)]).length !== 5) e('checklist: 5 questions');

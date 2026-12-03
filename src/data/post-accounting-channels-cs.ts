@@ -33,7 +33,7 @@ const raw = {
   ],
 
   channelsTitle: 'Odkud mají účetní kanceláře klienty?',
-  channelsAnswer: 'Účetní kanceláře mohou získávat klienty z doporučení a referencí, z webu a vyhledávání, z map a profilu firmy, z placené reklamy, ze sociálních sítí, od jiných profesí i od zaměstnance, který firmy aktivně oslovuje. Každý kanál má vlastní omezení: doporučení nelze plánovat, reklama působí jen po dobu platby a web potřebuje čas.',
+  channelsAnswer: 'Účetní kanceláře mohou získávat klienty z doporučení a referencí, z webu a vyhledávání, z map a profilu firmy, z placené reklamy, ze sociálních sítí, od jiných profesí i od interního či externího obchodního zástupce, který firmy aktivně oslovuje. Každý kanál má vlastní omezení: doporučení nelze plánovat, reklama působí jen po dobu platby a web potřebuje čas.',
   channels: {
     head: ['Kanál', 'Odkud klient přichází', 'Kdy se hodí', 'Omezení'],
     rows: [
@@ -43,7 +43,7 @@ const raw = {
       ['Placená reklama', 'z reklam ve vyhledávání a na sítích', 'když chce kancelář oslovit zájemce placeným kanálem', 'působí jen po dobu platby; pravidla platformy a profese prověřit'],
       ['Sociální sítě a obsah', 'z příspěvků a článků', 'když chcete budovat důvěru', 'vyžaduje pravidelnou práci'],
       ['Partnerství s jinými profesemi', 'od právníků, podnikatelských poradců a dalších oborů', 'když máte spřízněné obory', 'závisí na vztazích; bez slibu výsledku'],
-      ['Zaměstnanec pro získávání klientů', 'z telefonátů a dalšího přímého oslovování firem (cold calls)', 'když má kancelář kapacitu na nové klienty a chce firmy oslovovat sama', 'vyžaduje čas a náklady na zaměstnance; výsledek nelze zaručit'],
+      ['Obchodní zástupce (interní nebo externí)', 'z telefonátů a dalšího přímého oslovování firem (cold calls)', 'když má kancelář kapacitu na nové klienty a chce firmy oslovovat sama', 'vyžaduje čas a náklady na obchodního zástupce; výsledek nelze zaručit'],
     ],
     mapsLink: 'Mapy',
   },
