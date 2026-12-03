@@ -9,6 +9,7 @@ import CaseArt from '../components/CaseArt.astro';
 import LogoStrip from '../components/LogoStrip.astro';
 import LeadForm from '../components/LeadForm.astro';
 import ReviewCards from '../components/ReviewCards.astro';
+import AuthorCircle from '../components/AuthorCircle.astro';
 import AuthorMedia from '../components/AuthorMedia.astro';
 import NicheArt from '../components/NicheArt.astro';
 import TrustBarCs from '../components/TrustBarCs.astro';
@@ -50,7 +51,7 @@ import QuoteAuthor from "../components/QuoteAuthor.astro";
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="hero-person">
-          <img src="/images/author-2-avatar.jpg" width="160" height="160" alt="Arsenii Eranosian, SEO specialista v Praze" fetchpriority="high" decoding="async" />
+          <AuthorCircle lang="cs" alt="Arsenii Eranosian, SEO specialista v Praze" />
           <div><p class="hero-person__name">{C.heroName}</p><p class="eyebrow">{C.eyebrow}</p></div>
         </div>
         <p class="nick-note">{NICKNAME['cs']}</p>

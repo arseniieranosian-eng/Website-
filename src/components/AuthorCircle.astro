@@ -1,0 +1,57 @@
+---
+// Telegram-style "video circle" of the author. Rendered ONLY if public/media/kruzek.mp4 exists at build time;
+// otherwise it falls back to the plain avatar (or renders nothing with `overlay`, used on top of a large photo), so the hero is unchanged until the video is added.
+import { existsSync } from 'node:fs';
+interface Props { lang?: 'cs' | 'en' | 'ru' | 'uk'; alt: string; label?: string; overlay?: boolean }
+const { lang = 'cs', alt, label, overlay = false } = Astro.props;
+const has = existsSync('public/media/kruzek.mp4');
+const poster = existsSync('public/media/kruzek-poster.jpg') ? '/media/kruzek-poster.jpg' : '/images/author-2-avatar.jpg';
+const L = { cs: 'Přehrát video: kdo jsem a jak pracuji', en: 'Play video: who I am and how I work', ru: 'Смотреть видео: кто я и как работаю', uk: 'Дивитись відео: хто я і як працюю' }[lang];
+---
+{has ? (
+  <div class:list={['kr', { 'kr--overlay': overlay }]} data-kr>
+    <button type="button" class="kr__btn" aria-label={label || L} data-kr-open>
+      <img src={poster} width="160" height="160" alt={alt} fetchpriority="high" decoding="async" />
+      <span class="kr__play" aria-hidden="true">▶</span>
+    </button>
+    <div class="kr__layer" data-kr-layer hidden role="dialog" aria-modal="true" aria-label={label || L}>
+      <div class="kr__stage" data-kr-stage>
+        <video class="kr__video" data-kr-video playsinline preload="none" poster={poster}><source src="/media/kruzek.mp4" type="video/mp4" /></video>
+        <svg class="kr__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="kr__track" cx="50" cy="50" r="48" /><circle class="kr__prog" data-kr-prog cx="50" cy="50" r="48" pathLength="100" /></svg>
+        <span class="kr__time" data-kr-time>0:00</span>
+      </div>
+      <button type="button" class="kr__close" data-kr-close aria-label="×">×</button>
+    </div>
+  </div>
+) : overlay ? null : (
+  <img src="/images/author-2-avatar.jpg" width="160" height="160" alt={alt} fetchpriority="high" decoding="async" />
+)}
+{has && <script is:inline>
+(function(){
+  var root=document.querySelector('[data-kr]'); if(!root) return;
+  var layer=root.querySelector('[data-kr-layer]'),v=root.querySelector('[data-kr-video]'),stage=root.querySelector('[data-kr-stage]'),
+      prog=root.querySelector('[data-kr-prog]'),tm=root.querySelector('[data-kr-time]');
+  var fmt=function(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  function open(){layer.hidden=false;document.documentElement.classList.add('kr-open');v.currentTime=0;v.muted=false;v.play().catch(function(){});}
+  function close(){v.pause();layer.hidden=true;document.documentElement.classList.remove('kr-open');}
+  root.querySelector('[data-kr-open]').addEventListener('click',open);
+  root.querySelector('[data-kr-close]').addEventListener('click',close);
+  layer.addEventListener('click',function(e){if(e.target===layer)close();});
+  document.addEventListener('keydown',function(e){if(layer.hidden)return;if(e.key==='Escape')close();
+    if(e.key==='ArrowRight')v.currentTime=Math.min(v.duration||0,v.currentTime+5);
+    if(e.key==='ArrowLeft')v.currentTime=Math.max(0,v.currentTime-5);
+    if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause();}});
+  v.addEventListener('timeupdate',function(){var d=v.duration||1;prog.style.strokeDashoffset=String(100-100*v.currentTime/d);tm.textContent=fmt(v.currentTime)+' / '+fmt(d);});
+  v.addEventListener('ended',function(){v.currentTime=0;});
+  // Telegram-like: drag around the ring to rewind/forward; a tap in the middle toggles pause
+  var seeking=false;
+  function seekAt(e){var r=stage.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+    var a=Math.atan2(x,-y);if(a<0)a+=2*Math.PI;if(v.duration)v.currentTime=v.duration*a/(2*Math.PI);}
+  stage.addEventListener('pointerdown',function(e){var r=stage.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),
+    dist=Math.sqrt(dx*dx+dy*dy)/(r.width/2);
+    if(dist>0.82){seeking=true;stage.setPointerCapture(e.pointerId);seekAt(e);}
+    else{v.paused?v.play():v.pause();}});
+  stage.addEventListener('pointermove',function(e){if(seeking)seekAt(e);});
+  stage.addEventListener('pointerup',function(){seeking=false;});
+})();
+</script>}

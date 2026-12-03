@@ -3,6 +3,7 @@
 // No blog block (the blog is empty). Reviews from the shared source without the unconfirmed figures.
 import { NICKNAME } from '../data/site';
 import Base from '../layouts/Base.astro';
+import AuthorCircle from '../components/AuthorCircle.astro';
 import AuthorMedia from '../components/AuthorMedia.astro';
 import ReviewCards from '../components/ReviewCards.astro';
 import LogoStrip from '../components/LogoStrip.astro';
@@ -45,7 +46,10 @@ const linkedin = SITE.socials.find((s) => s.name === 'LinkedIn')!.url;
           <a class="btn btn--secondary btn--lg" href={t('contact')}>{C.heroContact}</a>
         </div>
       </div>
-      <AuthorMedia alt={C.photoAlt} eager />
+      <div class="kr-host">
+        <AuthorMedia alt={C.photoAlt} eager />
+        <AuthorCircle lang="cs" alt={C.photoAlt} overlay />
+      </div>
     </div>
   </section>
 
