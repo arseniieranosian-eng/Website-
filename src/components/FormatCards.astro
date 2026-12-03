@@ -5,6 +5,8 @@
 // The cards are plain cards (no JSON-LD, no Product/Offer); the links inside are text links, not buttons, so they do not compete with the main CTA.
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
+import ServiceArt from './ServiceArt.astro';
+import { servicePhoto } from '../lib/service-photos';
 
 interface Props { lang: 'cs' | 'en'; monthly: number; scope?: boolean; intro?: boolean }
 const { lang, monthly, scope = false, intro = true } = Astro.props;
@@ -12,6 +14,7 @@ const NB = ' ';
 const kc = (n: number) => (lang === 'cs' ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) : n.toLocaleString('en-US')) + NB + (lang === 'cs' ? 'Kč' : 'CZK');
 const eur = (n: number) => `${Math.round(n / 24.435 / 10) * 10}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const e = (n: number) => `(approx.${NB}€${eur(n)})`;
+const photoOf = (k: string) => servicePhoto(lang, k); // the same illustrations / photos as the service cards on the home page (ServiceCards.astro)
 const name = (k: 'consulting' | 'start' | 'fullSeo' | 'maps') => META[k][lang].name;
 const T = lang === 'cs' ? {
   intro: 'Začnete bezplatným auditem technických chyb. Formát spolupráce vybereme až po něm.',
@@ -39,6 +42,7 @@ const T = lang === 'cs' ? {
 <div class="grid grid-2 format-cards">
   {T.cards.map((c, i) => (
     <div class="card format-card">
+      {photoOf(c.k) ? <img class:list={['svc-card-photo', photoOf(c.k)!.wide && 'svc-card-photo--wide']} src={photoOf(c.k)!.src} width={photoOf(c.k)!.width} height={photoOf(c.k)!.height} alt="" loading="lazy" decoding="async" /> : <span class="svc-card-art"><ServiceArt kind={c.k as any} size={96} lang={lang} /></span>}
       <h3>{name(c.k as any)}</h3>
       <p class={c.plain ? 'format-card__price format-card__price--plain' : 'format-card__price'}>{c.plain ? c.price : <strong>{c.price}</strong>}</p>
       <p>{c.line}</p>
