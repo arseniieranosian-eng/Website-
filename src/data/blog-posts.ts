@@ -40,6 +40,7 @@ import { POST_FAQ_DENTAL_CS, POST_FAQ_DENTAL_PUBLISHED } from './post-faq-dental
 import { POST_FAQ_REALTY_CS, POST_FAQ_REALTY_PUBLISHED } from './post-faq-realty-cs';
 import { POST_SERVICES_REALTY_CS, POST_SERVICES_REALTY_PUBLISHED } from './post-services-realty-cs';
 import { POST_MAKLERI_REALTY_CS, POST_MAKLERI_REALTY_PUBLISHED } from './post-makleri-realty-cs';
+import { POST_KOLIK_STOJI_DENTAL_CS, POST_KOLIK_STOJI_DENTAL_PUBLISHED } from './post-kolik-stoji-dental-cs';
 import { POST_KOLIK_STOJI_ELECTRONICS_CS, POST_KOLIK_STOJI_ELECTRONICS_PUBLISHED } from './post-kolik-stoji-electronics-cs';
 import { POST_KOLIK_STOJI_REALTY_CS, POST_KOLIK_STOJI_REALTY_PUBLISHED } from './post-kolik-stoji-realty-cs';
 import { POST_ELECTRONICS_OBS_CS, POST_ELECTRONICS_OBS_PUBLISHED } from './post-electronics-obs-cs';
@@ -102,6 +103,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postMakleriRealty', lang: 'cs', date: POST_MAKLERI_REALTY_PUBLISHED, title: META.postMakleriRealty.cs.h1, description: 'Jaké údaje o makléři uvést, co bez souhlasu nepatří a kdo texty podepisuje.', image: POST_MAKLERI_REALTY_CS.cover },
   { key: 'postKolikStojiRealty', lang: 'cs', date: POST_KOLIK_STOJI_REALTY_PUBLISHED, title: META.postKolikStojiRealty.cs.h1, description: 'Ceny konzultace, SEO Startu a Full SEO pro realitní kancelář, z čeho se cena skládá a mini kalkulačka.', image: POST_KOLIK_STOJI_REALTY_CS.cover },
   { key: 'postKolikStojiElectronics', lang: 'cs', date: POST_KOLIK_STOJI_ELECTRONICS_PUBLISHED, title: META.postKolikStojiElectronics.cs.h1, description: 'Ceny konzultace, SEO Startu a Full SEO pro obchod s elektronikou, z čeho se cena skládá a kalkulačka.', image: POST_KOLIK_STOJI_ELECTRONICS_CS.cover },
+  { key: 'postKolikStojiDental', lang: 'cs', date: POST_KOLIK_STOJI_DENTAL_PUBLISHED, title: META.postKolikStojiDental.cs.h1, description: 'Ceny konzultace, SEO Startu a Full SEO pro zubní ordinaci, z čeho se cena skládá a kalkulačka.', image: POST_KOLIK_STOJI_DENTAL_CS.cover },
   { key: 'postElectronicsObs', lang: 'cs', date: POST_ELECTRONICS_OBS_PUBLISHED, title: META.postElectronicsObs.cs.h1, description: META.postElectronicsObs.cs.description, image: POST_ELECTRONICS_OBS_CS.cover },
   { key: 'postTiskOnline', lang: 'cs', date: POST_TISK_ONLINE_PUBLISHED, title: META.postTiskOnline.cs.h1, description: META.postTiskOnline.cs.description, image: POST_TISK_ONLINE_CS.cover },
   { key: 'postDentalChannels', lang: 'cs', date: POST_DENTAL_CHANNELS_PUBLISHED, title: META.postDentalChannels.cs.h1, description: META.postDentalChannels.cs.description, image: POST_DENTAL_CHANNELS_CS.cover },
@@ -210,7 +212,7 @@ export const BLOG_GROUPS: BlogGroup[] = [
     id: 'dental',
     title: { cs: 'Zubní ordinace', en: 'Dental practices', ru: 'Стоматологии' },
     lead: { cs: 'Pozorování webů zubních ordinací ve výsledcích vyhledávání.', en: 'Observations of dental practice websites in search results.', ru: 'Наблюдения за сайтами стоматологий в поисковой выдаче.' },
-    keys: ['postDentalWebMaps', 'postDentalMapsObs', 'postDentalProfile', 'postWeakSeoDental', 'postDentalBrnoObs', 'postFaqDental', 'postDentalChannels'],
+    keys: ['postKolikStojiDental', 'postDentalWebMaps', 'postDentalMapsObs', 'postDentalProfile', 'postWeakSeoDental', 'postDentalBrnoObs', 'postFaqDental', 'postDentalChannels'],
   },
   {
     id: 'gaming',

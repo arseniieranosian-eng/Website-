@@ -2,7 +2,7 @@
 // Niche landing page "SEO pro zubní ordinace v Praze" (cs), brief of 01.11.2026. Built only when NICHE_READY.nicheDental is true (routes.ts; currently OFF, see data/niche-dental-cs.ts).
 // Own structure from the brief. No quote, no video, no articles block, no Review / Offer markup.
 import FormatCards from '../components/FormatCards.astro';
-import { NICHE_PRICE } from '../data/niche-prices';
+import { NICHE_PRICE, DENTAL_PRICE_WHY } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import { META } from '../i18n/meta';
@@ -62,6 +62,11 @@ const parts = (s: string) => s.split(/(\{[a-zA-Z]+\|[^}]+\})/).filter(Boolean).m
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
       </div>
+      <div class="price-why">
+        <h3>{DENTAL_PRICE_WHY.title}</h3>
+        <p>{DENTAL_PRICE_WHY.text}</p>
+        <p>{DENTAL_PRICE_WHY.linkLead}{' '}<a href={t('postKolikStojiDental')}>{DENTAL_PRICE_WHY.linkText}</a></p>
+      </div>
     </div>
   </section>
 
@@ -109,7 +114,7 @@ const parts = (s: string) => s.split(/(\{[a-zA-Z]+\|[^}]+\})/).filter(Boolean).m
   <section class="section section--grey">
     <div class="container narrow">
       <h2>Další články</h2>
-      <RelatedPosts lang={lang} keys={['postDentalChannels', 'postDentalWebMaps', 'postFaqDental', 'postDentalProfile']} more="Číst článek" />
+      <RelatedPosts lang={lang} keys={['postKolikStojiDental', 'postDentalChannels', 'postDentalWebMaps', 'postFaqDental']} more="Číst článek" />
       <p><a href={t('blog') + '#dental'}>Všechny články pro zubní ordinace</a></p>
     </div>
   </section>

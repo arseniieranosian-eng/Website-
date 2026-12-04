@@ -1,9 +1,10 @@
 ---
 // Two-field price calculator (order value + margin in %): how many orders (rounded UP) one price corresponds to. Inline script: no network, no storage, no analytics.
 // Prices and strings come from the page's data file; markup classes reuse .price-calc / .calc-rows from global.css.
+// Two modes: with `s.labelMargin` (order value + margin in %) or a single field (the value itself, e.g. the profit from one new patient; digits only).
 export interface Props {
   prices: { consulting: number; start: number; fullMonth: number; fullYear: number };
-  s: { labelOrder: string; placeholderOrder: string; labelMargin: string; placeholderMargin: string; help: string; hint: string; rowConsulting: string; rowStart: string; rowFullMonth: string; rowFullYear: string; note: string; noscript: string; example: string };
+  s: { labelOrder: string; placeholderOrder: string; labelMargin?: string; placeholderMargin?: string; help: string; hint: string; rowConsulting: string; rowStart: string; rowFullMonth: string; rowFullYear: string; note: string; noscript: string; example: string };
 }
 const { prices, s } = Astro.props;
 ---
@@ -11,12 +12,15 @@ const { prices, s } = Astro.props;
   <div class="field">
     <label for="calc-order">{s.labelOrder}</label>
     <input id="calc-order" type="text" inputmode="numeric" autocomplete="off" placeholder={s.placeholderOrder} maxlength="12" data-calc-order />
+    {!s.labelMargin && <p class="muted small">{s.help}</p>}
   </div>
+  {s.labelMargin && (
   <div class="field">
     <label for="calc-margin">{s.labelMargin}</label>
     <input id="calc-margin" type="text" inputmode="numeric" autocomplete="off" placeholder={s.placeholderMargin} maxlength="6" data-calc-margin />
     <p class="muted small">{s.help}</p>
   </div>
+  )}
   <div aria-live="polite" data-calc-out>
     <p class="muted small" data-calc-hint>{s.hint}</p>
     <ul class="calc-rows" data-calc-list hidden>
@@ -34,7 +38,7 @@ const { prices, s } = Astro.props;
   var box = document.querySelector('[data-calc]');
   if (!box) return;
   var inO = box.querySelector('[data-calc-order]');
-  var inM = box.querySelector('[data-calc-margin]');
+  var inM = box.querySelector('[data-calc-margin]'); // null in the single-field mode
   var hint = box.querySelector('[data-calc-hint]');
   var list = box.querySelector('[data-calc-list]');
   var d = box.dataset;
@@ -42,8 +46,8 @@ const { prices, s } = Astro.props;
   function num(v) { return v.replace(/[\s ]/g, '').replace(',', '.'); }
   function set(sel, price, per) { box.querySelector(sel).textContent = fmt.format(Math.ceil(price / per)); }
   function update() {
-    var o = num(inO.value), m = num(inM.value);
-    var ok = /^\d+(\.\d+)?$/.test(o) && /^\d+(\.\d+)?$/.test(m);
+    var o = num(inO.value), m = inM ? num(inM.value) : '100';
+    var ok = (inM ? /^\d+(\.\d+)?$/ : /^\d+$/).test(o) && /^\d+(\.\d+)?$/.test(m);
     var ov = ok ? parseFloat(o) : 0, mv = ok ? parseFloat(m) : 0;
     var per = ov * mv / 100;
     if (!ok || ov <= 0 || ov > 10000000 || mv <= 0 || mv > 100 || per < 1) { list.hidden = true; hint.hidden = false; return; }
@@ -54,6 +58,6 @@ const { prices, s } = Astro.props;
     hint.hidden = true; list.hidden = false;
   }
   inO.addEventListener('input', update);
-  inM.addEventListener('input', update);
+  if (inM) inM.addEventListener('input', update);
 })();
 </script>

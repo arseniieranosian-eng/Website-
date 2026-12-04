@@ -90,7 +90,7 @@ if (cnt(/href="\/audit-zdarma\/"/g) < 3 || cnt(/href="\/konzultace\/"/g) < 1 || 
 if (/href="\/seo-pro-(?!zubni)/.test(main)) e('no links to other niche pages');
 if (/<form|<video/.test(main) || (main.match(/class="card card--link post-card/g) || (main.match(/class="post-card/g) || [])).length !== 4) e('no form / video; four article cards');
 const dcards = [...((main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0]).matchAll(/href="(\/blog\/[^"#]+\/)"/g)].map((m) => m[1]);
-if (JSON.stringify(dcards) !== JSON.stringify(['/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/web-ordinace-nebo-mapy-a-katalogy/', '/blog/faq-na-webu-zubni-ordinace/', '/blog/profil-zubni-ordinace-v-mapach/'])) e('cards order: ' + dcards);
+if (JSON.stringify(dcards) !== JSON.stringify(['/blog/kolik-stoji-seo-pro-zubni-ordinaci/', '/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/web-ordinace-nebo-mapy-a-katalogy/', '/blog/faq-na-webu-zubni-ordinace/'])) e('cards order (price article first, 05.12 brief): ' + dcards);
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 if (!readFileSync('dist/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('home page lists the niche');
 done();
@@ -101,4 +101,11 @@ if (ZL) {
   const bt = txt(blk);
   if (/\d\s?%|největší|widget|vidžet|backlink|zpětn|nejlepší|bezbolestně|zaručuj|slib/i.test(bt)) e('ZnamyLekar block: forbidden word');
   if (!/5\. 11\. 2026/.test(bt)) e('ZnamyLekar block: dated observation / source');
+}
+
+// 04.12.2026 patch: the price block under the cards (H3 + paragraph + text link), the same price as the Full SEO card and the Title
+{
+  const hh = readFileSync(FILE, 'utf8').replace(/\u00a0|&nbsp;/g, ' ');
+  if (!hh.includes('<h3>Proč od 24 000 Kč měsíčně?</h3>') || !hh.includes('Cena Full SEO závisí na rozsahu práce a oboru. U zubní ordinace ji nejvíc určuje, kolik služeb a lékařů je třeba popsat a kolik profilů na mapách je potřeba vést. Pevné hranice neuvádím, přesný rozsah poznám až po bezplatném auditu technických chyb. Roční smlouvu uzavírám teprve po něm.')) { console.error('✗ check-niche-dental-cs: price block "Proč od 24 000 Kč měsíčně?" missing'); process.exit(1); }
+  if (!/Celé vysvětlení a kalkulačka: <a href="\/blog\/kolik-stoji-seo-pro-zubni-ordinaci\/">Kolik stojí SEO pro zubní ordinaci\?<\/a>/.test(hh)) { console.error('✗ check-niche-dental-cs: link to the price article missing'); process.exit(1); }
 }

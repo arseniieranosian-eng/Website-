@@ -366,6 +366,17 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     ru: { name: 'Сколько стоит SEO для агентства недвижимости', title: 'Сколько стоит SEO для агентства недвижимости', description: 'Сколько стоит SEO для агентства недвижимости', h1: 'Сколько стоит SEO для агентства недвижимости?' },
     uk: { name: 'Скільки коштує SEO для агентства нерухомості', title: 'Скільки коштує SEO для агентства нерухомості', description: 'Скільки коштує SEO для агентства нерухомості', h1: 'Скільки коштує SEO для агентства нерухомості?' },
   },
+  postKolikStojiDental: {
+    cs: {
+      name: 'Kolik stojí SEO pro zubní ordinaci',
+      title: 'Cena SEO pro zubní ordinaci od 24 000 Kč/měs',
+      description: 'Ceny SEO pro zubní ordinace: konzultace, Start na 3 měsíce a Full SEO. Z čeho se cena skládá a co zahrnuje.',
+      h1: 'Kolik stojí SEO pro zubní ordinaci a z čeho se cena skládá?',
+    },
+    en: { name: 'How much SEO costs for a dental practice', title: 'How much SEO costs for a dental practice', description: 'How much SEO costs for a dental practice', h1: 'How much does SEO cost for a dental practice?' },
+    ru: { name: 'Сколько стоит SEO для стоматологии', title: 'Сколько стоит SEO для стоматологии', description: 'Сколько стоит SEO для стоматологии', h1: 'Сколько стоит SEO для стоматологии?' },
+    uk: { name: 'Скільки коштує SEO для стоматології', title: 'Скільки коштує SEO для стоматології', description: 'Скільки коштує SEO для стоматології', h1: 'Скільки коштує SEO для стоматології?' },
+  },
   postKolikStojiElectronics: {
     cs: {
       name: 'Kolik stojí SEO pro obchod s elektronikou',

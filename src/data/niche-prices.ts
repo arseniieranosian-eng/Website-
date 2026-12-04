@@ -62,3 +62,11 @@ export const ELECTRONICS_PRICE_WHY = walk({
   linkLead: 'Celé vysvětlení a kalkulačka:',
   linkText: 'Kolik stojí SEO pro obchod s elektronikou?',
 });
+
+// 04.12.2026: the same block for the dental Praha page (brief §4.1; the author confirms the text). The Brno page gets it separately later.
+export const DENTAL_PRICE_WHY = walk({
+  title: `Proč od ${String(NICHE_PRICE.dental.monthly).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč měsíčně?`,
+  text: 'Cena Full SEO závisí na rozsahu práce a oboru. U zubní ordinace ji nejvíc určuje, kolik služeb a lékařů je třeba popsat a kolik profilů na mapách je potřeba vést. Pevné hranice neuvádím, přesný rozsah poznám až po bezplatném auditu technických chyb. Roční smlouvu uzavírám teprve po něm.',
+  linkLead: 'Celé vysvětlení a kalkulačka:',
+  linkText: 'Kolik stojí SEO pro zubní ordinaci?',
+});
