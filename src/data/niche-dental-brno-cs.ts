@@ -68,10 +68,11 @@ const raw = {
 
   // ZnamyLekar.cz: only the general part (no observation of 5. 11. 2026, no source line with that date, no screenshot of the portal)
   zlTitle: P.zlTitle,
-  zlAnswer: P.zlAnswer,
-  zlData: P.zlData,
-  zlFull: P.zlFull,
-  zlDoctor: P.zlDoctor,
+  // 04.12.2026: the Prague text was shortened; the Brno page is not touched (separate decision), so it keeps the earlier wording as its own text.
+  zlAnswer: 'ZnamyLekar.cz je portál, na kterém lidé hledají lékaře, čtou hodnocení a objednávají se na návštěvu. Ordinace tam může mít profil. Pokud web ordinace nemá vlastní objednávání a odkazuje na portál, rezervace se dokončí mimo web ordinace. Proto s ordinací probírám, jak spolu web a profil na portálu souvisejí.',
+  zlData: 'Rezervace dokončená na cizím webu se v analytice ordinace nemusí propojit s návštěvou jejího webu. Zda to jde u konkrétního řešení, zjišťuji teprve při práci. Údaje o ordinaci, například název, služby a kontakty, mají být na webu a na portálu stejné. To je moje doporučení.',
+  zlFull: 'U zubních ordinací může být součástí Full SEO i kontrola profilu na ZnamyLekar.cz: shoda údajů s webem a doporučení k popisu, který schvaluje lékař. Recenze neovlivňuji. Rozsah práce s profilem určuji u každé ordinace zvlášť.',
+  zlDoctor: 'Stránka lékaře na webu ordinace je důvěryhodnější, když si čtenář může jeho údaje ověřit i jinde, například v jeho profilu na portálu. Odkaz tak slouží k ověření, ne k předání váhy webu. Zda a kam odkaz dát, domluvte s lékařem. Je to moje doporučení, ne pravidlo Google.',
 
   fitTitle: P.fitTitle,
   fitAnswer: P.fitAnswer,

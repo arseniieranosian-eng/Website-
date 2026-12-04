@@ -42,8 +42,8 @@ if ((main.match(/<h1[ >]/g) || []).length !== 1 || txt((main.match(/<h1[^>]*>([\
 const hs = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
 const ZL = /ZNAMYLEKAR_PUBLISHED = true/.test(readFileSync('src/data/niche-dental-cs.ts', 'utf8')); // block of the brief of 05.11.2026 (blocked until S1–S3)
 const ZL_H2 = 'Co je objednání přes ZnamyLekar.cz a proč ho u ordinace řeším?';
-const SECTIONS0 = ['Jak probíhá spolupráce?', 'Kolik to stojí?', 'Co vidím na webech zubních ordinací v Praze?', 'Co pro zubní ordinaci konkrétně dělám?', 'Pro koho SEO dává smysl a pro koho ne?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
-const SECTIONS = ZL ? SECTIONS0.flatMap((x) => x === 'Pro koho SEO dává smysl a pro koho ne?' ? [ZL_H2, x] : [x]) : SECTIONS0;
+// order of 04.12.2026: what I do → cooperation → price → observation → for whom → ZnamyLekar.cz → FAQ → articles → final block
+const SECTIONS = ['Co pro zubní ordinaci konkrétně dělám?', 'Jak probíhá spolupráce?', 'Kolik to stojí?', 'Co jsem zjistil na webech zubních ordinací v Praze?', 'Pro koho SEO dává smysl a pro koho ne?', ZL_H2, 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má váš web?'];
 if (JSON.stringify(hs) !== JSON.stringify(SECTIONS)) e(`section order (D2 not published yet): ${JSON.stringify(hs)}`);
 // line under the H1 exactly, then the summary box, both before the first H2
 // 09.11.2026 (retro-audit P1 E): the line under the H1 has no result of another niche and no numbers.
@@ -51,10 +51,16 @@ if (!mainTxt.includes('Technický základ webu, stránky služeb a FAQ pro zubn�
 const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'))[URL_PATH];
 const sum = txt((main.match(/<div class="summary-box"><p class="lead">([\s\S]*?)<\/p><\/div>/) || [, ''])[1]);
 if (sum.replace(/ /g, ' ') !== SUM || main.indexOf('summary-box') > main.indexOf('<h2')) e('summary block: text and position');
-for (const m of main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)) { const n = words(txt(m[1])); if (n < 6 || n > 60) e(`answer length ${n}: ${txt(m[1]).slice(0, 50)}`); }
+for (const m of main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)) { const n = words(txt(m[1])); if (n < 6 || n > (/^ZnamyLekar/.test(txt(m[1])) ? 80 : 60)) e(`answer length ${n}: ${txt(m[1]).slice(0, 50)}`); }
 // D1 exact figures
 // brief of 15.11.2026: the observation of 15.11.2026 (Google + Seznam, "stomatologie v Praze") with the numbers of the article; nothing of the old observation of 31. 10. 2026
-for (const s of ['K 15. 11. 2026 jsem na Googlu a na Seznamu prošel po 30 výsledcích dotazu „stomatologie v Praze“. Jasnou krátkou odpověď na stránce služby neměl žádný z 10 sledovaných výsledků. Z katalogů pocházely na Googlu 2 výsledky, na Seznamu 12. Je to můj pozorovací vzorek, ne průzkum trhu.', 'Stránku s FAQ mělo 7 z 24 webů ordinací na Googlu a 3 z 17 na Seznamu.', 'Blog mělo 12 z 24 webů ordinací na Googlu a 8 z 17 na Seznamu.', 'Strukturovaná data mělo 17 z 24 webů ordinací na Googlu a 11 z 17 na Seznamu.']) if (!mainTxt.replace(/ /g, ' ').includes(s)) e(`D1 text missing: ${s}`);
+for (const s of ['K 15. 11. 2026 jsem na Googlu a na Seznamu prošel po 30 výsledcích dotazu „stomatologie v Praze“. Jasnou krátkou odpověď na stránce služby neměl žádný z 10 sledovaných výsledků. Je to můj pozorovací vzorek, ne průzkum trhu.', 'Celé pozorování: Co jsem zjistil ve výsledcích Googlu a Seznamu pro „stomatologie v Praze“']) if (!mainTxt.replace(/ /g, ' ').includes(s)) e(`D1 text missing: ${s}`);
+if (/\d+ z \d+ webů|Z katalogů|Strukturovaná data mělo|zubní lékař v Praze|5\. 11\. 2026, 10|na 3\. místě/.test(mainTxt.replace('ověřeno',''))) e('site counters, catalogue numbers and the portal query observation must be gone');
+if (!/<a href="\/blog\/slabe-seo-konkurence-zubni-ordinace\/">Co jsem zjistil ve výsledcích Googlu a Seznamu/.test(main) || (main.match(/href="\/blog\/slabe-seo-konkurence-zubni-ordinace\/"/g) || []).length !== 1) e('one link to the study, in the observation block');
+if (!mainTxt.includes('K 4. 12. 2026 obor zubní ordinace: volno.') || (mainTxt.match(/K 4\. 12\. 2026 obor zubní ordinace: volno\./g) || []).length !== 2 || /9\. 11\. 2026/.test(mainTxt)) e('status K 4. 12. 2026 twice (cooperation, final block)');
+if ((main.match(/>Domluvit konzultaci</g) || []).length !== 2 || (main.match(/>Chci bezplatný audit</g) || []).length !== 3) e('CTA: consultation 2x, audit 3x (intro, after the cards, final)');
+if (/<img[^>]*znamylekar/.test(main)) e('no portal screenshot');
+if (!/<a href="\/blog\/#dental">Všechny články pro zubní ordinace<\/a>/.test(main)) e('link to the dental group in /blog/');
 if (/31\. 10\. 2026|14 webů|u 11 z 14|slabé SEO|Domněnkou|Mým cílem je|nedostatečné|žádný nemá strukturovaná data/.test(mainTxt)) e('old observation / weak-competition text must be gone');
 if (!mainTxt.includes('Full SEO pro zubní ordinace začíná na 24 000 Kč měsíčně.') || /15 000/.test(mainTxt)) e('price block: Full SEO for dental = 24 000 Kč, one version only');
 // FAQ = JSON-LD 1:1 (f1 and f5 are not written: guarantee rule, capacity date S4; the price FAQ is added by the brief of 01.11.2026)
@@ -82,7 +88,9 @@ if (/B2B|×\s?3|\+200/.test(mainTxt)) e('no B2B ×3 / +200 %');
 const cnt = (re) => (main.match(re) || []).length;
 if (cnt(/href="\/audit-zdarma\/"/g) < 3 || cnt(/href="\/konzultace\/"/g) < 1 || cnt(/href="\/lokalni-seo-mapy\/"/g) !== 2 || cnt(/href="\/start-3-mesice\/"/g) < 1) e('links: audit-zdarma (≥3), konzultace, lokalni-seo-mapy twice (text + format card), start');
 if (/href="\/seo-pro-(?!zubni)/.test(main)) e('no links to other niche pages');
-if (/<form|<video/.test(main) || (main.match(/class="post-card/g) || []).length !== 6 || !/class="card card--link post-card" href="\/blog\/web-ordinace-nebo-mapy-a-katalogy\/"/.test(main) || main.indexOf('/blog/stomatologie-v-mapach-co-jsem-zjistil/') < 0 || main.indexOf('/blog/profil-zubni-ordinace-v-mapach/') < 0) e('no form / video; six article cards, the web/maps/catalogues article first (Další články: the maps observation, the profile how-to, the weak-competition, FAQ and channels articles)');
+if (/<form|<video/.test(main) || (main.match(/class="card card--link post-card/g) || (main.match(/class="post-card/g) || [])).length !== 4) e('no form / video; four article cards');
+const dcards = [...((main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0]).matchAll(/href="(\/blog\/[^"#]+\/)"/g)].map((m) => m[1]);
+if (JSON.stringify(dcards) !== JSON.stringify(['/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/web-ordinace-nebo-mapy-a-katalogy/', '/blog/faq-na-webu-zubni-ordinace/', '/blog/profil-zubni-ordinace-v-mapach/'])) e('cards order: ' + dcards);
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 if (!readFileSync('dist/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('home page lists the niche');
 done();

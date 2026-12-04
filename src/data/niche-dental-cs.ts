@@ -9,7 +9,7 @@ import SUMMARIES from './niche-summaries.json';
 import { walk } from '../lib/cs-typo';
 import { priceAnswerCs, priceFaqCs } from './niche-prices';
 // Capacity status of the niche, confirmed by the author on 09.11.2026 (the field stays free; no "last places" wording).
-export const DENTAL_CAPACITY_DATE = '9. 11. 2026';
+export const DENTAL_CAPACITY_DATE = '4. 12. 2026'; // 04.12.2026 (was 9. 11. 2026): the author confirms that "volno" is still true
 
 export const NICHE_DENTAL_PUBLISHED = '2026-11-01';
 
@@ -37,8 +37,10 @@ const raw = {
   proof: 'Technický základ webu, stránky služeb a FAQ pro zubní ordinace. Bez slibů výsledku.',
   lead: SUMMARIES['/seo-pro-zubni-ordinace-praha/'],
   heroAudit: 'Chci bezplatný audit',
+  heroConsulting: 'Domluvit konzultaci',
 
   coopTitle: 'Jak probíhá spolupráce?',
+  statusLine: `K ${DENTAL_CAPACITY_DATE} obor zubní ordinace: volno.`,
   capacityLine: `Pracuji současně nejvýše se třemi firmami z jednoho oboru. K ${DENTAL_CAPACITY_DATE} obor zubní ordinace: volno.`,
   coopAnswer: 'Spolupráce začíná {audit|bezplatným auditem} technických chyb webu: indexace, duplicity a další technické věci. Prezentaci pošlu do 24 hodin, bez hovoru a bez závazku. Potom si můžete vybrat placenou {consulting|konzultaci}, balíček {start|Start} na tři měsíce, nebo {fullSeo|Full SEO} na rok. Mapy a místní profily jsou součástí Start i Full SEO; objednat je lze i {maps|samostatně}.',
 
@@ -48,27 +50,22 @@ const raw = {
 
   // brief of 15.11.2026: the observation of 15.11.2026 (30 results of Google and 30 of Seznam for "stomatologie v Praze"); the numbers are those of the article /blog/slabe-seo-konkurence-zubni-ordinace/.
   // No "Domněnkou", no weak-competition sentence, no audit / Start line, no link to the article inside the block (rule F: only in "Další články").
-  obsTitle: 'Co vidím na webech zubních ordinací v Praze?',
-  obsAnswer: 'K 15. 11. 2026 jsem na Googlu a na Seznamu prošel po 30 výsledcích dotazu „stomatologie v Praze“. Jasnou krátkou odpověď na stránce služby neměl žádný z 10 sledovaných výsledků. Z katalogů pocházely na Googlu 2 výsledky, na Seznamu 12. Je to můj pozorovací vzorek, ne průzkum trhu.',
-  obs: [
-    'Stránku s FAQ mělo 7 z 24 webů ordinací na Googlu a 3 z 17 na Seznamu.',
-    'Blog mělo 12 z 24 webů ordinací na Googlu a 8 z 17 na Seznamu.',
-    'Strukturovaná data mělo 17 z 24 webů ordinací na Googlu a 11 z 17 na Seznamu.',
-  ],
+  // brief of 04.12.2026: shortened (no site counters, no catalogue numbers); the wording of the observation is the live one; the link to the study is a deliberate exception to rule F.
+  // Old text: 'K 15. 11. 2026 jsem na Googlu a na Seznamu prošel po 30 výsledcích dotazu „stomatologie v Praze“. Jasnou krátkou odpověď na stránce služby neměl žádný z 10 sledovaných výsledků. Z katalogů pocházely na Googlu 2 výsledky, na Seznamu 12. Je to můj pozorovací vzorek, ne průzkum trhu.' + 3 bullets (FAQ 7/24 and 3/17, blog 12/24 and 8/17, structured data 17/24 and 11/17).
+  obsTitle: 'Co jsem zjistil na webech zubních ordinací v Praze?',
+  obsAnswer: 'K 15. 11. 2026 jsem na Googlu a na Seznamu prošel po 30 výsledcích dotazu „stomatologie v Praze“. Jasnou krátkou odpověď na stránce služby neměl žádný z 10 sledovaných výsledků. Je to můj pozorovací vzorek, ne průzkum trhu.',
+  obsLinkLead: 'Celé pozorování:',
+  obsLinkText: 'Co jsem zjistil ve výsledcích Googlu a Seznamu pro „stomatologie v Praze“',
 
   doTitle: 'Co pro zubní ordinaci konkrétně dělám?',
   doAnswer: 'Řeším, aby web zubní ordinace byl srozumitelný pro vyhledávače i AI: samostatné stránky služeb, stránky lékařů s ověřenými údaji, přehledný ceník ordinace, způsob objednání a správně vedený místní profil. Texty o léčbě musí schválit lékař ordinace, já připravuji strukturu a formulace. Mapy řeším samostatnou službou.',
 
   // --- Block ZnamyLekar.cz (brief of 05.11.2026), rendered only when ZNAMYLEKAR_PUBLISHED ---
   zlTitle: 'Co je objednání přes ZnamyLekar.cz a proč ho u ordinace řeším?',
-  zlAnswer: 'ZnamyLekar.cz je portál, na kterém lidé hledají lékaře, čtou hodnocení a objednávají se na návštěvu. Ordinace tam může mít profil. Pokud web ordinace nemá vlastní objednávání a odkazuje na portál, rezervace se dokončí mimo web ordinace. Proto s ordinací probírám, jak spolu web a profil na portálu souvisejí.',
+  // 04.12.2026: shortened. Old zlAnswer: 'ZnamyLekar.cz je portál, na kterém lidé hledají lékaře, čtou hodnocení a objednávají se na návštěvu. Ordinace tam může mít profil. Pokud web ordinace nemá vlastní objednávání a odkazuje na portál, rezervace se dokončí mimo web ordinace. Proto s ordinací probírám, jak spolu web a profil na portálu souvisejí.' + screenshot + zlObs (5. 11. 2026, 10. a 3. místo) + zlData + zlFull + zlDoctor (texts kept in git history).
+  zlAnswer: 'ZnamyLekar.cz je portál, kde lidé hledají lékaře, čtou hodnocení a objednávají se. Pokud web ordinace nemá vlastní objednávání a odkazuje na portál, objednání se dokončí mimo web ordinace, a proto řeším, jak spolu web a profil na portálu souvisejí. Práci s profilem na portálu jsem zatím pro žádnou ordinaci neprováděl. Objednání dokončená na cizím webu se nemusí zobrazit v analytice ordinace.',
   // The block was lifted by the author on 05.11.2026 with the date "zkontrolováno 5. 11. 2026" (the portal itself could not be opened in the session; the author takes the check date).
   zlSource: { before: 'Zdroj: ZnamyLekar.cz,', text: 'https://www.znamylekar.cz/', after: ', zkontrolováno 5. 11. 2026.', href: 'https://www.znamylekar.cz/' },
-  zlObs: 'K 5. 11. 2026 jsem na dotaz „zubní lékař v Praze“ viděl mezi organickými výsledky stránku portálu ZnamyLekar.cz na 10. místě a stránku jiného portálu s přehledem lékařů na 3. místě. Je to jedno pozorování jednoho dotazu v jeden den a nic z něj neodvozuji o podílu pacientů ani o tom, odkud ordinace získávají pacienty.',
-  zlData: 'Rezervace dokončená na cizím webu se v analytice ordinace nemusí propojit s návštěvou jejího webu. Zda to jde u konkrétního řešení, zjišťuji teprve při práci. Údaje o ordinaci, například název, služby a kontakty, mají být na webu a na portálu stejné. To je moje doporučení.',
-  zlFull: 'U zubních ordinací může být součástí Full SEO i kontrola profilu na ZnamyLekar.cz: shoda údajů s webem a doporučení k popisu, který schvaluje lékař. Recenze neovlivňuji. Rozsah práce s profilem určuji u každé ordinace zvlášť.',
-  // B5 variant B (the register is not confirmed: A3 not done). Variant A (official register) only after A3.
-  zlDoctor: 'Stránka lékaře na webu ordinace je důvěryhodnější, když si čtenář může jeho údaje ověřit i jinde, například v jeho profilu na portálu. Odkaz tak slouží k ověření, ne k předání váhy webu. Zda a kam odkaz dát, domluvte s lékařem. Je to moje doporučení, ne pravidlo Google.',
   zlFaq: { q: 'Řešíte i profil na ZnamyLekar.cz?', a: 'U zubních ordinací může být součástí Full SEO kontrola profilu na ZnamyLekar.cz: shoda údajů s webem a doporučení k popisu, který schvaluje lékař. Recenze neovlivňuji. Práci s profilem portálu jsem zatím pro žádnou ordinaci neprováděl. Rozsah určuji u každé ordinace zvlášť.' },
 
   fitTitle: 'Pro koho SEO dává smysl a pro koho ne?',
@@ -86,6 +83,7 @@ const raw = {
   endTitle: 'Chcete vědět, jaké technické chyby má váš web?',
   endText: 'Bezplatný audit se týká jen technických chyb. Prezentaci pošlu do 24 hodin, bez hovoru a bez závazku.',
   endCta: 'Chci bezplatný audit',
+  endConsulting: 'Domluvit konzultaci',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro zubní ordinace v Praze',
