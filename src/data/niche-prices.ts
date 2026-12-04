@@ -54,3 +54,11 @@ export const REALTY_PRICE_WHY = walk({
   linkLead: 'Celé vysvětlení a kalkulačka:',
   linkText: 'Kolik stojí SEO pro realitní kancelář?',
 });
+
+// 04.12.2026: the same block for the electronics page (brief §4.1; the author confirms the text). The price in the subheading = NICHE_PRICE.electronics = the Full SEO card = the Title of the price article.
+export const ELECTRONICS_PRICE_WHY = walk({
+  title: `Proč od ${String(NICHE_PRICE.electronics.monthly).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč měsíčně?`,
+  text: 'Cena Full SEO závisí na rozsahu webu. U obchodu s elektronikou ji nejvíc určuje objem: počet kategorií, filtry a varianty produktů. Pevné hranice podle velikosti neuvádím, přesný rozsah poznám až po bezplatném auditu technických chyb. Roční smlouvu uzavírám teprve po něm.',
+  linkLead: 'Celé vysvětlení a kalkulačka:',
+  linkText: 'Kolik stojí SEO pro obchod s elektronikou?',
+});

@@ -34,6 +34,7 @@ export const TOC_IDS: Record<string, string[]> = {
   '/blog/presmerovani-301-a-chyby-404/': ['postup', 'redirect-301', 'rozdil-301-302', 'chyba-404', 'mapa', 'nastaveni', 'overeni', 'chyby', 'chyby-gsc', 'nejistota', 'faq'],
   '/blog/proc-prekladatelska-agentura-nema-poptavky/': ['prehled', 'sezonnost', 'indexace', 'duplicity', 'stranky', 'firmy', 'zmeny', 'mapy', 'kontakt', 'audit', 'agentury-praha', 'faq'],
   '/blog/proc-se-web-nezobrazuje-v-googlu/': ['duvody', 'indexace', 'novy-web', 'noindex', 'robots', 'nalezeni', 'duplicity', 'redesign', 'opatreni', 'kontrola', 'faq'],
+  '/blog/kolik-stoji-seo-pro-obchod-s-elektronikou/': ['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'kalkulacka', 'faq', 'dalsi-clanky'],
   '/blog/kolik-stoji-seo-pro-realitni-kancelar/': ['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'provize', 'faq', 'dalsi-clanky'],
   '/blog/proc-web-realitni-kancelare-neprinasi-poptavky/': ['priciny', 'google', 'portaly', 'sluzby', 'lokalita', 'kontakt', 'mereni', 'prvni', 'faq'],
   '/blog/proc-web-ucetni-kancelare-neprinasi-poptavky/': ['google', 'cilova-skupina', 'sluzby', 'po-kontaktu', 'duvera', 'hledani', 'mereni', 'prvni-krok', 'faq'],

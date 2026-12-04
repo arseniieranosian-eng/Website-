@@ -2,7 +2,7 @@
 // Niche landing page "SEO a GEO/AEO pro obchody s elektronikou" (cs), brief of 25.10.2026. Content: data/niche-electronics-cs.ts. Own structure: page types, what I do, for whom, audit scope table and
 // technical checklist (+ a text link to the audit example), the maps block, the objection block (ads; no quote without written consent), cooperation with prices (single sources), FAQ.
 import FormatCards from '../components/FormatCards.astro';
-import { NICHE_PRICE } from '../data/niche-prices';
+import { NICHE_PRICE, ELECTRONICS_PRICE_WHY } from '../data/niche-prices';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import Base from '../layouts/Base.astro';
 import { META } from '../i18n/meta';
@@ -90,6 +90,11 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     <div class="container narrow">
       <h2>{C.coopTitle}</h2>
       <FormatCards lang="cs" monthly={NICHE_PRICE.electronics.monthly} scope={NICHE_PRICE.electronics.scope} />
+      <div class="price-why">
+        <h3>{ELECTRONICS_PRICE_WHY.title}</h3>
+        <p>{ELECTRONICS_PRICE_WHY.text}</p>
+        <p>{ELECTRONICS_PRICE_WHY.linkLead}{' '}<a href={path('postKolikStojiElectronics', lang)}>{ELECTRONICS_PRICE_WHY.linkText}</a></p>
+      </div>
     </div>
   </section>
 
@@ -103,7 +108,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
   <section class="section">
     <div class="container narrow">
       <h2>{C.articlesTitle}</h2>
-      <RelatedPosts lang={lang} keys={['postElectronicsObs']} more={C.articlesMore} />
+      <RelatedPosts lang={lang} keys={['postKolikStojiElectronics', 'postElectronicsObs']} more={C.articlesMore} />
     </div>
   </section>
 
