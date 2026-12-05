@@ -1,6 +1,6 @@
 ---
 import { META } from '../i18n/meta';
-import { SERVICE_KEYS, path, type Lang, type PageKey } from '../i18n/routes';
+import { MENU_HOLD_EN, NICHE_GROUPS, NICHE_PARENTS, SERVICE_KEYS, langsFor, path, type Lang, type PageKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { SITE } from '../data/site';
 interface Props { lang: Lang }
@@ -10,6 +10,13 @@ const ui = t(lang);
 const MISTAKE = { cs: ['Našli jste chybu? ', 'Napište mi.'], en: ['Found a mistake? ', 'Write to me.'], ru: ['Нашли ошибку? ', 'Напишите мне.'], uk: ['Знайшли помилку? ', 'Напишіть мені.'] }[lang];
 const PAGES: PageKey[] = ['home', 'audit', 'geo', 'cases', 'about', 'reviews', 'faq', 'contact', ...(lang === 'cs' || lang === 'en' ? (['blog'] as PageKey[]) : [])];
 const year = new Date().getFullYear();
+// Niche links ("SEO pro" / "SEO для" / "SEO for"): moved here from the header menu on 05.12.2026 (a drop-down in the footer, plain <details>, no JS). Only the groups and pages that exist in the current language.
+const pick = (o: any, ru: string) => (lang === 'ru' ? o[ru + 'Ru'] ?? o[ru] : lang === 'en' ? o[ru + 'En'] ?? o[ru] : o[ru]) as string;
+const nicheGroups = (lang === 'cs' || lang === 'ru' || lang === 'en' ? NICHE_GROUPS : [])
+  .map((g: any) => ({ parent: g.parent as string | undefined, label: pick(g, 'label'), items: g.items.filter((i: any) => langsFor(i.page).includes(lang) && !(lang === 'en' && MENU_HOLD_EN.has(i.page))).map((i: any) => ({ page: i.page as PageKey, label: pick(i, 'label') })) }))
+  .filter((g) => g.items.length > 0)
+  .map((g) => ({ ...g, label: g.parent ? `${pick(NICHE_PARENTS.find((x: any) => x.id === g.parent) as any, 'label')}: ${g.label}` : g.label }));
+const nichesLabel = lang === 'ru' || lang === 'uk' ? 'SEO для' : lang === 'en' ? 'SEO for' : 'SEO pro';
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -36,6 +43,21 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
+  {nicheGroups.length > 0 && (
+    <div class="container footer-niches">
+      <details>
+        <summary>{nichesLabel}</summary>
+        <div class="footer-niches__grid">
+          {nicheGroups.map((g) => (
+            <div>
+              <p class="footer-niches__group">{g.label}</p>
+              <ul>{g.items.map((i) => <li><a href={path(i.page, lang)}>{i.label}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    </div>
+  )}
   <div class="container footer-mistake"><p class="small">{MISTAKE[0]}<a href={`mailto:${SITE.email}?subject=${encodeURIComponent(lang === 'cs' ? 'Chyba na webu' : lang === 'ru' ? 'Ошибка на сайте' : lang === 'uk' ? 'Помилка на сайті' : 'Mistake on the site')}`}>{MISTAKE[1]}</a></p></div>
   <div class="container footer-bottom">
     <span>© {year} {SITE.person} · IČO {SITE.ico}. {ui.rights}</span>
