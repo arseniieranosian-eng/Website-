@@ -49,9 +49,11 @@ const raw = {
   ],
 
   socialTitle: 'Jak se platí za reklamu na sociálních sítích (Meta, TikTok)?',
-  socialAnswer: 'TikTok podle své nápovědy řadí reklamy v aukci podle nabídnuté ceny a podle relevance reklamy pro lidi. Nabízí čtyři způsoby nabídky: CPM, oCPM, CPV a CPC. Pro reklamu na Meta zde zatím nic netvrdíme. Zdroj TikToku, datum jeho poslední aktualizace i datum našeho ověření jsou uvedené pod textem.',
-  socialSourcesLabel: `Zdroj (stránka otevřena a přečtena ${VERIFIED}):`,
+  socialAnswer: 'Meta podle své nápovědy používá aukci, ve které reklamy soutěží o zobrazení podle nabídky a výkonu, a platí se obvykle podle počtu zobrazení, pokud při tvorbě reklamy nezvolíte jinak. TikTok řadí reklamy v aukci podle nabídnuté ceny a relevance reklamy pro lidi a nabízí čtyři způsoby nabídky: CPM, oCPM, CPV a CPC. Zdroje a data jsou pod textem.',
+  socialSourcesLabel: `Zdroje (stránky otevřeny a přečteny ${VERIFIED}; stránky Meta datum poslední aktualizace neuvádějí):`,
   socialSources: [
+    { text: 'Meta Business Help Center, How Meta charges for ads', url: 'https://www.facebook.com/business/help/716180208457684', quote: '„Meta ads use an auction system where ads compete for impressions based on bids and performance. Usually, you\'re charged based on the number of impressions your ad receives unless specified otherwise during ad creation.“' },
+    { text: 'Meta Business Help Center, About ad auctions', url: 'https://www.facebook.com/business/help/430291176997542', quote: '„We use an ad auction to determine the best ad to show to a person at a given point in time.“' },
     { text: 'TikTok Ads Manager, Available bidding methods (Last updated: August 2025)', url: 'https://ads.tiktok.com/help/article/bidding-methods', quote: '„TikTok\'s auction ranks ads based on bid price and the relevance an ad might have to people.“' },
   ],
 

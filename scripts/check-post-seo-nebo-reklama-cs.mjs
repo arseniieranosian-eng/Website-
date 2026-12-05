@@ -39,14 +39,14 @@ if (main.indexOf('Kdo píšeme') > main.indexOf('Čím se SEO liší')) e('discl
 // forbidden content
 for (const f of ['DPH', 'za výsledek', 'platba za výsledek', '44,55', '548 000', 'ROAS', 'předělán', 'vývoj webu', 'Fresh Media s.r.o', 'IČO', 'worksFor', 'LocalBusiness', 'HowTo', 'minimální rozpočet', '20 $', 'Konzultace stojí']) if (mt.includes(f)) e(`forbidden: ${f}`);
 if (/\d+ ?(–|-) ?\d+ měsíc/.test(mt) || /[3-9]\d? až \d+ měsíc/.test(mt)) e('no own periods in months');
-const metaPart = [...mt.matchAll(/[^.]*Meta[^.]*\./g)].map((m) => m[0].trim());
-if (metaPart.some((s) => !/^(.*\(Meta, TikTok\)\?|.*Pro reklamu na Meta zde zatím nic netvrdíme\.|.*Reklamu v Meta, Google a TikToku řeší Ilya Naumuk ve Fresh Media:.*)$/.test(s) && !/Meta/.test(s.replace(/Meta/g, '')) === false && /Meta (platí|nabízí|umožňuje|aukce|CPM|CPC)/.test(s))) e('no claims about Meta: ' + metaPart.join(' | '));
+
+if (/Pro reklamu na Meta zde zatím nic netvrdíme/.test(mt) || !mt.includes('Meta podle své nápovědy používá aukci')) e('Meta paragraph: only from the Meta help pages (sources below), the placeholder sentence is gone');
 // the markers of Ilya's drafts
 const markers = (mt.match(/\[K SCHVÁLENÍ ILYOU\]/g) || []).length;
 if (!draft && markers) e('published version must not contain [K SCHVÁLENÍ ILYOU]');
 if (draft && markers < 1) e('draft: Ilya\'s sentence is marked');
 // sources with URL
-for (const u of ['https://support.google.com/google-ads/answer/2459326', 'https://support.google.com/google-ads/answer/116495', 'https://napoveda.sklik.cz/zaciname-inzerovat/jak-se-plati/', 'https://napoveda.sklik.cz/precerpani/', 'https://ads.tiktok.com/help/article/bidding-methods', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide', 'https://support.google.com/google-ads/answer/2549115', 'https://support.google.com/google-ads/answer/14090?hl=cs']) if (!main.includes(`href="${u}"`)) e('source link: ' + u);
+for (const u of ['https://support.google.com/google-ads/answer/2459326', 'https://support.google.com/google-ads/answer/116495', 'https://napoveda.sklik.cz/zaciname-inzerovat/jak-se-plati/', 'https://napoveda.sklik.cz/precerpani/', 'https://ads.tiktok.com/help/article/bidding-methods', 'https://www.facebook.com/business/help/716180208457684', 'https://www.facebook.com/business/help/430291176997542', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide', 'https://support.google.com/google-ads/answer/2549115', 'https://support.google.com/google-ads/answer/14090?hl=cs']) if (!main.includes(`href="${u}"`)) e('source link: ' + u);
 if ((mt.match(/otevřeny a přečteny 5\. 12\. 2026|otevřena a přečtena 5\. 12\. 2026/g) || []).length < 4) e('date of the check next to every group of sources');
 if (!mt.includes('Last updated: August 2025')) e('TikTok page date');
 // calculator
