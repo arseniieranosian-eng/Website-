@@ -825,6 +825,8 @@ ul, ol { margin-bottom: var(--flow); }
 .svc-card-art .svc-photo { width: 96px; }
 .svc-card-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
 .page-art-photo { display: block; width: 100%; height: auto; border-radius: 12px; }
+/* 05.12.2026: the SEO + GEO/AEO page has no decorative illustrations on phones (the screenshots with alt text stay) */
+@media (max-width: 767px) { main[data-page="geo"] .page-art { display: none; } }
 .hero-art-split .hero-photo { border-radius: 16px; object-fit: cover; }
 @media (min-width: 900px) { .hero-art-split .hero-photo { display: block; max-width: 420px; justify-self: end; } }
 

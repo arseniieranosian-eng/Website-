@@ -139,7 +139,7 @@ const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
     <a class="skip" href="#main">{t(lang).skip}</a>
     <Header lang={lang} pageKey={pageKey} alternates={alternates} langFallback={langFallback} />
     {breadcrumbs && <Breadcrumbs items={breadcrumbs} lang={lang} />}
-    <main id="main">
+    <main id="main" data-page={pageKey === 'geo' ? 'geo' : undefined}>
       <Fragment set:html={body} />
     </main>
     <Footer lang={lang} />
