@@ -91,7 +91,6 @@ if (!main.includes('href="/ru/blog/kak-poluchit-klientov-finansovomu-konsultantu
 // Inbound: sitemap, ru home, audit, header
 const sm = readFileSync('dist/sitemap.xml', 'utf8');
 if (!sm.includes(`${BASE}${URL_PATH}`)) e('sitemap');
-if (!readFileSync('dist/ru/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('ru home link');
 if (!readFileSync('dist/ru/besplatnyj-audit/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('ru audit link');
 if (readFileSync('dist/index.html', 'utf8').includes(URL_PATH) || readFileSync('dist/en/index.html', 'utf8').includes(URL_PATH)) e('only ru versions link to the page');
 

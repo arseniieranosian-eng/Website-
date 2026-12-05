@@ -113,7 +113,7 @@ if (ld.find((n) => n['@type'] === 'VideoObject') && !/Přepis videa/.test(main))
 const bc = ld.find((n) => n['@type'] === 'BreadcrumbList');
 if (!bc || bc.itemListElement.length !== 2 || bc.itemListElement[1].name !== NAME) e('breadcrumb: Domů → the page');
 // Inbound links: home, the Prague page (Další města), the case study
-for (const [f, what] of [['dist/index.html', 'home'], ['dist/seo-pro-prekladatelske-agentury-praha/index.html', 'Prague page'], ['dist/pripadove-studie/seo-prekladatelska-agentura/index.html', 'case study']]) if (!readFileSync(f, 'utf8').includes(`href="${URL_PATH}"`)) e(`inbound link missing on the ${what}`);
+for (const [f, what] of [['dist/seo-pro-prekladatelske-agentury-praha/index.html', 'Prague page'], ['dist/pripadove-studie/seo-prekladatelska-agentura/index.html', 'case study']]) if (!readFileSync(f, 'utf8').includes(`href="${URL_PATH}"`)) e(`inbound link missing on the ${what}`);
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 const wc = mainTxt.split(/\s+/).length;
 if (wc < 700) e(`too short: ${wc} words`);

@@ -76,7 +76,6 @@ if (fq && fq.mainEntity.some((q, i) => norm(q.name) !== visFaq[i]?.[0] || norm(q
 if (!bc || bc.itemListElement.length !== 2 || bc.itemListElement[1].name !== NAME) e('breadcrumbs: Domů → page');
 // Inbound: sitemap, home, case page
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
-if (!readFileSync('dist/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('home link');
 if (!readFileSync('dist/pripadove-studie/seo-tiskarna/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('case page link to the landing');
 if (readFileSync('dist/en/index.html', 'utf8').includes(URL_PATH) || readFileSync('dist/ru/index.html', 'utf8').includes(URL_PATH)) e('only the Czech version links to the page');
 const wc = mainTxt.split(/\s+/).length;

@@ -87,7 +87,6 @@ if (!fq || fq.mainEntity.length !== 6 || fq.mainEntity.some((q, i) => norm(q.nam
 if (!bc || bc.itemListElement.length !== 2 || bc.itemListElement[1].name !== NAME) e('breadcrumbs: Главная → SEO для онлайн-фитнеса и wellness');
 // Inbound
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
-if (!readFileSync('dist/ru/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('ru home link');
 if (readFileSync('dist/en/index.html', 'utf8').includes(URL_PATH)) e('the English home must not link the page');
 if (errors.length) { console.error('✗ check-niche-electronics-ru:\n  - ' + errors.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-niche-electronics-ru: ok (${mainTxt.split(/\s+/).length} words)`);

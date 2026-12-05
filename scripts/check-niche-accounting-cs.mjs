@@ -78,7 +78,7 @@ if (ld.some((n) => ['Offer', 'Quotation', 'VideoObject', 'HowTo', 'AggregateRati
 const bc = by('BreadcrumbList')[0];
 if (!bc || bc.itemListElement.map((x) => x.name).join('|') !== `Domů|${NAME}`) e('breadcrumb: Domů → the page');
 // Inbound links, sitemap
-for (const [f, what] of [['dist/index.html', 'home'], ['dist/audit-zdarma/index.html', 'free audit page']]) if (!readFileSync(f, 'utf8').includes(`href="${URL_PATH}"`)) e(`inbound link missing on the ${what}`);
+for (const [f, what] of [['dist/audit-zdarma/index.html', 'free audit page']]) if (!readFileSync(f, 'utf8').includes(`href="${URL_PATH}"`)) e(`inbound link missing on the ${what}`);
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 const wc = mainTxt.split(/\s+/).length;
 if (wc < 450) e(`too short: ${wc} words`);

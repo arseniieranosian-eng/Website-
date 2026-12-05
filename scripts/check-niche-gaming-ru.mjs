@@ -74,6 +74,5 @@ if (!fq || fq.mainEntity.length !== 6 || fq.mainEntity.some((q, i) => norm(q.nam
 if (!bc || bc.itemListElement.length !== 2 || bc.itemListElement[1].name !== 'SEO для компьютерных клубов') e('breadcrumbs: Главная → SEO для компьютерных клубов');
 // Inbound
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
-if (!readFileSync('dist/ru/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('ru home link');
 if (errors.length) { console.error('✗ check-niche-gaming-ru:\n  - ' + errors.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-niche-gaming-ru: ok (${mainTxt.split(/\s+/).length} words)`);

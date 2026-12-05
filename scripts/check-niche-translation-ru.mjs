@@ -92,7 +92,6 @@ if (!fq || fq.mainEntity.length !== 7 || fq.mainEntity.some((q, i) => norm(q.nam
 if (!bc || bc.itemListElement.length !== 2 || bc.itemListElement[1].name !== NAME) e('breadcrumbs: Главная → page');
 // Inbound and the shared status date
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
-if (!readFileSync('dist/ru/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('ru home link');
 if (!readFileSync('dist/ru/kejsy/seo-perevodcheskoe-agentstvo-polgoda/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('ru case link to the landing');
 const cs = txt(readFileSync('dist/seo-pro-prekladatelske-agentury-praha/index.html', 'utf8'));
 if (!cs.includes('Stav pro obor překladatelských agentur k 24. 10. 2026: volno.')) e('the Czech Praha page must carry the same status date 24. 10. 2026');

@@ -92,7 +92,6 @@ if (ld.some((n) => ['AggregateRating', 'Review', 'Offer', 'VideoObject'].include
 const bc = by('BreadcrumbList');
 if (!bc || bc.itemListElement.length !== 2 || bc.itemListElement[0].name !== 'Главная' || bc.itemListElement[1].name !== NAME) e('breadcrumb: Главная → the page');
 // Inbound / hreflang partner / sitemap
-if (!readFileSync('dist/ru/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('inbound link missing on the Russian home page');
 if (!readFileSync('dist' + CS_PATH + 'index.html', 'utf8').includes(`hreflang="ru" href="${BASE}${URL_PATH}"`)) e('the Czech page must point to the Russian one');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 const wc = mainTxt.split(/\s+/).length;

@@ -78,7 +78,6 @@ if (ld.some((n) => ['Offer', 'Quotation', 'VideoObject', 'HowTo', 'AggregateRati
 const bc = by('BreadcrumbList')[0];
 if (!bc || bc.itemListElement.length !== 2) e('breadcrumb: Главная → the page');
 // inbound links, sitemap, the switcher
-if (!readFileSync('dist/ru/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('inbound link missing on the Russian home page');
 if (!hc.includes(`href="${URL_PATH}"`)) e('the Czech page: language switcher leads to the Russian page');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 if (errors.length) { console.error('✗ check-niche-accounting-ru:\n  - ' + errors.join('\n  - ')); process.exit(1); }

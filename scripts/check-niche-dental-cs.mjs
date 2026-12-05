@@ -92,7 +92,6 @@ if (/<form|<video/.test(main) || (main.match(/class="card card--link post-card/g
 const dcards = [...((main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0]).matchAll(/href="(\/blog\/[^"#]+\/)"/g)].map((m) => m[1]);
 if (JSON.stringify(dcards) !== JSON.stringify(['/blog/kolik-stoji-seo-pro-zubni-ordinaci/', '/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/web-ordinace-nebo-mapy-a-katalogy/', '/blog/faq-na-webu-zubni-ordinace/'])) e('cards order (price article first, 05.12 brief): ' + dcards);
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
-if (!readFileSync('dist/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('home page lists the niche');
 done();
 console.log(`✓ check-niche-dental-cs: ok (${words(mainTxt)} words)`);
 

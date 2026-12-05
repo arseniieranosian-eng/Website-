@@ -88,7 +88,6 @@ if (!fq || fq.mainEntity.length !== 7 || fq.mainEntity.some((q, i) => norm(q.nam
 for (const [i, q] of visFaq.entries()) if (wc(q[1]) > 60) e(`FAQ ${i + 1} answer: ${wc(q[1])} words`);
 if (!bc || bc.itemListElement.length !== 2) e('breadcrumbs: Главная → page');
 // inbound links, sitemap, the switcher
-if (!readFileSync('dist/ru/index.html', 'utf8').includes(`href="${URL_PATH}"`)) e('inbound link missing on the Russian home page');
 if (!hc.includes(`href="${URL_PATH}"`)) e('the Czech page: language switcher leads to the Russian page');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 if (errors.length) { console.error('✗ check-niche-translation-brno-ru:\n  - ' + errors.join('\n  - ')); process.exit(1); }

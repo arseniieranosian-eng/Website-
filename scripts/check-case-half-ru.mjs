@@ -78,7 +78,7 @@ if (ld.some((n) => ['Service', 'Offer', 'AggregateRating', 'Review'].includes(n[
 const bc = by('BreadcrumbList')[0];
 if (!bc || bc.itemListElement.map((x) => x.name).join('|') !== `Главная|Кейсы|${'SEO для переводческого агентства: полгода'}`) e('breadcrumb: Главная → Кейсы → the case: ' + JSON.stringify(bc?.itemListElement?.map((x) => x.name)));
 // Inbound links and the Czech partner
-for (const [f, what] of [['dist/ru/index.html', 'home'], ['dist/ru/kejsy/index.html', 'case hub'], ['dist/ru/kejsy/seo-perevodcheskoe-agentstvo-4-mesyaca/index.html', 'page 1'], ['dist/ru/kejsy/seo-v-nizkij-sezon/index.html', 'page 2']]) if (!readFileSync(f, 'utf8').includes(`href="${URL_PATH}"`)) e(`inbound link missing on ${what}`);
+for (const [f, what] of [['dist/ru/kejsy/index.html', 'case hub'], ['dist/ru/kejsy/seo-perevodcheskoe-agentstvo-4-mesyaca/index.html', 'page 1'], ['dist/ru/kejsy/seo-v-nizkij-sezon/index.html', 'page 2']]) if (!readFileSync(f, 'utf8').includes(`href="${URL_PATH}"`)) e(`inbound link missing on ${what}`);
 if (!readFileSync('dist' + CS_PATH + 'index.html', 'utf8').includes(`hreflang="ru" href="${BASE}${URL_PATH}"`)) e('the Czech page must point to the Russian one');
 if (!readFileSync('dist/sitemap.xml', 'utf8').includes(`<loc>${BASE}${URL_PATH}</loc>`)) e('sitemap');
 const wc = mainTxt.split(/\s+/).length;

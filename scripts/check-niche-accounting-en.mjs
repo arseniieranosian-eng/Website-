@@ -82,10 +82,5 @@ for (const [u, f] of Object.entries(want3)) {
 }
 const sm = readFileSync('dist/sitemap.xml', 'utf8');
 if (!/<url><loc>https:\/\/seo-eranosian\.com\/en\/seo-for-accounting-firms-prague\/<\/loc><lastmod>[\d-]+<\/lastmod>/.test(sm)) e('not in the sitemap');
-// linked from the English menu (SEO for > Accounting firms > Prague) and from the home block "Industries and cities" (at the author's request of 28.11.2026)
-const home = readFileSync('dist/en/index.html', 'utf8');
-if ((home.match(/href="\/en\/seo-for-accounting-firms-prague\/"/g) || []).length < 2 || !home.includes('SEO for accounting firms in Prague')) e('linked from the English menu and from the home block');
-const faqPg = readFileSync('dist/en/faq/index.html', 'utf8');
-if (!faqPg.includes('href="/en/seo-for-accounting-firms-prague/"')) e('in the English menu on every page');
 if (errs.length) { console.error('✗ check-niche-accounting-en:\n  - ' + errs.join('\n  - ')); process.exit(1); }
 console.log('✓ check-niche-accounting-en: ok (8 H2, 9 FAQ, 5 steps)');

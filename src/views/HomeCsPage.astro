@@ -110,31 +110,6 @@ import QuoteAuthor from "../components/QuoteAuthor.astro";
     </div>
   </section>
 
-  <!-- SECTORS AND CITIES -->
-  <section class="section">
-    <div class="container">
-      <h2>{C.nichesTitle}</h2>
-      <p class="answer">{C.nichesAnswer}</p>
-      {C.nicheGroups.map((g) => (
-        <div class="niche-group">
-          <div class="niche-group__head">
-            <NicheArt kind={g.id} />
-            <h3 class="niche-group__title">{NICHE_GROUPS.find((x) => x.id === g.id)?.label}</h3>
-          </div>
-          <div class="grid grid-3">
-            {g.cards.map((n) => (
-              <a class="card card--link" href={t(n.page)}>
-                <h4>{n.title}</h4>
-                <p>{n.text}</p>
-                <span class="link-arrow">{C.servicesMore}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-
   <!-- SEO + GEO/AEO -->
   <section class="section section--ai">
     <div class="container narrow">
