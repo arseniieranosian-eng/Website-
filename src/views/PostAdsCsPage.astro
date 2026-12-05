@@ -3,6 +3,8 @@
 // Main CTA: SEO start na 3 měsíce (+ consultation); the free audit is only a soft text link, not a button.
 import Base from '../layouts/Base.astro';
 import PostCta from '../components/PostCta.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import { dedicatedPosts } from '../data/blog-posts';
 import IndexIllustration from '../components/IndexIllustration.astro';
 import QuoteCaption from '../components/QuoteCaption.astro';
 import { META } from '../i18n/meta';
@@ -131,6 +133,15 @@ const minutes = Math.max(3, Math.ceil(words / 200));
     </div>
   </section>
 
+
+  {dedicatedPosts(lang).some((p) => p.key === 'postSeoNeboReklama') && (
+    <section class="section">
+      <div class="container narrow">
+        <h3>Další články</h3>
+        <RelatedPosts lang={lang} keys={['postSeoNeboReklama']} more="Číst článek" />
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="container narrow">

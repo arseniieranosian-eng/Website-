@@ -1,0 +1,147 @@
+---
+// Joint blog article "SEO, nebo placená reklama: co se firmě vyplatí víc?" (cs, DRAFT, brief of 05.12.2026). Content: data/post-seo-nebo-reklama-cs.ts. About the ECONOMICS of the choice (calculator, three scenarios).
+// Body links: Arsenii -> /o-mne/, Ilya -> https://freshmedia.site/ (rel="noopener", target="_blank", NO nofollow / sponsored: no money, no agreements), /full-seo/ (hint of the calculator, the only direct link in it), the primary sources,
+// the audit (the one CTA at the end), /kontakt/ (K7). Other articles only as cards (rule F). The dates are the author's (empty = not shown). The calculator stores and sends nothing.
+import Base from '../layouts/Base.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import SeoAdsCalc from '../components/SeoAdsCalc.astro';
+import { META } from '../i18n/meta';
+import { path } from '../i18n/routes';
+import { pageProps } from '../lib/page';
+import { postSeoNeboReklamaSchemas } from '../lib/schema-post-seo-nebo-reklama';
+import { POST_SEO_NEBO_REKLAMA_CS as C, POST_SEO_NEBO_REKLAMA_PUBLISHED as PUBLISHED, POST_SEO_NEBO_REKLAMA_UPDATED as UPDATED } from '../data/post-seo-nebo-reklama-cs';
+
+const lang = C.lang;
+const site = Astro.site!;
+const t = (k: Parameters<typeof path>[0]) => path(k, lang);
+const dateText = (iso: string) => { const [y, mo, d] = iso.split('-').map(Number); return `${d}. ${mo}. ${y}`; };
+const OG = '/images/blog/og-seo-nebo-placena-reklama.png';
+const words = JSON.stringify(C).replace(/"[a-zA-Z0-9]+":/g, ' ').split(/\s+/).length;
+const minutes = Math.max(3, Math.ceil(words / 200));
+const sources = (list: { text: string; url: string; quote: string }[]) => list;
+---
+<Base {...pageProps('postSeoNeboReklama', lang)} keepCanonical ogType="article" ogImage={OG} schema={postSeoNeboReklamaSchemas(site, C)}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <img class="post-cover" src={C.cover.src} width={C.cover.width} height={C.cover.height} alt={C.cover.alt} decoding="async" fetchpriority="high" />
+      <h1>{META.postSeoNeboReklama.cs.h1}</h1>
+      <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> {C.authorRole} · <a href={C.coAuthor.url} target="_blank" rel="noopener">{C.coAuthor.name}</a> {C.coAuthor.role} {C.coAuthor.note}){PUBLISHED && <> · {C.publishedLabel}: <time datetime={PUBLISHED}>{dateText(PUBLISHED)}</time></>}{UPDATED && <> · {C.updatedLabel}: <time datetime={UPDATED}>{dateText(UPDATED)}</time></>} · {C.readLabel}: {minutes} {C.readUnit}</p>
+      {C.intro.map((p) => <p class="lead">{p}</p>)}
+      <aside class="summary-box" aria-label={C.disclosure.title}>
+        <p><strong>{C.disclosure.title}</strong></p>
+        <p>{C.disclosure.text}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container narrow">
+      <h2>{C.diffTitle}</h2>
+      <p class="answer">{C.diffAnswer}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.searchTitle}</h2>
+      <p class="answer">{C.searchAnswer}</p>
+      <p class="small muted">{C.searchSourcesLabel}</p>
+      <ul class="small">{sources(C.searchSources).map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.text}</a>{s.quote && <>: {s.quote}</>}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.socialTitle}</h2>
+      <p class="answer">{C.socialAnswer}</p>
+      <p class="small muted">{C.socialSourcesLabel}</p>
+      <ul class="small">{sources(C.socialSources).map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.text}</a>{s.quote && <>: {s.quote}</>}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.effectTitle}</h2>
+      <p class="answer">{C.effectAnswer}</p>
+      <p>{C.effectOpinion}</p>
+      <p class="small muted">{C.effectSourcesLabel}</p>
+      <ul class="small">{sources(C.effectSources).map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.text}</a>{s.quote && <>: {s.quote}</>}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.kindTitle}</h2>
+      <p class="answer">{C.kindAnswer}</p>
+      <p>{C.kindOpinion}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.needTitle}</h2>
+      <p class="answer">{C.needAnswer}</p>
+      <p><strong>{C.romi.title}.</strong> {C.romi.text} {C.romi.quote} (<a href={C.romi.source.url} target="_blank" rel="noopener">{C.romi.source.text}</a>) {C.romi.checked}.</p>
+      <h3>{C.calcTitle}</h3>
+      <SeoAdsCalc c={C.calc} fullSeoHref={t('fullSeo')} />
+      <p>{C.calc.example}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.profitTitle}</h2>
+      <p class="answer">{C.profitAnswer}</p>
+      <p>{C.profitExample}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.onlyTitle}</h2>
+      <p class="answer">{C.onlyAnswer}</p>
+      <p>{C.onlySeo}</p>
+      <p>{C.onlyAds}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.bothTitle}</h2>
+      <p class="answer">{C.bothAnswer}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.oneTitle}</h2>
+      <p class="answer">{C.oneAnswer}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.faqTitle}</h2>
+      <div class="faq-open">{C.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <p>{C.contact.before} <a href={C.coAuthor.url} target="_blank" rel="noopener">{C.contact.linkText}</a> {C.contact.after}</p>
+      <div class="post-cta">
+        <p class="post-cta__title">{C.endTitle}</p>
+        <p class="post-cta__text">{C.endText}</p>
+        <div class="btn-row"><a class="btn btn--primary btn--lg" href={t('audit')}>{C.endCta}</a></div>
+      </div>
+      <p class="muted">{C.mistake.before} <a href={t('contact')}>{C.mistake.link}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>{C.moreTitle}</h2>
+      <RelatedPosts lang={lang} keys={['postAds', 'postSelectSpecialist', 'postChoose', 'postSeoPlan', 'postOneTime']} more={C.moreMore} />
+    </div>
+  </section>
+</Base>

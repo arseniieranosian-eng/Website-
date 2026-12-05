@@ -290,6 +290,17 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     },
     uk: { name: 'Сколько стоит SEO для онлайн-фитнеса и wellness', title: 'Сколько стоит SEO для онлайн-фитнеса и wellness', description: 'Сколько стоит SEO для онлайн-фитнеса и wellness', h1: 'Сколько стоит SEO для онлайн-фитнеса и wellness и из чего складывается цена?' },
   },
+  postSeoNeboReklama: {
+    cs: {
+      name: 'SEO, nebo placená reklama: co se firmě vyplatí víc?',
+      title: 'SEO, nebo reklama? Spočítejte, co se vyplatí',
+      description: 'Autoři SEO a placené reklamy ukazují, jak z vašich čísel spočítat, kolik klientů musí kanál přinést, aby se vyplatil.',
+      h1: 'SEO, nebo placená reklama: co se firmě vyplatí víc?',
+    },
+    en: { name: 'SEO, nebo placená reklama', title: 'SEO, nebo placená reklama', description: 'SEO, nebo placená reklama', h1: 'SEO, nebo placená reklama: co se firmě vyplatí víc?' },
+    ru: { name: 'SEO, nebo placená reklama', title: 'SEO, nebo placená reklama', description: 'SEO, nebo placená reklama', h1: 'SEO, nebo placená reklama: co se firmě vyplatí víc?' },
+    uk: { name: 'SEO, nebo placená reklama', title: 'SEO, nebo placená reklama', description: 'SEO, nebo placená reklama', h1: 'SEO, nebo placená reklama: co se firmě vyplatí víc?' },
+  },
   postRealtyLocal: {
     cs: {
       name: 'Lokální přítomnost realitní kanceláře',

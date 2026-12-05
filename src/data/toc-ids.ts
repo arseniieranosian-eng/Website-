@@ -41,6 +41,7 @@ export const TOC_IDS: Record<string, string[]> = {
   '/blog/proc-web-realitni-kancelare-neprinasi-poptavky/': ['priciny', 'google', 'portaly', 'sluzby', 'lokalita', 'kontakt', 'mereni', 'prvni', 'faq'],
   '/blog/proc-web-ucetni-kancelare-neprinasi-poptavky/': ['google', 'cilova-skupina', 'sluzby', 'po-kontaktu', 'duvera', 'hledani', 'mereni', 'prvni-krok', 'faq'],
   '/blog/redesign-webu-seo-pred-spustenim/': ['redesign-migrace', 'stary-web', 'mapa-adres', 'presmerovani', 'zachovat', 'overeni', 'spusteni', 'po-spusteni', 'faq', 'souvisejici'],
+  '/blog/seo-nebo-placena-reklama/': ['rozdil', 'vyhledavani', 'socialni-site', 'efekt-seo', 'druhy-reklamy', 'kolik-klientu', 'zisk-z-klienta', 'jen-seo-nebo-reklama', 'kombinace', 'jeden-kanal', 'faq', 'dalsi-clanky'],
   '/blog/seo-a-reklama/': ['rozdily', 'cena', 'pripraveny-web', 'neoptimalizovany-web', 'poradi', 'prvni-volba', 'pripravenost', 'faq'],
   '/blog/seo-plan-na-12-mesicu/': ['definice', 'slozeni', 'audit', 'etapy', 'priority', 'mereni', 'rozdil', 'odnest', 'faq', 'souvisejici'],
   '/blog/slabe-seo-konkurence-pocitacove-herny/': ['vysledky', 'weby', 'hodnoceni', 'proc-vpredu', 'ai-prehledy', 'kontrola', 'faq'],

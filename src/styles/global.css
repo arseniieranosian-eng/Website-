@@ -911,3 +911,19 @@ html.kr-open { overflow: hidden; }
 .price-why p { margin: 0 0 10px; }
 .calc-rows__label { display: block; }
 .calc-rows__value { display: block; font-size: 1.1rem; }
+
+/* Calculator of the article "SEO, nebo placená reklama" (SeoAdsCalc.astro): three scenarios side by side, one column on phones */
+.sc-calc__grid { display: grid; gap: 16px; margin: 16px 0 24px; }
+@media (min-width: 900px) { .sc-calc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sc-calc__sc { margin: 0; min-width: 0; border: 1px solid var(--line); }
+.sc-calc__sc legend { font-weight: 700; padding: 0 8px; }
+.sc-calc input[type='text'] { font-size: 16px; width: 100%; }
+.sc-calc__err { color: #b42318; font-size: 0.85rem; margin: 4px 0 0; }
+.sc-calc input[aria-invalid='true'] { border-color: #b42318; outline-color: #b42318; }
+.sc-calc__out { margin: 12px 0 0; display: grid; gap: 6px; }
+.sc-calc__out div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.sc-calc__out dt { color: var(--muted, #5b6270); font-size: 0.9rem; }
+.sc-calc__out dd { margin: 0; font-weight: 700; text-align: right; }
+.sc-calc__zero { font-size: 0.9rem; margin: 12px 0 0; }
+.sc-calc__cmp td { text-align: right; white-space: nowrap; }
+.sc-calc__out div[hidden], .sc-calc__err[hidden], .sc-calc__zero[hidden] { display: none; }

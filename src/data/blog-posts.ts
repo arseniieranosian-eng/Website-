@@ -67,10 +67,11 @@ import { POST_REALTY_PORTALS_CS, POST_REALTY_PORTALS_PUBLISHED } from './post-re
 import { POST_LANGVERSIONS_EN, POST_LANGVERSIONS_EN_PUBLISHED } from './post-lang-versions-en';
 import { POST_NOENQUIRIES_EN, POST_NOENQUIRIES_EN_PUBLISHED } from './post-no-enquiries-en';
 import { POST_ACC_NOENQ_EN, POST_ACC_NOENQ_EN_PUBLISHED } from './post-acc-no-enquiries-en';
+import { POST_SEO_NEBO_REKLAMA_CS, POST_SEO_NEBO_REKLAMA_DRAFT } from './post-seo-nebo-reklama-cs';
 import { POST_SKOLKO_STOIT_FITNESS_RU, POST_SKOLKO_STOIT_FITNESS_PUBLISHED } from './post-skolko-stoit-fitness-ru';
 import { POST_ACC_SERVICE_EN, POST_ACC_SERVICE_EN_PUBLISHED } from './post-acc-service-en';
 
-export interface DedicatedPost { key: PageKey; lang: Lang; date: string; title: string; description: string; image?: { src: string; width: number; height: number; alt: string } }
+export interface DedicatedPost { draft?: boolean; key: PageKey; lang: Lang; date: string; title: string; description: string; image?: { src: string; width: number; height: number; alt: string } }
 
 const ALL: DedicatedPost[] = [
   { key: 'postAccountingChannels', lang: 'cs', date: POST_ACCOUNTING_CHANNELS_PUBLISHED, title: META.postAccountingChannels.cs.h1, description: META.postAccountingChannels.cs.description, image: POST_ACCOUNTING_CHANNELS_CS.cover },
@@ -83,6 +84,8 @@ const ALL: DedicatedPost[] = [
   { key: 'postDuplicates', lang: 'cs', date: POST_DUPLICATES_PUBLISHED, title: META.postDuplicates.cs.h1, description: META.postDuplicates.cs.description, image: POST_DUPLICATES_CS.cover },
   { key: 'postRedesign', lang: 'cs', date: POST_REDESIGN_PUBLISHED, title: META.postRedesign.cs.h1, description: META.postRedesign.cs.description, image: POST_REDESIGN_CS.cover },
   { key: 'postAds', lang: 'cs', date: POST_ADS_PUBLISHED, title: META.postAds.cs.h1, description: META.postAds.cs.description, image: POST_ADS_CS.cover },
+  // DRAFT (05.12.2026): hidden from the index, the cards and the sitemap while POST_SEO_NEBO_REKLAMA_DRAFT is true; the date is the author's (empty until he sets it)
+  { key: 'postSeoNeboReklama', lang: 'cs', date: '', draft: POST_SEO_NEBO_REKLAMA_DRAFT, title: META.postSeoNeboReklama.cs.h1, description: META.postSeoNeboReklama.cs.description, image: POST_SEO_NEBO_REKLAMA_CS.cover },
   { key: 'postRedirects', lang: 'cs', date: POST_REDIRECTS_PUBLISHED, title: META.postRedirects.cs.h1, description: META.postRedirects.cs.description, image: POST_REDIRECTS_CS.cover },
   { key: 'postNewSite', lang: 'cs', date: POST_NEWSITE_PUBLISHED, title: META.postNewSite.cs.h1, description: META.postNewSite.cs.description, image: POST_NEWSITE_CS.cover },
   { key: 'postChoose', lang: 'cs', date: POST_CHOOSE_PUBLISHED, title: META.postChoose.cs.h1, description: META.postChoose.cs.description, image: POST_CHOOSE_CS.cover },
@@ -142,7 +145,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postB2b', lang: 'cs', date: POST_B2B_PUBLISHED, title: META.postB2b.cs.h1, description: META.postB2b.cs.description, image: POST_B2B_CS.cover },
 ];
 
-export const dedicatedPosts = (lang: Lang) => ALL.filter((p) => p.lang === lang).sort((a, b) => b.date.localeCompare(a.date));
+export const dedicatedPosts = (lang: Lang) => ALL.filter((p) => p.lang === lang && !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 
 // "Výzkumy" block of the Czech blog index (brief of 22.11.2026): the articles that are the author's dated observations with numbers (tables, charts). The cards are shown HERE AND ALSO in the group of their
 // niche (duplicated on purpose). To add an observation article to the block, add its key below. Czech only.
@@ -174,7 +177,7 @@ export const BLOG_GROUPS: BlogGroup[] = [
     id: 'choose',
     title: { cs: 'Jak vybrat první krok v SEO', en: 'Choosing the first step in SEO', ru: 'Как выбрать первый шаг в SEO' },
     lead: { cs: 'Audit, konzultace, Start nebo reklama: co se hodí jako první.', en: 'Audit, consultation, Start or ads: what fits first.', ru: 'Аудит, консультация, Старт или реклама: с чего начать.' },
-    keys: ['postOneTime', 'postProfileMgmt', 'postChoose', 'postAds', 'postWebPages'],
+    keys: ['postOneTime', 'postProfileMgmt', 'postChoose', 'postAds', 'postWebPages', 'postSeoNeboReklama'],
   },
   {
     id: 'translation',

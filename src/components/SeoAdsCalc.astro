@@ -1,0 +1,131 @@
+---
+// Stage 1 calculator of the article "SEO, nebo placená reklama": three independent scenarios (A advertising only, B SEO only, C both), five numeric fields each, all empty, no defaults. A NEW independent block
+// (it does not extend price-calc / OrderCalc). Inline script: no network, no storage, no analytics, the typed values are never logged or sent. Formulas: costs = budget + specialist; clients = leads × conversion / 100;
+// cost per client = costs / clients; gain = clients × profit; result = gain − costs; ROMI = result / costs × 100; needed clients = costs / profit; needed leads = ceil(needed clients / (conversion / 100) − 1e-9).
+export interface Props {
+  c: any;
+  fullSeoHref: string;
+}
+const { c, fullSeoHref } = Astro.props;
+const keys = ['budget', 'spec', 'leads', 'conv', 'profit'] as const;
+const cmpRows: [string, string][] = [['cost', c.outputs.cost], ['clients', c.outputs.clients], ['cac', c.outputs.cac], ['result', c.outputs.result], ['romi', c.outputs.romi], ['needClients', c.outputs.needClients]];
+---
+<div class="sc-calc" data-sc-calc data-err-number={c.errNumber} data-err-range={c.errRange} data-err-conv={c.errConv}>
+  <div class="sc-calc__grid">
+    {c.scenarios.map((s: any) => (
+      <fieldset class="card sc-calc__sc" data-sc={s.id}>
+        <legend>{s.title}</legend>
+        {keys.map((k) => (
+          <div class="field">
+            <label for={`sc-${s.id}-${k}`}>{c.fields[k].label}</label>
+            <input id={`sc-${s.id}-${k}`} type="text" inputmode="decimal" autocomplete="off" maxlength="14" data-f={k} aria-describedby={`sc-${s.id}-${k}-err${k === 'spec' && s.seo ? ` sc-${s.id}-${k}-hint` : k === 'profit' ? ` sc-${s.id}-${k}-hint` : ''}`} />
+            {k === 'spec' && s.seo && <p class="muted small" id={`sc-${s.id}-${k}-hint`}>{c.specHint.before} <a href={fullSeoHref}>{c.specHint.link}</a> {c.specHint.after}</p>}
+            {k === 'profit' && <p class="muted small" id={`sc-${s.id}-${k}-hint`}>{c.profitHint}</p>}
+            <p class="sc-calc__err" id={`sc-${s.id}-${k}-err`} data-err={k} hidden></p>
+          </div>
+        ))}
+        <div aria-live="polite" data-out>
+          <p class="sc-calc__zero" data-zero hidden>{c.zeroProfit}</p>
+          <dl class="sc-calc__out">
+            {Object.entries(c.outputs).map(([k, label]: [string, any]) => (
+              <div data-row={k} hidden><dt>{label}</dt><dd data-val></dd></div>
+            ))}
+          </dl>
+        </div>
+      </fieldset>
+    ))}
+  </div>
+  <h3>{c.compareTitle}</h3>
+  <div class="table-wrap">
+    <table class="compare sc-calc__cmp">
+      <thead><tr>{c.compareHead.map((h: string, i: number) => i === 0 ? <th scope="col"><span class="sr-only">Parametr</span></th> : <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{cmpRows.map(([k, label]) => <tr><th scope="row">{label}</th>{['A', 'B', 'C'].map((s) => <td data-cmp={`${s}-${k}`}>—</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p class="muted small">{c.note}</p>
+  <p class="muted small">{c.romiNote}</p>
+  <noscript><p class="muted small">{c.noscript}</p></noscript>
+</div>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-sc-calc]');
+  if (!root) return;
+  var N0 = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+  var N1 = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1 });
+  var DASH = '—', MINUS = '−';
+  var KEYS = ['budget', 'spec', 'leads', 'conv', 'profit'];
+  var ROWS = ['cost', 'clients', 'cac', 'gain', 'result', 'romi', 'needClients', 'needLeads'];
+  var CMP = ['cost', 'clients', 'cac', 'result', 'romi', 'needClients'];
+  function parse(raw) {
+    var t = raw.replace(/[\s ]/g, '').replace(',', '.');
+    if (t === '') return { s: 'empty' };
+    if (!/^\d+(\.\d+)?$/.test(t)) return { s: 'bad', m: 'number' };
+    var v = parseFloat(t);
+    if (v > 1000000000) return { s: 'bad', m: 'range' };
+    return { s: 'ok', v: v };
+  }
+  function kc(x) { return N0.format(Math.round(x)) + ' Kč'; }
+  function signed(x) { var r = Math.round(x); return (r > 0 ? '+' : r < 0 ? MINUS : '') + N0.format(Math.abs(r)) + ' Kč'; }
+  function pct(x) { var r = Math.round(x * 10) / 10; return (r < 0 ? MINUS : '') + N1.format(Math.abs(r)) + ' %'; }
+  function compute(box) {
+    var f = {}, bad = false;
+    KEYS.forEach(function (k) {
+      var inp = box.querySelector('[data-f="' + k + '"]');
+      var err = box.querySelector('[data-err="' + k + '"]');
+      var r = parse(inp.value);
+      if (k === 'conv' && r.s === 'ok' && (r.v <= 0 || r.v > 100)) r = { s: 'bad', m: 'conv' };
+      f[k] = r;
+      var isBad = r.s === 'bad';
+      if (isBad) bad = true;
+      inp.setAttribute('aria-invalid', isBad ? 'true' : 'false');
+      err.hidden = !isBad;
+      err.textContent = isBad ? root.getAttribute('data-err-' + r.m) : '';
+    });
+    var out = {}, zero = false;
+    if (!bad) {
+      var costOk = f.budget.s === 'ok' && f.spec.s === 'ok';
+      var cost = costOk ? f.budget.v + f.spec.v : null;
+      if (costOk && f.profit.s === 'ok') {
+        if (f.profit.v === 0) zero = true;
+        else if (cost === 0) { out.needClients = DASH; out.needLeads = DASH; }
+        else {
+          var nc = cost / f.profit.v;
+          out.needClients = N1.format(Math.round(nc * 10) / 10);
+          if (f.conv.s === 'ok') out.needLeads = N0.format(Math.ceil(nc / (f.conv.v / 100) - 1e-9));
+        }
+      }
+      if (KEYS.every(function (k) { return f[k].s === 'ok'; })) {
+        var clients = f.leads.v * f.conv.v / 100;
+        var gain = clients * f.profit.v;
+        var res = gain - cost;
+        out.cost = kc(cost);
+        out.clients = N1.format(Math.round(clients * 10) / 10);
+        out.cac = clients > 0 ? kc(cost / clients) : DASH;
+        out.gain = kc(gain);
+        out.result = signed(res);
+        out.romi = cost > 0 ? pct(res / cost * 100) : DASH;
+      }
+    }
+    return { out: out, zero: zero };
+  }
+  function render(box, r) {
+    ROWS.forEach(function (k) {
+      var row = box.querySelector('[data-row="' + k + '"]');
+      var has = r.out[k] !== undefined;
+      row.hidden = !has;
+      row.querySelector('[data-val]').textContent = has ? r.out[k] : '';
+    });
+    box.querySelector('[data-zero]').hidden = !r.zero;
+    var id = box.getAttribute('data-sc');
+    CMP.forEach(function (k) {
+      var cell = root.querySelector('[data-cmp="' + id + '-' + k + '"]');
+      cell.textContent = r.out[k] !== undefined ? r.out[k] : DASH;
+    });
+  }
+  function update(box) { render(box, compute(box)); }
+  var boxes = root.querySelectorAll('[data-sc]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    box.addEventListener('input', function () { update(box); });
+  });
+})();
+</script>
