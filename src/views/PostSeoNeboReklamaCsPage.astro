@@ -29,7 +29,7 @@ const sources = (list: { text: string; url: string; quote: string }[]) => list;
       {C.intro.map((p) => <p class="lead">{p}</p>)}
       <aside class="summary-box" aria-label={C.disclosure.title}>
         <p><strong>{C.disclosure.title}</strong></p>
-        <p>{C.disclosure.text}</p>
+        <p>{C.disclosure.text.split(/(Arsenii:|Ilya:)/).map((part) => /^(Arsenii:|Ilya:)$/.test(part) ? <strong>{part}</strong> : part)}</p>
       </aside>
     </div>
   </section>
