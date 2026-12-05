@@ -104,5 +104,6 @@
  "src/views/PostKolikStojiRealtyCsPage.astro": "2026-12-03",
  "src/views/PostKolikStojiElectronicsCsPage.astro": "2026-12-04",
  "src/views/PostKolikStojiDentalCsPage.astro": "2026-12-04",
- "src/views/PostKolikStojiGamingCsPage.astro": "2026-12-05"
+ "src/views/PostKolikStojiGamingCsPage.astro": "2026-12-05",
+ "src/views/PostSkolkoStoitFitnessRuPage.astro": "2026-12-05"
 }

@@ -279,6 +279,17 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'Как получить клиентов финансовому консультанту в Чехии: обзор каналов',
     },
   },
+  postSkolkoStoitFitness: {
+    cs: { name: 'Сколько стоит SEO для онлайн-фитнеса и wellness', title: 'Сколько стоит SEO для онлайн-фитнеса и wellness', description: 'Сколько стоит SEO для онлайн-фитнеса и wellness', h1: 'Сколько стоит SEO для онлайн-фитнеса и wellness и из чего складывается цена?' },
+    en: { name: 'Сколько стоит SEO для онлайн-фитнеса и wellness', title: 'Сколько стоит SEO для онлайн-фитнеса и wellness', description: 'Сколько стоит SEO для онлайн-фитнеса и wellness', h1: 'Сколько стоит SEO для онлайн-фитнеса и wellness и из чего складывается цена?' },
+    ru: {
+      name: 'Сколько стоит SEO для онлайн-фитнеса и wellness',
+      title: 'Цена SEO для фитнеса и wellness от 15 000 Kč/мес',
+      description: 'Цены SEO для онлайн-фитнеса и wellness: консультация, Start на 3 месяца и Full SEO. Из чего складывается цена и что входит.',
+      h1: 'Сколько стоит SEO для онлайн-фитнеса и wellness и из чего складывается цена?',
+    },
+    uk: { name: 'Сколько стоит SEO для онлайн-фитнеса и wellness', title: 'Сколько стоит SEO для онлайн-фитнеса и wellness', description: 'Сколько стоит SEO для онлайн-фитнеса и wellness', h1: 'Сколько стоит SEO для онлайн-фитнеса и wellness и из чего складывается цена?' },
+  },
   postRealtyLocal: {
     cs: {
       name: 'Lokální přítomnost realitní kanceláře',

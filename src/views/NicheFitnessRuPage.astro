@@ -10,6 +10,7 @@ import { pageProps } from '../lib/page';
 import { lastModified } from '../lib/lastmod';
 import { nicheFitnessSchemas } from '../lib/schema-niche-fitness';
 import { NICHE_FITNESS_RU as C, NICHE_FITNESS_RU_PUBLISHED } from '../data/niche-fitness-ru';
+import { FITNESS_PRICE_WHY_RU as PRICE_WHY } from '../data/post-skolko-stoit-fitness-ru';
 import { AUDIT_EXAMPLES_RU } from '../data/audit-ru';
 
 const EX = AUDIT_EXAMPLES_RU.find((x) => x.id === 'pilates-studio')!;
@@ -93,6 +94,11 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
       <FormatCards lang="ru" monthly={NICHE_PRICE.fitness.monthly} />
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
+      </div>
+      <div class="price-why">
+        <h3>{PRICE_WHY.title}</h3>
+        <p>{PRICE_WHY.text}</p>
+        <p>{PRICE_WHY.linkLead}{' '}<a href={t('postSkolkoStoitFitness')}>{PRICE_WHY.linkText}</a></p>
       </div>
     </div>
   </section>

@@ -64,6 +64,7 @@ export const TOC_IDS: Record<string, string[]> = {
 };
 // The articles that have no Czech page (the Russian-only finance article and the English-only articles of the content funnel) are keyed by page key.
 export const TOC_IDS_RU_ONLY: Record<string, string[]> = {
+  postSkolkoStoitFitness: ['cena', 'slozhenie', 'formaty', 'start-full', 'ne-vhodit', 'kalkulyator', 'faq'],
   postFinanceChannels: ['kanaly', 'rekomendacii', 'socseti', 'reklama', 'sajt', 'vybor', 'start', 'faq', 'tehnicheskie-oshibki'],
   // English-only articles of the content funnel (brief of 28.11.2026), also keyed by page key (no Czech route)
   postLangVersionsEn: ['separate-urls', 'hreflang', 'guarantee', 'duplicates', 'x-default', 'check', 'observation', 'prague', 'sources', 'faq', 'related'],

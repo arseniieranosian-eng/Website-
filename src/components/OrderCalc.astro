@@ -3,12 +3,13 @@
 // Prices and strings come from the page's data file; markup classes reuse .price-calc / .calc-rows from global.css.
 // Two modes: with `s.labelMargin` (order value + margin in %) or a single field (the value itself, e.g. the profit from one new patient; digits only).
 export interface Props {
+  locale?: string; // number format of the result, e.g. 'ru-RU' (default 'cs-CZ')
   prices: { consulting: number; start: number; fullMonth: number; fullYear: number };
   s: { labelOrder: string; placeholderOrder: string; labelMargin?: string; placeholderMargin?: string; help: string; hint: string; rowConsulting: string; rowStart: string; rowFullMonth: string; rowFullYear: string; note: string; noscript: string; example: string };
 }
-const { prices, s } = Astro.props;
+const { prices, s, locale = 'cs-CZ' } = Astro.props;
 ---
-<div class="card price-calc" data-calc data-consulting={prices.consulting} data-start={prices.start} data-fullmonth={prices.fullMonth} data-fullyear={prices.fullYear}>
+<div class="card price-calc" data-calc data-locale={locale} data-consulting={prices.consulting} data-start={prices.start} data-fullmonth={prices.fullMonth} data-fullyear={prices.fullYear}>
   <div class="field">
     <label for="calc-order">{s.labelOrder}</label>
     <input id="calc-order" type="text" inputmode="numeric" autocomplete="off" placeholder={s.placeholderOrder} maxlength="12" data-calc-order />
@@ -42,7 +43,7 @@ const { prices, s } = Astro.props;
   var hint = box.querySelector('[data-calc-hint]');
   var list = box.querySelector('[data-calc-list]');
   var d = box.dataset;
-  var fmt = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+  var fmt = new Intl.NumberFormat(box.dataset.locale || 'cs-CZ', { maximumFractionDigits: 0 });
   function num(v) { return v.replace(/[\s ]/g, '').replace(',', '.'); }
   function set(sel, price, per) { box.querySelector(sel).textContent = fmt.format(Math.ceil(price / per)); }
   function update() {

@@ -67,6 +67,7 @@ import { POST_REALTY_PORTALS_CS, POST_REALTY_PORTALS_PUBLISHED } from './post-re
 import { POST_LANGVERSIONS_EN, POST_LANGVERSIONS_EN_PUBLISHED } from './post-lang-versions-en';
 import { POST_NOENQUIRIES_EN, POST_NOENQUIRIES_EN_PUBLISHED } from './post-no-enquiries-en';
 import { POST_ACC_NOENQ_EN, POST_ACC_NOENQ_EN_PUBLISHED } from './post-acc-no-enquiries-en';
+import { POST_SKOLKO_STOIT_FITNESS_RU, POST_SKOLKO_STOIT_FITNESS_PUBLISHED } from './post-skolko-stoit-fitness-ru';
 import { POST_ACC_SERVICE_EN, POST_ACC_SERVICE_EN_PUBLISHED } from './post-acc-service-en';
 
 export interface DedicatedPost { key: PageKey; lang: Lang; date: string; title: string; description: string; image?: { src: string; width: number; height: number; alt: string } }
@@ -75,6 +76,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postAccountingChannels', lang: 'cs', date: POST_ACCOUNTING_CHANNELS_PUBLISHED, title: META.postAccountingChannels.cs.h1, description: META.postAccountingChannels.cs.description, image: POST_ACCOUNTING_CHANNELS_CS.cover },
   { key: 'postAccountingChannels', lang: 'ru', date: POST_ACCOUNTING_CHANNELS_RU_PUBLISHED, title: META.postAccountingChannels.ru.h1, description: META.postAccountingChannels.ru.description, image: POST_ACCOUNTING_CHANNELS_RU.cover },
   { key: 'postFinanceChannels', lang: 'ru', date: POST_FINANCE_CHANNELS_PUBLISHED, title: META.postFinanceChannels.ru.h1, description: META.postFinanceChannels.ru.description, image: POST_FINANCE_CHANNELS_RU.cover },
+  { key: 'postSkolkoStoitFitness', lang: 'ru', date: POST_SKOLKO_STOIT_FITNESS_PUBLISHED, title: META.postSkolkoStoitFitness.ru.h1, description: META.postSkolkoStoitFitness.ru.description, image: POST_SKOLKO_STOIT_FITNESS_RU.cover },
   { key: 'postIndexing', lang: 'cs', date: POST_INDEXING_PUBLISHED, title: META.postIndexing.cs.h1, description: META.postIndexing.cs.description, image: POST_INDEXING_CS.cover },
   { key: 'postNotShown', lang: 'cs', date: POST_NOT_SHOWN_PUBLISHED, title: META.postNotShown.cs.h1, description: META.postNotShown.cs.description, image: POST_NOT_SHOWN_CS.cover },
   { key: 'postSeoAudit', lang: 'cs', date: POST_SEO_AUDIT_PUBLISHED, title: META.postSeoAudit.cs.h1, description: META.postSeoAudit.cs.description, image: POST_SEO_AUDIT_CS.cover },
@@ -221,6 +223,12 @@ export const BLOG_GROUPS: BlogGroup[] = [
     title: { cs: 'Počítačové herny', en: 'Computer clubs', ru: 'Компьютерные клубы' },
     lead: { cs: 'Pozorování webů počítačových heren ve výsledcích vyhledávání.', en: 'Observations of computer club websites in search results.', ru: 'Наблюдения за сайтами компьютерных клубов в поисковой выдаче.' },
     keys: ['postKolikStojiGaming', 'postWeakSeoGaming', 'postWebSocialGaming'],
+  },
+  {
+    id: 'fitness',
+    title: { cs: 'Онлайн-фитнес и wellness', en: 'Онлайн-фитнес и wellness', ru: 'Онлайн-фитнес и wellness' },
+    lead: { cs: 'Сколько стоит SEO для онлайн-фитнеса и wellness.', en: 'Сколько стоит SEO для онлайн-фитнеса и wellness.', ru: 'Сколько стоит SEO для онлайн-фитнеса и wellness.' },
+    keys: ['postSkolkoStoitFitness'],
   },
   {
     id: 'finance',

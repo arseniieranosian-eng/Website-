@@ -37,7 +37,16 @@ const hs = [...h.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g)].map((m) => txt(m[
 if (JSON.stringify(hs) !== JSON.stringify(SECTIONS)) e(`section order: ${JSON.stringify(hs)}`);
 for (const f of FORBIDDEN) if (new RegExp(f).test(mainTxt)) e(`forbidden text: ${f}`);
 for (const l of LINKS) if (!h.includes(`href="${l}"`)) e(`missing internal link ${l}`);
-if (/href="\/(?:en\/|ru\/)?blog\/|<form|<iframe|<blockquote|kejsy|seo-dlya-perevodcheskih|seo-dlya-agentstv|seo-dlya-finansovyh|seo-dlya-kompyuternyh/.test(main)) e('no blog links, no form / video / iframe / quote, no case links, no links to other niches');
+const blogLinks = [...main.matchAll(/href="(\/(?:en\/|ru\/)?blog\/[^"]*)"/g)].map((m) => m[1]);
+if (JSON.stringify(blogLinks) !== JSON.stringify(['/ru/blog/skolko-stoit-seo-dlya-onlajn-fitnesa-i-wellness/'])) e('exactly one blog link (brief of 05.12.2026 §4.1): the price article, as a text link under the format cards: ' + blogLinks);
+{
+  const why = (main.match(/<div class="price-why">[\s\S]*?<\/div>/) || [''])[0].replace(/\u00a0|&nbsp;/g, ' ');
+  const wt = why.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/<h3>Почему от 15 000 Kč в месяц\?<\/h3>/.test(why) || (wt.match(/ /g) || []).length < 50 || /class="btn/.test(why) || !/Полное объяснение и калькулятор: Сколько стоит SEO для онлайн-фитнеса и wellness\?/.test(wt)) e('price block: H3 + paragraph + text link');
+  if (/Годовой договор заключаю только после него\./.test(wt) === false) e('price block paragraph');
+  if (main.indexOf('price-why') < main.indexOf('btn btn--primary btn--lg') || /Другие статьи/.test(main)) e('price block after the main button; no "Другие статьи" block');
+}
+if (/href="\/(?:en\/|ru\/)?blog\/(?!skolko-stoit)|<form|<iframe|<blockquote|kejsy|seo-dlya-perevodcheskih|seo-dlya-agentstv|seo-dlya-finansovyh|seo-dlya-kompyuternyh/.test(main)) e('no blog links, no form / video / iframe / quote, no case links, no links to other niches');
 if (/\b(?:я|моё|наше)\b[^.]{0,30}агентств/i.test(mainTxt)) e('"агентство" about the author');
 if (!/Обновлено: <time datetime="\d{4}-\d{2}-\d{2}">\d{2}\.\d{2}\.\d{4}<\/time>/.test(h)) e('visible date dd.mm.yyyy');
 const cnt = (re) => (main.match(re) || []).length;
