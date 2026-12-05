@@ -10,7 +10,7 @@ import { walk } from '../lib/cs-typo';
 // Publication date of this address (the brief: 25. 10. 2026); do NOT bump it when the page is edited.
 export const NICHE_GAMING_PUBLISHED = '2026-10-25';
 // Capacity date confirmed by the author on 08.11.2026 (the field stays free). The Russian page keeps its own date (GAMING_CAPACITY_DATE_RU) until the author decides.
-export const GAMING_CAPACITY_DATE = '8. 11. 2026';
+export const GAMING_CAPACITY_DATE = '5. 12. 2026'; // 05.12.2026 (was 8. 11. 2026): the author confirms that "volný" is still true
 export const GAMING_CAPACITY_DATE_RU = '25.10.2026';
 
 const raw = {
@@ -22,6 +22,7 @@ const raw = {
 
   lead: SUMMARIES['/seo-pro-pocitacove-herny-praha/'], // summary block (brief of 31.10.2026): data/niche-summaries.json
   heroAudit: 'Chci bezplatný audit',
+  heroConsulting: 'Domluvit konzultaci',
 
   diffTitle: 'Čím se SEO počítačové herny liší od jiných oborů?',
   diffAnswer: 'Zájemce o počítačovou hernu hledá hlavně v okolí a chce rychle zjistit tři věci: kolik to stojí, jak si rezervovat místo a co je v nabídce. Web proto potřebuje samostatné stránky tarifů, vybavení, rezervací a akcí a stejné údaje jako profil na mapách.',
@@ -47,15 +48,16 @@ const raw = {
   doGeoLead: 'GEO/AEO je součástí každé služby, popisuji ho na stránce',
   doGeoLink: 'SEO a GEO/AEO',
 
-  forTitle: 'Pro koho je to a pro koho ne?',
+  forTitle: 'Pro koho je to?',
   forAnswer: 'Služba je pro jednu počítačovou hernu, menší síť klubů nebo esport arénu v Praze, která chce, aby ji zájemci našli na webu i v odpovědích AI. Začínáme technickým základem webu a pokračujeme stránkami tarifů, rezervací a akcí a odpověďmi na časté dotazy.',
 
   // Observation block (brief of 08.11.2026): measurements of 07.11.2026, query "počítačová herna praha", mobile browser, Prague, English interface; 11 sites of the clubs themselves, catalogues excluded.
   obsTitle: 'Co jsem zjistil na webech počítačových heren v Praze?',
-  obsAnswer: 'K 7. 11. 2026 jsem v Praze prohlédl 11 webů počítačových heren: u 10 chybělo FAQ, u všech blog a osm mělo všechny služby na jedné stránce. Ve zdrojovém kódu jsem strukturovaná data nenašel. Nad výsledky navíc stojí reklama, AI Overview a mapy, takže SEO je jen jeden z kanálů. Pozici nezaručuji.',
-  obsNote: 'Je to můj pozorovací vzorek, ne průzkum trhu: jeden dotaz („počítačová herna praha“), jedno zařízení, jeden den. Názvy heren a katalogů neuvádím.',
-  // The sentence about weak competition, approved verbatim by the author on 08.11.2026 (the same as in the article about the weak SEO of computer clubs).
-  obsWeak: 'Proč jsou tyto weby vpředu, nevím: Google podle své dokumentace používá mnoho signálů. Domněnkou je, že mezi počítačovými hernami zatím není silný konkurent, který by byl dobře čitelný pro vyhledávače i AI. To může být příležitost, ale ne jistota. Mým cílem je, aby jím byl váš web. Výsledek ani pozici nezaručuji.',
+  // brief of 05.12.2026: shortened to a "trust demo" with a link to the study. Old text (obsAnswer): 'K 7. 11. 2026 jsem v Praze prohlédl 11 webů počítačových heren: u 10 chybělo FAQ, u všech blog a osm mělo všechny služby na jedné stránce. Ve zdrojovém kódu jsem strukturovaná data nenašel. Nad výsledky navíc stojí reklama, AI Overview a mapy, takže SEO je jen jeden z kanálů. Pozici nezaručuji.'
+  // obsNote: 'Je to můj pozorovací vzorek, ne průzkum trhu: jeden dotaz („počítačová herna praha“), jedno zařízení, jeden den. Názvy heren a katalogů neuvádím.' obsWeak: 'Proč jsou tyto weby vpředu, nevím: … Domněnkou je, že … Mým cílem je, aby jím byl váš web. Výsledek ani pozici nezaručuji.'
+  obsAnswer: 'K 7. 11. 2026 jsem prošel 11 webů heren v Praze pro dotaz „počítačová herna praha“ (jeden dotaz, jedno zařízení, jeden den). U všech chyběl blog a u deseti FAQ. Je to můj pozorovací vzorek, ne průzkum trhu, a nevysvětluje, proč jsou weby na svých pozicích.',
+  obsLinkLead: 'Celé pozorování:',
+  obsLinkText: 'Proč jsou ve vyhledávání vpředu i počítačové herny se slabým SEO?',
   obsSource: { before: 'Google Search Central, Systémy řazení (ranking systems guide),', href: 'https://developers.google.com/search/docs/appearance/ranking-systems-guide', after: ', Last updated 2025-12-10, zkontrolováno 7. 11. 2026.' },
 
   auditTitle: 'Co obsahuje bezplatný audit a co ne?',
@@ -106,6 +108,7 @@ const raw = {
   endTitle: 'Další krok',
   endText: 'Chcete vědět, jestli má váš web technické chyby, které brání indexaci stránek tarifů nebo rezervací? Začněte bezplatným technickým auditem.',
   endCta: 'Chci bezplatný audit',
+  endConsulting: 'Domluvit konzultaci',
 
   schema: {
     serviceName: 'SEO a GEO/AEO pro počítačové herny',

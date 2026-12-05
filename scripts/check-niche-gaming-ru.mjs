@@ -59,7 +59,7 @@ if (!mainTxt.includes('на 25.10.2026 ниша свободна') || !mainTxt.i
 // Same terms as the Czech page: capacity date, audit exclusions, 7 FAQ
 const cs = txt(readFileSync('dist/seo-pro-pocitacove-herny-praha/index.html', 'utf8'));
 // 08.11.2026: the author confirmed the capacity ("volno") for the Czech page only; the Russian date 25.10.2026 waits for his decision, so the two dates differ for now (reported to the author).
-if (!cs.includes('25. 10. 2026') && !cs.includes('8. 11. 2026')) e('the Czech page carries a status date');
+if (!cs.includes('25. 10. 2026') && !cs.includes('8. 11. 2026') && !cs.includes('5. 12. 2026')) e('the Czech page carries a status date');
 // JSON-LD
 const g = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const by = (t) => g.find((n) => n['@type'] === t);
