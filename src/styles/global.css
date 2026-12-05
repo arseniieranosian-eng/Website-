@@ -642,6 +642,7 @@ table.compare--4 th[scope='row'] { white-space: normal; width: 22%; }
 /* "SEO + GEO/AEO" band on the home pages: an AI-flavoured dark background (neural-network nodes on an indigo gradient), calm laconic text */
 .section--ai { position: relative; overflow: hidden; background: linear-gradient(90deg, rgb(8 10 32 / 88%) 0%, rgb(8 10 32 / 70%) 38%, rgb(8 10 32 / 0%) 72%), #0a0e2a url('/images/ai-bg.svg') center / cover no-repeat; color: #fff; padding: 72px 0; }
 @media (min-width: 768px) { .section--ai { padding: 104px 0; } }
+.ai-band-photo { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin: 28px 0 16px; box-shadow: 0 10px 34px rgb(0 0 0 / 35%); }
 .section--ai h2 { color: #fff; font-size: clamp(1.6rem, 3.2vw, 2.3rem); letter-spacing: -0.02em; margin-bottom: 0.5em; max-width: 22ch; }
 .section--ai p, .section--ai .lead { color: #c3cbe6; max-width: 52ch; font-size: 1.05rem; line-height: 1.65; }
 .section--ai .eyebrow--light { color: #9db4ff; letter-spacing: 0.14em; }

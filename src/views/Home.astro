@@ -316,8 +316,11 @@ const C = {
         <p>{C.geoText}</p>
         <a class="btn btn--ghost-light" href={path('geo', lang)}>{C.geoLink}</a>
       </div>
-      <div class="engines" aria-hidden="true">
-        {['Google', 'Seznam', 'ChatGPT', 'Gemini', 'Perplexity', 'AI Overviews'].map((e) => <span>{e}</span>)}
+      <div>
+        <img class="ai-band-photo" src="/images/services/seo-geo.webp" width="768" height="432" alt="" loading="lazy" decoding="async" />
+        <div class="engines" aria-hidden="true">
+          {['Google', 'Seznam', 'ChatGPT', 'Gemini', 'Perplexity', 'AI Overviews'].map((e) => <span>{e}</span>)}
+        </div>
       </div>
     </div>
   </section>
