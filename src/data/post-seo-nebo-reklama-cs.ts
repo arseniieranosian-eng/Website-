@@ -1,15 +1,15 @@
 // Czech content of the joint blog article /blog/seo-nebo-placena-reklama/ (brief of 05.12.2026, group "Jak vybrat první krok v SEO"): the ECONOMICS of the choice between SEO and paid advertising (the calculator,
 // three scenarios), not a table "fast / long-term" (that is in /blog/seo-a-reklama/, which stays unchanged). Authors: Arsenii Eranosian and Ilya Naumuk (Fresh Media, link https://freshmedia.site/, "web v ruštině").
-// DRAFT: the article is noindex and NOT listed anywhere (blog index, sitemap, cards) until the author removes the flag POST_SEO_NEBO_REKLAMA_DRAFT; the dates are set by the author by hand (empty = not shown).
-// Statements about Meta are NOT written (the author has not sent the Meta pages). The sentences marked [K SCHVÁLENÍ ILYOU] are drafts that must be approved by Ilya and the marker removed before publication.
+// PUBLISHED 05.12.2026 (the author removed the draft flag after Ilya's approval; the date was set by the author). While POST_SEO_NEBO_REKLAMA_DRAFT is true the article is noindex and listed nowhere.
+// Statements about Meta are NOT written (the author has not sent the Meta pages). Ilya approved his sentence on 05.12.2026 (the marker [K SCHVÁLENÍ ILYOU] is removed).
 // Every quotation of a primary source carries its URL and the date of the check (VERIFIED). No market numbers (CPC, conversion, cost of a lead), no VAT, no registry data of Fresh Media.
 import { walk } from '../lib/cs-typo';
 
 // The author sets both dates by hand on the day the article goes out; empty string = no date in the byline and in the markup. Do NOT invent them.
-export const POST_SEO_NEBO_REKLAMA_PUBLISHED = '';
+export const POST_SEO_NEBO_REKLAMA_PUBLISHED = '2026-12-05';
 export const POST_SEO_NEBO_REKLAMA_UPDATED = '';
 // true = noindex (the canonical stays), no listing, no sitemap entry, no cards; false only with the author's decision (and without any [K SCHVÁLENÍ ILYOU] marker).
-export const POST_SEO_NEBO_REKLAMA_DRAFT = true;
+export const POST_SEO_NEBO_REKLAMA_DRAFT = false;
 export const ILYA_MARKER = '[K SCHVÁLENÍ ILYOU]';
 // Date on which the quoted pages were opened and read (re-check before publication).
 const VERIFIED = '5. 12. 2026';
@@ -66,7 +66,7 @@ const raw = {
 
   kindTitle: 'Reklama ve vyhledávání, nebo na sociálních sítích: v čem je rozdíl?',
   kindAnswer: 'Reklama ve vyhledávání se zobrazuje lidem, kteří dotaz právě zadali. Reklama na sociálních sítích se zobrazuje podle zvoleného publika a zájmů, často lidem, kteří službu aktivně nehledají. Oba způsoby mají jinou logiku i jiné náklady, proto je v kalkulačce zadáváte jako samostatná čísla. Číselné průměry záměrně neuvádíme.',
-  kindOpinion: `Podle Ilyi: ve vyhledávání oslovujete lidi podle toho, co hledají, na sociálních sítích podle toho, koho zajímají. ${ILYA_MARKER}`,
+  kindOpinion: `Podle Ilyi: ve vyhledávání oslovujete lidi podle toho, co hledají, na sociálních sítích podle toho, koho zajímají.`,
 
   needTitle: 'Kolik klientů potřebujete, aby se kanál vyplatil?',
   needAnswer: 'Vydělte měsíční náklady na kanál ziskem z jednoho klienta. Náklady jsou rozpočet na reklamu plus cena specialisty. Výsledek je počet klientů, od kterého se kanál začíná vyplácet. Když ho vydělíte podílem poptávek, ze kterých se stane klient, dostanete i potřebný počet poptávek. Kalkulačka níže to spočítá z vašich čísel.',

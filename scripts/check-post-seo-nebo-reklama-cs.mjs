@@ -17,7 +17,7 @@ if (desc.length !== 117 || desc !== 'Autoři SEO a placené reklamy ukazují, ja
 if (h1 !== 'SEO, nebo placená reklama: co se firmě vyplatí víc?' || h1.length !== 51) e(`H1 ${h1.length}`);
 if (/\| Eranosian/.test(title)) e('no brand in the Title');
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/blog/seo-nebo-placena-reklama/">')) e('canonical');
-if (draft && !/<meta name="robots" content="noindex, follow">/.test(h)) e('draft: noindex');
+if (draft !== /<meta name="robots" content="noindex/.test(h)) e('noindex only while a draft');
 if (/<link[^>]*rel="alternate"[^>]*hreflang/.test(h)) e('no hreflang link tags');
 // questions and answers
 const h2s = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
@@ -32,7 +32,7 @@ if (leads.length !== 2 || leads[0] + leads[1] > 90) e(`intro: 2 paragraphs, up t
 const by = (main.match(/<p class="updated">[\s\S]*?<\/p>/) || [''])[0];
 if (!/Autoři: <a href="\/o-mne\/">Arsenii Eranosian<\/a> \(SEO a GEO\/AEO\) · <a href="https:\/\/freshmedia\.site\/" target="_blank" rel="noopener">Ilya Naumuk<\/a> \(placená reklama, Fresh Media, web v ruštině\)/.test(by)) e('byline: two authors, Ilya link target=_blank rel=noopener, "web v ruštině"');
 if (/nofollow|sponsored/.test(main)) e('no nofollow / sponsored');
-if (/<time/.test(by) || /Publikováno|Aktualizováno/.test(by)) e('no dates (the author sets them)');
+if (!/Publikováno: <time datetime="2026-12-05">5\. 12\. 2026<\/time>/.test(by) || /Aktualizováno/.test(by)) e('byline: Publikováno 5. 12. 2026 (set by the author), no Aktualizováno');
 const mt = txt(main);
 if (!mt.includes('Kdo píšeme a co prodáváme') || !mt.includes('Arsenii: Jsem SEO specialista, proto může být moje hodnocení zaujaté. Ilya: Jsem specialista na placenou reklamu, proto může být moje hodnocení také zaujaté. Mezi námi neprobíhá žádná platba ani dohoda o vzájemných odkazech.')) e('disclosure block');
 if (main.indexOf('Kdo píšeme') > main.indexOf('Čím se SEO liší')) e('disclosure right after the intro');
@@ -79,19 +79,19 @@ const types = ld.map((n) => n['@type']);
 if (types.some((t) => ['HowTo', 'Review', 'AggregateRating', 'Product', 'Offer', 'Service', 'SoftwareApplication', 'WebApplication', 'LocalBusiness', 'ProfessionalService'].includes(t)) || !types.includes('BlogPosting') || !types.includes('FAQPage') || !types.includes('WebPage') || !types.includes('WebSite') || !types.includes('BreadcrumbList')) e('JSON-LD types: ' + types);
 const bp = ld.find((n) => n['@type'] === 'BlogPosting');
 if (!Array.isArray(bp.author) || bp.author.length !== 2 || bp.author[0]['@id'] !== 'https://seo-eranosian.com/#arsenii' || bp.author[1]['@id'] !== 'https://seo-eranosian.com/#ilya-naumuk') e('BlogPosting.author = array of two Person ids');
-if (bp.datePublished || bp.dateModified) e('no dates in the markup (the author sets them)');
+if (bp.datePublished !== '2026-12-05' || bp.dateModified !== '2026-12-05') e('markup dates = the author\'s publication date');
 const il = ld.find((n) => n['@id'] === 'https://seo-eranosian.com/#ilya-naumuk');
 if (!il || il['@type'] !== 'Person' || il.name !== 'Ilya Naumuk' || il.url !== 'https://freshmedia.site/' || il.worksFor || il.address || il.sameAs || il.telephone || il.email) e('Ilya node: name, jobTitle, url, image only');
 const fq = ld.find((n) => n['@type'] === 'FAQPage');
 if (!fq || fq.mainEntity.length !== 4 || fq.mainEntity.some((q, i) => q.name !== faq[i][0] || txt(q.acceptedAnswer.text) !== faq[i][1])) e('FAQPage = the visible FAQ');
 // listing: nothing while a draft
-if (draft) {
-  if (readFileSync('dist/sitemap.xml', 'utf8').includes('seo-nebo-placena-reklama')) e('draft: not in the sitemap');
-  if (readFileSync('dist/blog/index.html', 'utf8').includes('seo-nebo-placena-reklama')) e('draft: not on the blog index');
-  if (readFileSync('dist/blog/seo-a-reklama/index.html', 'utf8').includes('seo-nebo-placena-reklama')) e('draft: no card in the old article yet');
-}
+const inSitemap = readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>https://seo-eranosian.com/blog/seo-nebo-placena-reklama/</loc>');
+const inIndex = readFileSync('dist/blog/index.html', 'utf8').includes('/blog/seo-nebo-placena-reklama/');
+const cardInOld = (readFileSync('dist/blog/seo-a-reklama/index.html', 'utf8').match(/href="\/blog\/seo-nebo-placena-reklama\/"/g) || []).length;
+if (draft ? (inSitemap || inIndex || cardInOld) : (!inSitemap || !inIndex || cardInOld !== 1)) e(`listing: draft=${draft}, sitemap=${inSitemap}, blog index=${inIndex}, card in the old article=${cardInOld}`);
+if (!draft && /noindex/.test(h)) e('published: indexable');
 // the old article: unchanged text, markup and Ilya node #ppc
 const old = readFileSync('dist/blog/seo-a-reklama/index.html', 'utf8');
-if (!old.includes('/blog/seo-a-reklama/#ppc') || /Další články/.test(old) && draft) e('old article: node #ppc kept, no new block while a draft');
+if (!old.includes('/blog/seo-a-reklama/#ppc')) e('old article: node #ppc kept');
 if (errs.length) { console.error('✗ check-post-seo-nebo-reklama-cs:\n  - ' + errs.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-post-seo-nebo-reklama-cs: ok (draft=${draft}, ${mt.split(/\s+/).length} words, ${markers} Ilya markers)`);

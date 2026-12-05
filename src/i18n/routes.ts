@@ -220,8 +220,7 @@ export const UK_READY = new Set<PageKey>(['home', 'audit', 'consulting', 'start'
 export const langsFor = (key: PageKey): readonly Lang[] => (ONLY_LANGS[key] ?? LANGS).filter((l) => l !== 'uk' || UK_READY.has(key));
 
 // Pages kept out of the index and sitemap.
-// postSeoNeboReklama: DRAFT (05.12.2026), noindex until the author removes POST_SEO_NEBO_REKLAMA_DRAFT in data/post-seo-nebo-reklama-cs.ts and this entry.
-export const NOINDEX: PageKey[] = ['thanks', 'thanksAudit', 'postSeoNeboReklama'];
+export const NOINDEX: PageKey[] = ['thanks', 'thanksAudit'];
 
 export const SERVICE_KEYS = ['consulting', 'start', 'fullSeo', 'maps'] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
