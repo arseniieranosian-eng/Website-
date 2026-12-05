@@ -8,15 +8,26 @@ import { path } from '../i18n/routes';
 import ServiceArt from './ServiceArt.astro';
 import { servicePhoto } from '../lib/service-photos';
 
-interface Props { lang: 'cs' | 'en'; monthly: number; scope?: boolean; intro?: boolean }
+interface Props { lang: 'cs' | 'en' | 'ru'; monthly: number; scope?: boolean; intro?: boolean }
 const { lang, monthly, scope = false, intro = true } = Astro.props;
 const NB = ' ';
-const kc = (n: number) => (lang === 'cs' ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) : n.toLocaleString('en-US')) + NB + (lang === 'cs' ? 'Kč' : 'CZK');
+const kc = (n: number) => (lang !== 'en' ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) : n.toLocaleString('en-US')) + NB + (lang !== 'en' ? 'Kč' : 'CZK');
 const eur = (n: number) => `${Math.round(n / 24.435 / 10) * 10}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const e = (n: number) => `(approx.${NB}€${eur(n)})`;
 const photoOf = (k: string) => servicePhoto(lang, k); // the same illustrations / photos as the service cards on the home page (ServiceCards.astro)
 const name = (k: 'consulting' | 'start' | 'fullSeo' | 'maps') => META[k][lang].name;
-const T = lang === 'cs' ? {
+const T = lang === 'ru' ? {
+  // 05.12.2026 (fitness ru page): the same four cards in Russian; the names of the formats come from META (the ru service pages and the menu)
+  intro: 'Вы начинаете с бесплатного аудита технических ошибок. Формат сотрудничества выберем после него.',
+  more: ['Подробнее о консультации', 'Подробнее о SEO Start', 'Подробнее о Full SEO', 'Подробнее о картах'],
+  cards: [
+    { k: 'consulting', price: `от ${kc(2000)} за час`, line: `${kc(3000)} с аудитом и планом на 12${NB}месяцев`, text: 'Разговор о сайте и дальнейших шагах.' },
+    { k: 'start', price: `${kc(50000)} за 3${NB}месяца`, line: `${kc(25000)} в начале, ещё ${kc(25000)} по договорённости`, text: 'Письменный договор.' },
+    { k: 'fullSeo', price: `от ${kc(monthly)} в месяц`, line: 'Годовой письменный договор, каждый месяц оплачивается вперёд.', text: 'Точная цена зависит от объёма работы.' },
+    { k: 'maps', price: 'Отдельно по особой цене, входят в Start и Full SEO.', line: 'Минимальный срок — 4 месяца.', text: '', plain: true },
+  ],
+  note: '',
+} : lang === 'cs' ? {
   intro: 'Začnete bezplatným auditem technických chyb. Formát spolupráce vybereme až po něm.',
   more: ['Více o konzultaci', 'Více o SEO Startu', 'Více o Full SEO', 'Více o mapách'],
   cards: [

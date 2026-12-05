@@ -8,9 +8,9 @@ const SUM = JSON.parse(readFileSync('src/data/niche-summaries.json', 'utf8'));
 const URL_PATH = '/ru/seo-dlya-onlajn-fitnesa-i-wellness-praga/';
 const H1 = 'SEO и GEO/AEO для онлайн-фитнеса и wellness в Праге: записи из Google и ИИ';
 const NAME = 'SEO для онлайн-фитнеса и wellness';
-const TITLE = 'SEO для онлайн-фитнеса и wellness | Eranosian';
+const TITLE = 'SEO для онлайн-фитнеса и wellness от 15 000 Kč/мес'; // 05.12.2026: no brand, with the price
 const DESC = 'Делаю SEO и GEO/AEO для онлайн-фитнеса и wellness в Праге: FAQ, структура адресов, заголовки, блог. Старт: бесплатный аудит.';
-const SECTIONS = [H1, 'С чем я помогаю онлайн-фитнесу и wellness в Праге?', 'Что я вижу на сайтах онлайн-фитнеса и что с этим делаю?', 'Для кого это и для кого нет?', 'Что входит в бесплатный аудит, а что нет?', 'Как выглядит презентация аудита?', 'А что с профилями студии на картах?', 'Как начать и сколько стоит?', 'Частые вопросы', 'Следующий шаг'];
+const SECTIONS = [H1, 'С чем я помогаю онлайн-фитнесу и wellness в Праге?', 'Для кого это и для кого нет?', 'Что входит в бесплатный аудит, а что нет?', 'Как выглядит презентация аудита?', 'А что с профилями студии на картах?', 'Как начать и сколько стоит?', 'Что я нашёл на сайтах онлайн-фитнеса и wellness в Праге?', 'Частые вопросы', 'Следующий шаг'];
 const LINKS = ['/ru/besplatnyj-audit/', '/ru/konsultacii/', '/ru/start-3-mesyaca/', '/ru/full-seo/', '/ru/karty/', '/ru/seo-i-geo/', '/ru/obo-mne/'];
 const FORBIDDEN = ['(?<!не )гарантирую(?! число)', 'гарантированно(?![а-я])', 'первое место в выдаче(?!\\.)', 'похуден', 'лечени', 'диет', 'БАД', 'добавк', 'Mall', 'AggregateRating', 'часто нахожу', 'GEO(?!/AEO)'];
 const dec = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -41,21 +41,22 @@ if (/href="\/(?:en\/|ru\/)?blog\/|<form|<iframe|<blockquote|kejsy|seo-dlya-perev
 if (/\b(?:я|моё|наше)\b[^.]{0,30}агентств/i.test(mainTxt)) e('"агентство" about the author');
 if (!/Обновлено: <time datetime="\d{4}-\d{2}-\d{2}">\d{2}\.\d{2}\.\d{4}<\/time>/.test(h)) e('visible date dd.mm.yyyy');
 const cnt = (re) => (main.match(re) || []).length;
-if (cnt(/href="\/ru\/besplatnyj-audit\/"/g) !== 3) e(`audit links: ${cnt(/href="\/ru\/besplatnyj-audit\/"/g)} (hero, audit section, CTA)`);
-if (cnt(/href="\/ru\/karty\/"/g) !== 1 || cnt(/href="\/ru\/seo-i-geo\/"/g) !== 1) e('maps / SEO и GEO/AEO once each');
-if (cnt(/class="btn btn--primary/g) !== 2) e('two buttons: hero and the closing CTA');
+if (cnt(/href="\/ru\/besplatnyj-audit\/"/g) !== 4) e(`audit links: ${cnt(/href="\/ru\/besplatnyj-audit\/"/g)} (hero, audit section, after the cards, CTA)`);
+if (cnt(/href="\/ru\/karty\/"/g) !== 2 || cnt(/href="\/ru\/seo-i-geo\/"/g) !== 1) e('maps twice (text link + the card), SEO и GEO/AEO once');
+if (cnt(/class="btn btn--primary/g) !== 3 || (main.match(/>Договориться о консультации</g) || []).length !== 2) e('CTA: audit under the intro, after the cards, in the closing block; "Договориться о консультации" twice');
 // First screen: the lead with the disclaimer, then the "no results" line, both before the button
 const heroEnd = main.indexOf('btn btn--primary');
 const hero = txt(main.slice(0, heroEnd));
 if (!hero.includes('')) e('the guarantee disclaimer is in the hero (summary block)');
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (lead !== SUM['/ru/seo-dlya-onlajn-fitnesa-i-wellness-praga/'].replace(/\u00a0/g, ' ') && lead !== SUM['/ru/seo-dlya-onlajn-fitnesa-i-wellness-praga/']) e('summary block text'); const sw = lead.split(/\s+/).length; if (sw < 6 || sw > 60 || /\d/.test(lead.replace(/24/g, '').replace(/\d[\d\s]*Kč/g, ''))) e(`summary block: ${sw} words, no numbers except 24`);
-for (const hd of SECTIONS.slice(1, 7)) if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
+for (const hd of SECTIONS.slice(1, 6)) if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">`).test(h)) e(`answer-first: ${hd}`);
 // The author's observation verbatim (14 sites, 20.10.2026) and the criterion line
-if (!mainTxt.includes('20.10.2026 я просмотрел 14 сайтов онлайн-фитнеса и wellness в Праге: у 5 нет FAQ вообще, а полноценного нет ни у одного; у 12 нет блога; у 13 адреса страниц не говорят, о чём страница; ни на одном заголовки не сформулированы как вопросы.') || !mainTxt.includes('Адрес не говорит, о чём страница, поэтому поисковик и ИИ хуже понимают её.')) e('the observation of 20.10.2026 verbatim');
+if (!mainTxt.includes('20.10.2026 я просмотрел 14 сайтов онлайн-фитнеса и wellness в Праге. У 12 из них нет блога, ни у одного нет заголовков-вопросов, а у 13 адреса страниц не описывают их содержание. Это моя наблюдательная выборка, а не исследование рынка, и она не объясняет, почему сайты занимают свои позиции.') || /Проблема и что я предлагаю|Адрес не говорит|Разобрать мой сайт|у 5 нет FAQ/.test(mainTxt)) e('the shortened observation (05.12.2026), the old list is gone');
+for (const f of ['Подробнее о консультации', 'Подробнее о SEO Start', 'Подробнее о Full SEO', 'Подробнее о картах']) if (!mainTxt.includes(f)) e('card link ' + f);
+if ((main.match(/class="card format-card"/g) || []).length !== 4 || !mainTxt.includes('Вы начинаете с бесплатного аудита технических ошибок. Формат сотрудничества выберем после него.')) e('four format cards + intro line');
 const lists = (re) => [...(main.match(re) || [, ''])[1].matchAll(/<li>/g)].length;
 if (lists(/Что вы получаете:[\s\S]*?<ul class="checks">([\s\S]*?)<\/ul>/) !== 6) e('what you get: 6');
-if (lists(/Проблема и что я предлагаю:[\s\S]*?<ul class="checks">([\s\S]*?)<\/ul>/) !== 4) e('problem → offer: 4');
 if (lists(/Что технически проверяется на сайте фитнес-проекта:[\s\S]*?<ul class="checks">([\s\S]*?)<\/ul>/) !== 6) e('audit checklist: 6');
 const rows = [...main.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
 if (rows.length !== 5 || rows[0].join('|') !== 'Входит|Не входит') e('audit table: header + 4 rows');
@@ -69,7 +70,7 @@ for (const [p, where, label] of [['2 000 Kč', cons, 'консультации']
   if (!mainTxt.includes(p)) e(`price ${p} missing on this page`);
 }
 if (!mainTxt.includes('Full SEO для фитнес-студий начинается от 15 000 Kč в месяц.') || /DPH|НДС/.test(mainTxt)) e('cooperation answer with prices, nothing about VAT');
-if (!mainTxt.includes('На 25.10.2026 ниша онлайн-фитнеса и wellness свободна.') || /\d из 3/.test(mainTxt)) e('capacity lines, no counter');
+if (!mainTxt.includes('На 05.12.2026 ниша онлайн-фитнеса и wellness свободна.') || (mainTxt.match(/На 05\.12\.2026 ниша онлайн-фитнеса и wellness свободна\./g) || []).length !== 2 || /\d из 3/.test(mainTxt)) e('capacity lines, no counter');
 // JSON-LD
 const g = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const by = (t) => g.find((n) => n['@type'] === t);

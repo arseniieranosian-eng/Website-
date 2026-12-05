@@ -980,7 +980,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     en: { name: 'SEO for online fitness and wellness in Prague', title: 'SEO for online fitness and wellness', description: 'SEO for online fitness and wellness', h1: 'SEO and GEO/AEO for online fitness and wellness in Prague' },
     ru: {
       name: 'SEO для онлайн-фитнеса и wellness',
-      title: 'SEO для онлайн-фитнеса и wellness | Eranosian',
+      title: 'SEO для онлайн-фитнеса и wellness от 15 000 Kč/мес',
       description: 'Делаю SEO и GEO/AEO для онлайн-фитнеса и wellness в Праге: FAQ, структура адресов, заголовки, блог. Старт: бесплатный аудит.',
       h1: 'SEO и GEO/AEO для онлайн-фитнеса и wellness в Праге: записи из Google и ИИ',
     },

@@ -1,6 +1,8 @@
 ---
 // Niche landing page "SEO и GEO/AEO для онлайн-фитнеса и wellness в Праге" (ru), brief of 25.10.2026 (rules A–G). Content: data/niche-fitness-ru.ts. Commercial intent only: help, the author's
 // dated observation (verbatim), for whom, audit scope table + technical checklist, maps offer, start and prices (single sources), FAQ. No quote, no case, no funnel articles yet; one video: the audit example of the pilates studio (brief of 06.11.2026).
+import FormatCards from '../components/FormatCards.astro';
+import { NICHE_PRICE } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
@@ -27,6 +29,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
+        <a class="btn btn--secondary btn--lg" href={t('consulting')}>{C.heroConsulting}</a>
       </div>
     </div>
   </section>
@@ -43,18 +46,6 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
 
   <section class="section section--grey">
     <div class="container narrow">
-      <h2>{C.seeTitle}</h2>
-      <p class="answer">{C.seeAnswer}</p>
-      <p class="muted small">{C.seeNote}</p>
-      <p>{C.seeCriterion}</p>
-      <p>{C.seeLead}</p>
-      <ul class="checks">{C.see.map((x) => <li>{x}</li>)}</ul>
-      <p><a class="link-arrow" href={t('consulting')}>{C.seeLink}</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container narrow">
       <h2>{C.forTitle}</h2>
       <p class="answer">{C.forAnswer}</p>
       <p>{C.forLang}</p>
@@ -62,7 +53,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     </div>
   </section>
 
-  <section class="section section--grey" id="besplatnyj-audit">
+  <section class="section" id="besplatnyj-audit">
     <div class="container narrow">
       <h2>{C.auditTitle}</h2>
       <p class="answer">{C.auditAnswer}</p>
@@ -88,7 +79,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--grey">
     <div class="container narrow">
       <h2>{C.mapsTitle}</h2>
       <p class="answer">{C.mapsAnswer}</p>
@@ -96,15 +87,25 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     </div>
   </section>
 
-  <section class="section section--grey">
+  <section class="section">
     <div class="container narrow">
       <h2>{C.coopTitle}</h2>
-      <p class="answer">{C.coopAnswer}</p>
-      <p>{C.coopLinks.map((l, i) => <>{i > 0 && ' · '}<a class="link-arrow" href={t(l.page)}>{l.text}</a></>)}</p>
+      <FormatCards lang="ru" monthly={NICHE_PRICE.fitness.monthly} />
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--grey" id="chto-ia-vizhu-na-saitakh-onlain-fitnesa">
+    <div class="container narrow">
+      <h2>{C.seeTitle}</h2>
+      <p class="answer">{C.seeAnswer}</p>
+      <p class="muted small">{C.seeNote}</p>
+    </div>
+  </section>
+
+  <section class="section section--grey">
     <div class="container narrow">
       <h2>{C.faqTitle}</h2>
       <div class="faq-open">{C.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
@@ -116,10 +117,12 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
       <div>
         <h2>{C.endTitle}</h2>
         <p>{C.endText}</p>
+        <p>{C.statusLine}</p>
         <p class="small">{C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
       </div>
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.endCta}</a>
+        <a class="btn btn--ghost-light btn--lg" href={t('consulting')}>{C.endConsulting}</a>
       </div>
     </div>
   </section>
