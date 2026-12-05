@@ -180,24 +180,6 @@ const C = {
     </div>
   </section>
 
-  <!-- 4. SEO + GEO/AEO -->
-  <section class="section section--ai">
-    <div class="container split">
-      <div>
-        <p class="eyebrow eyebrow--light">SEO + GEO/AEO</p>
-        <h2>{C.geoTitle}</h2>
-        <p>{C.geoText}</p>
-        <a class="btn btn--ghost-light" href={path('geo', lang)}>{C.geoLink}</a>
-      </div>
-      <div>
-        <img class="ai-band-photo" src="/images/services/seo-geo.webp" width="768" height="432" alt="" loading="lazy" decoding="async" />
-        <div class="engines" aria-hidden="true">
-          {['Google', 'Seznam', 'ChatGPT', 'Gemini', 'Perplexity', 'AI Overviews'].map((e) => <span>{e}</span>)}
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 5. Case preview -->
   <section class="section">
     <div class="container">
@@ -256,35 +238,11 @@ const C = {
     </div>
   </section>
 
-  <!-- 6. Reviews (top 3 from the shared source) -->
-  <section class="section section--grey">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>{ui.reviewsTitle}</h2><p>{C.reviewsText}</p></div>
-        <a class="link-arrow" href={path('reviews', lang)}>{ui.allReviews}</a>
-      </div>
-      <ReviewCards reviews={featuredReviews(3)} lang={lang} compact />
-    </div>
-  </section>
-
-  <!-- 7. Latest posts (automatic) -->
-  {posts.length > 0 && (
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div><h2>{C.blogTitle}</h2><p>{C.blogText}</p></div>
-          <a class="link-arrow" href={path('blog', lang)}>{ui.allPosts}</a>
-        </div>
-        <div class="grid grid-3">{posts.map((p) => <PostCard post={p} lang={lang} />)}</div>
-      </div>
-    </section>
-  )}
-
   <!-- 7b. Why clients trust me (the same block as on the Czech and English pages; data/why-trust-*.ts) -->
-  <WhyTrustCs lang={lang} tone={posts.length > 0 ? 'grey' : 'white'} />
+  <WhyTrustCs lang={lang} tone="white" />
 
   <!-- 8. FAQ -->
-  <section class={posts.length > 0 ? 'section' : 'section section--grey'}>
+  <section class="section section--grey">
     <div class="container narrow">
       <div class="section-head">
         <div><h2>{ui.faqTitle}</h2><p>{C.faqText}</p></div>

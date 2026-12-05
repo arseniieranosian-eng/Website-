@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from './fs-clean.mjs';
 import { join } from 'node:path';
 
 const BASE = 'https://seo-eranosian.com';
-const SECTIONS = ['SEO, které přivádí poptávky. Ve vyhledávačích i v AI.', 'Kam dál? Vyberte podle toho, co potřebujete', 'Jaké služby nabízím?', 'Co je GEO/AEO a proč ho dělám spolu se SEO?', 'Jaké výsledky už mají moji klienti?', 'Co jsem zjistil ve výsledcích vyhledávání a v mapách?', 'Co říkají klienti?', 'Proč mi klienti věří?', 'Časté otázky', 'Kdo za tím stojí?', 'Zjistěte, kolik zákazníků vám uniká'];
+const SECTIONS = ['SEO, které přivádí poptávky. Ve vyhledávačích i v AI.', 'Kam dál? Vyberte podle toho, co potřebujete', 'Jaké služby nabízím?', 'Jaké výsledky už mají moji klienti?', 'Proč mi klienti věří?', 'Časté otázky', 'Kdo za tím stojí?', 'Zjistěte, kolik zákazníků vám uniká'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/seo-a-geo/', '/pripadove-studie/', '/pripadove-studie/seo-prekladatelska-agentura/', '/pripadove-studie/seo-tiskarna/', '/recenze/', '/caste-dotazy/', '/o-mne/', '/kontakt/', '/ochrana-osobnich-udaju/'];
 const FORBIDDEN = ['první pozice', 'YoY', '3 roky', 'průměrný růst', '55–60', 'ChatGPT v odpovědích', 'technický stav a rychlost', '4–8 týdnů', '3–6 měsíců', 'krátký call po auditu', 'SEO agentur', 'B2B ×3'];
 
@@ -39,7 +39,7 @@ if (/agentur/i.test(mainTxtNoRv.replace(/(?:Překladatelská agentura(?:, část
 for (const l of LINKS) if (!h.includes(`href="${l}"`)) e(`missing internal link ${l}`);
 // brief of 22.11.2026: the block about the author's observations links to two articles and to the block "Výzkumy" of the blog (nothing else in the body)
 const blogLinks = [...main.matchAll(/href="(\/blog\/[^"]*)"/g)].map((m) => m[1]);
-if (blogLinks.join() !== '/blog/stomatologie-v-mapach-co-jsem-zjistil/,/blog/cnc-obrabeni-co-jsem-zjistil/,/blog/#vyzkumy') e(`blog links in the body: only the research block (${blogLinks})`);
+if (blogLinks.length) e(`no blog links in the body (the research block was removed on 05.12.2026): ${blogLinks}`);
 if (/★|AggregateRating|ratingValue/.test(h)) e('no stars / AggregateRating');
 if (/<ul class="checks">/.test(main.split('Kam dál?')[0])) e('the hero list of audit scope must be gone');
 
@@ -73,12 +73,10 @@ const startTxt = txt(readFileSync('dist/start-3-mesice/index.html', 'utf8'));
 for (const f of [FORMULAS[2], FORMULAS[3]]) if (!startTxt.includes(f)) e(`Start page: formula differs from the home page: ${f}`);
 // Reviews: none of the unconfirmed figures
 const rv = (main.match(/Co říkají klienti\?[\s\S]*?<\/section>/) || [''])[0];
-if (!/class="card review"/.test(rv)) e('reviews block expected');
-if (!/Make Up/.test(rv) || rv.indexOf('Make Up') > rv.indexOf('Unimenty') || rv.split('class="card review"').slice(1).filter((c) => /Unimenty/.test(c)).length !== 1 || (rv.match(/class="card review"/g) || []).length !== 3) e('reviews: the partner-agency review first, one Unimenty review, three in total');
 // One pull quote between the case cards and the reviews, signed with a link to /o-mne/; same text in the markup
 const Q = 'SEO není o aktivitě, ale o pořadí priorit. Nejdřív odstraníte, co Googlu brání web pochopit, pak postavíte architekturu podle byznysu a teprve potom škálujete obsah.';
 const order = (a) => mainTxt.indexOf(a);
-if (!(order('Jaké výsledky už mají moji klienti?') < order(Q) && order(Q) < order('Co říkají klienti?')) || order(Q) < order('Všechny případové studie')) e('the quote must sit after the case cards and before the reviews');
+if (!(order('Jaké výsledky už mají moji klienti?') < order(Q)) || order(Q) < order('Všechny případové studie')) e('the quote must sit after the case cards');
 if ([...main.matchAll(/<blockquote class="pullquote">/g)].length !== 1) e('exactly one pull quote expected');
 if ([...main.matchAll(/<cite><a href="\/o-mne\/">Arsenii Eranosian<\/a><span>SEO a GEO\/AEO specialista<\/span><\/cite>/g)].length !== 1) e('quote author must be signed and link to /o-mne/');
 // FAQ

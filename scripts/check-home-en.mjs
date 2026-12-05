@@ -5,7 +5,7 @@ const BASE = 'https://seo-eranosian.com';
 const H1 = 'English-speaking SEO specialist in Prague: enquiries from Google, Seznam and AI';
 const TITLE = 'SEO & GEO/AEO Specialist in Prague | Eranosian';
 const DESC = 'English-speaking SEO and GEO/AEO specialist in Prague for Google, Seznam and AI search. Start with a free technical audit.';
-const SECTIONS = [H1, 'Which service fits you?', 'Why search in Czechia needs local knowledge', 'How do SEO and GEO/AEO work together?', 'Case studies', 'What clients say', 'Frequently asked questions', 'About me', 'Find out whether your site has technical errors'];
+const SECTIONS = [H1, 'Which service fits you?', 'Why search in Czechia needs local knowledge', 'Case studies', 'Frequently asked questions', 'About me', 'Find out whether your site has technical errors'];
 const LINKS = ['/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/seo-and-geo/', '/en/case-studies/', '/en/reviews/', '/en/faq/', '/en/about/', '/en/contact/', '/en/privacy-policy/'];
 const FORBIDDEN = ['we guarantee', 'guaranteed results', 'Years in SEO', '55–60', '×8', '8×', 'ChatGPT and AI Overviews', 'free audit and a short call', '4–8 weeks', 'page one', 'SEO agency', '/blog'];
 
@@ -68,22 +68,19 @@ if (rows.length !== 6 || rows[0].join('|') !== 'Service|What it is|Best for|Time
 if (/[€$]|Kč|CZK|\bEUR\b/.test(tbl) || /(\d[\d,. ]*)\s?(Kč|CZK|EUR)/.test(mainTxt)) e('no prices on the home page');
 if (!mainTxt.includes('GEO/AEO is included in every service.')) e('hub note');
 // Answer-first
-for (const [hd, ans] of [['Which service fits you?', 'Start with a free technical audit'], ['Why search in Czechia needs local knowledge', 'Czech customers search in Google, Seznam and Mapy.com'], ['How do SEO and GEO/AEO work together?', 'SEO helps your pages rank']]) {
+for (const [hd, ans] of [['Which service fits you?', 'Start with a free technical audit'], ['Why search in Czechia needs local knowledge', 'Czech customers search in Google, Seznam and Mapy.com']]) {
   if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="(answer|lead)">${ans}`).test(h)) e(`answer-first: ${hd}`);
 }
 // GEO platforms list and link
-if (!/<ul class="checks engines">(?:<li>(?:Google|Seznam|ChatGPT|Gemini|Perplexity|AI Overviews)<\/li>){6}<\/ul>/.test(main)) e('platform list');
 // Cases: three cards, formulas, links to the EN case list
 const cases = (main.match(/<h2[^>]*>Case studies<\/h2>[\s\S]*?<\/section>/) || [''])[0];
 if ([...cases.matchAll(/<a class="card card--link case-card" href="\/en\/case-studies\/seo-(?:translation-agency-half-year|print-shop)\/"/g)].length !== 2 || !cases.includes('href="/en/case-studies/"')) e('two case cards linking to the half-year and print-shop cases (like the Czech home) and the link to /en/case-studies/');
 for (const f of ['Enquiries up 65–70 % month over month for three months in a row, B2B enquiries tripled, AI Overview visibility', 'Organic traffic +775 %, July 2024 → July 2025 (1,200 → 10,500 visits per month)']) if (!txt(cases).includes(f)) e(`case formula: ${f}`);
 // One pull quote between the cases and the reviews, signed with a link to /en/about/
 const Q = 'SEO is not about activity, it is about priorities. First remove what stops Google understanding the site, then build the architecture around the business, then scale content.';
-if (!(mainTxt.indexOf('All case studies') < mainTxt.indexOf(Q) && mainTxt.indexOf(Q) < mainTxt.indexOf('What clients say'))) e('quote between the cases and the reviews');
+if (!(mainTxt.indexOf('All case studies') < mainTxt.indexOf(Q))) e('quote after the cases');
 if ([...main.matchAll(/<blockquote class="pullquote">/g)].length !== 1 || !/<cite><a href="\/en\/about\/">Arsenii Eranosian<\/a><span>SEO and GEO\/AEO specialist<\/span><\/cite>/.test(main)) e('one signed quote');
 // Reviews from the shared source: no partner-agency review, no figures
-const rv = (main.match(/What clients say[\s\S]*?<\/section>/) || [''])[0];
-if ((rv.match(/class="card review"/g) || []).length !== 3 || !/Make Up/.test(rv) || rv.indexOf('Make Up') > rv.indexOf('Unimenty') || rv.split('class="card review"').slice(1).filter((c) => /Unimenty/.test(c)).length !== 1) e('reviews block: the partner-agency review first, one Unimenty review, three in total');
 // FAQ
 const FAQ = [['What does the free audit cover?', 'A check of technical errors: indexing, duplicate pages and other technical problems. You receive a short presentation within 24 hours, with no call and no obligation. It does not cover keywords, competitors, maps, AI visibility, speed or mobile.'], ['How soon will I see results?', 'Technical fixes can show an effect within weeks, and the first results of ongoing work usually appear in 2–3 months.'], ['What is the difference between SEO and GEO/AEO?', 'SEO helps pages rank in Google and Seznam.'], ['How does working together look?', 'It starts with a free audit'], ['Do you work with English-speaking clients and the Czech market?', 'Yes. I work in English, Czech, Russian and Ukrainian'], ['Which languages do you work in?', 'English, Czech, Russian and Ukrainian.']];
 for (const [q, a] of FAQ) if (!mainTxt.includes(q) || !mainTxt.includes(a)) e(`FAQ: ${q}`);

@@ -110,19 +110,6 @@ import QuoteAuthor from "../components/QuoteAuthor.astro";
     </div>
   </section>
 
-  <!-- SEO + GEO/AEO -->
-  <section class="section section--ai">
-    <div class="container narrow">
-      <h2>{C.geoTitle}</h2>
-      <p class="lead">{C.geoAnswer}</p>
-      <a class="btn btn--ghost-light" href={t('geo')}>{C.geoLink}</a>
-      <img class="ai-band-photo" src="/images/services/seo-geo.webp" width="768" height="432" alt="" loading="lazy" decoding="async" />
-      <div class="engines" aria-hidden="true">
-        {['Google', 'Seznam', 'ChatGPT', 'Gemini', 'Perplexity', 'AI Overviews'].map((e) => <span>{e}</span>)}
-      </div>
-    </div>
-  </section>
-
   <!-- RESULTS: four case studies, one formula each -->
   <section class="section">
     <div class="container">
@@ -150,33 +137,6 @@ import QuoteAuthor from "../components/QuoteAuthor.astro";
         <p>{C.quote}</p>
         <QuoteAuthor />
       </blockquote>
-    </div>
-  </section>
-
-  <!-- RESEARCH: the author's observations (brief of 22.11.2026): two newest cards and the link to the block "Výzkumy" of the blog -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><div><h2>{C.researchTitle}</h2><p class="answer">{C.researchAnswer}</p></div></div>
-      <div class="grid grid-2">
-        {researchCards.map((p) => (
-          <a class="card card--link post-card" href={ROUTES[p.key].cs}>
-            {p.image && <img class="post-card-img" src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} loading="lazy" decoding="async" />}
-            <time class="post-card-date" datetime={p.date}>{formatDate(new Date(p.date), 'cs')}</time>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
-            <span class="link-arrow">Číst článek</span>
-          </a>
-        ))}
-      </div>
-      <p><a class="link-arrow" href={t('blog') + '#vyzkumy'}>{C.researchMore}</a></p>
-    </div>
-  </section>
-
-  <!-- REVIEWS (shared source) -->
-  <section class="section section--grey">
-    <div class="container">
-      <div class="section-head"><h2>{C.reviewsTitle}</h2><a class="link-arrow" href={t('reviews')}>{C.reviewsMore}</a></div>
-      <ReviewCards reviews={reviews} lang={lang} compact />
     </div>
   </section>
 

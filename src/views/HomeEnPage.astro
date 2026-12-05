@@ -104,17 +104,6 @@ const m = META.home[lang];
   </section>
 
   <!-- INDUSTRIES AND CITIES (cloned from the Czech home page) -->
-  <!-- SEO + GEO/AEO -->
-  <section class="section section--ai">
-    <div class="container narrow">
-      <h2>{C.geoTitle}</h2>
-      <p class="lead">{C.geoAnswer}</p>
-      <a class="btn btn--ghost-light" href={t('geo')}>{C.geoLink}</a>
-      <img class="ai-band-photo" src="/images/services/seo-geo.webp" width="768" height="432" alt="" loading="lazy" decoding="async" />
-      <ul class="checks engines">{C.geoPlatforms.map((p) => <li>{p}</li>)}</ul>
-    </div>
-  </section>
-
   <!-- CASE STUDIES -->
   <section class="section">
     <div class="container">
@@ -142,14 +131,6 @@ const m = META.home[lang];
         <p>{C.quote}</p>
         <QuoteAuthor lang={lang} />
       </blockquote>
-    </div>
-  </section>
-
-  <!-- REVIEWS (shared source) -->
-  <section class="section section--grey">
-    <div class="container">
-      <div class="section-head"><h2>{C.reviewsTitle}</h2><a class="link-arrow" href={t('reviews')}>{C.reviewsMore}</a></div>
-      <ReviewCards reviews={reviews} lang={lang} compact />
     </div>
   </section>
 
