@@ -70,3 +70,11 @@ export const DENTAL_PRICE_WHY = walk({
   linkLead: 'Celé vysvětlení a kalkulačka:',
   linkText: 'Kolik stojí SEO pro zubní ordinaci?',
 });
+
+// 05.12.2026: the same block for the gaming clubs page (brief §4.1; the author confirms the text).
+export const GAMING_PRICE_WHY = walk({
+  title: `Proč od ${String(NICHE_PRICE.gaming.monthly).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč měsíčně?`,
+  text: 'Cena Full SEO závisí na rozsahu práce a oboru. U počítačové herny ji nejvíc určuje, kolik heren a poboček, tarifů a služeb je třeba popsat a jak je řešená rezervace. Pevné hranice neuvádím, přesný rozsah poznám až po bezplatném auditu technických chyb. Roční smlouvu uzavírám teprve po něm.',
+  linkLead: 'Celé vysvětlení a kalkulačka:',
+  linkText: 'Kolik stojí SEO pro počítačovou hernu?',
+});

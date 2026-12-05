@@ -54,6 +54,7 @@ export const PAGE_ART: Partial<Record<PageKey, Entry>> = {
   postKolikStojiRealty: article('article'),
   postKolikStojiElectronics: article('article'),
   postKolikStojiDental: article('article'),
+  postKolikStojiGaming: article('article'),
   postElectronicsObs: article('article'),
   postTiskOnline: article('article'),
   postDentalChannels: article('article'),

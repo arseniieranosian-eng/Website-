@@ -2,7 +2,7 @@
 // Niche landing page "SEO a GEO/AEO pro počítačové herny v Praze" (cs), brief of 25.10.2026. Content: data/niche-gaming-cs.ts. Own structure: page types, what I do, for whom, local presence (a link only),
 // audit scope table and technical checklist, cooperation, FAQ. No prices, no quote, no video, no observations; the block "Další články" holds the weak-SEO article (brief C3 of 07.11.2026).
 import FormatCards from '../components/FormatCards.astro';
-import { NICHE_PRICE } from '../data/niche-prices';
+import { NICHE_PRICE, GAMING_PRICE_WHY } from '../data/niche-prices';
 import Base from '../layouts/Base.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import { META } from '../i18n/meta';
@@ -80,6 +80,11 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
       <div class="btn-row">
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
       </div>
+      <div class="price-why">
+        <h3>{GAMING_PRICE_WHY.title}</h3>
+        <p>{GAMING_PRICE_WHY.text}</p>
+        <p>{GAMING_PRICE_WHY.linkLead}{' '}<a href={t('postKolikStojiGaming')}>{GAMING_PRICE_WHY.linkText}</a></p>
+      </div>
     </div>
   </section>
 
@@ -102,8 +107,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
   <section class="section">
     <div class="container narrow">
       <h2>Další články</h2>
-      <RelatedPosts lang={lang} keys={['postWeakSeoGaming', 'postWebSocialGaming']} more="Číst článek" />
-      <p><a href={t('blog') + '#gaming'}>Všechny články pro počítačové herny</a></p>
+      <RelatedPosts lang={lang} keys={['postKolikStojiGaming', 'postWeakSeoGaming', 'postWebSocialGaming']} more="Číst článek" />
     </div>
   </section>
 

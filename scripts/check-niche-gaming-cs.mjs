@@ -39,12 +39,12 @@ if (JSON.stringify(hs) !== JSON.stringify(SECTIONS)) e(`section order: ${JSON.st
 for (const f of FORBIDDEN) if (mainTxt.includes(f)) e(`forbidden text: ${f}`);
 // Gambling ambiguity: every "herna" form must follow "počítačov…" (or be inside "herní"/"počítačov…" compounds); never a bare "herna"
 // Brief of 08.11.2026: the observation block quotes the query „počítačová herna praha“ and says "Názvy heren a katalogů neuvádím" (verbatim from the brief).
-const hernaTxt = mainTxt.replace('Názvy heren a katalogů neuvádím', '').replace('prošel 11 webů heren v Praze', ''); // the 05.12.2026 wording of the observation (the author's draft)
+const hernaTxt = mainTxt.replace('Názvy heren a katalogů neuvádím', '').replace('prošel 11 webů heren v Praze', '').replace('kolik heren a poboček', ''); // the 05.12.2026 wording of the observation (the author's draft)
 for (const m of hernaTxt.matchAll(/(\S+)\s+(hern[aeuy]\b|hernou|hernách|heren\b)/gi)) if (!/^[(„“"]*počítačov/i.test(m[1]) && !/^(a|i)$/i.test(m[1])) e(`bare "herna": "${m[0]}"`);
 for (const m of mainTxt.matchAll(/(^|[.?!:;]\s)(Herna|Herny|Hernu)\b/g)) e(`bare "herna" at the start of a sentence: ${m[0]}`);
 if (/\b(herna|herny|hernu)\b/i.test(h1s[0] + ' ' + title + ' ' + desc) && !/počítačov/i.test(h1s[0])) e('bare "herna" in H1 / title / description');
 for (const l of LINKS) if (!h.includes(`href="${l}"`)) e(`missing internal link ${l}`);
-if (/href="\/(?:en\/|ru\/)?blog\/(?!\#gaming"|slabe-seo-konkurence-pocitacove-herny\/|web-nebo-socialni-site-pocitacova-herna\/)|<form|<video|<iframe|\/seo-pro-prekladatelske|\/seo-pro-realitni|\/seo-pro-ucetni|\/seo-pro-tiskarny|\/seo-pro-strojirenske/.test(main)) e('no blog links, no form / video / iframe, no links to the other niche landing pages');
+if (/href="\/(?:en\/|ru\/)?blog\/(?!kolik-stoji-seo-pro-pocitacovou-hernu\/|slabe-seo-konkurence-pocitacove-herny\/|web-nebo-socialni-site-pocitacova-herna\/)|<form|<video|<iframe|\/seo-pro-prekladatelske|\/seo-pro-realitni|\/seo-pro-ucetni|\/seo-pro-tiskarny|\/seo-pro-strojirenske/.test(main)) e('no blog links, no form / video / iframe, no links to the other niche landing pages');
 if (/\b(jsem|moje|naše|moji|my jsme)\b[^.]{0,30}\bagentur/i.test(mainTxt)) e('"agentura" about the author');
 if (/GEO(?!\/AEO)/.test(mainTxt)) e('"GEO" only together with AEO');
 if (!/Aktualizováno: <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2}\. \d{1,2}\. \d{4}<\/time>/.test(h)) e('visible date');
@@ -92,7 +92,9 @@ console.log(`✓ check-niche-gaming-cs: ok (${mainTxt.split(/\s+/).length} words
   if (/osm mělo|strukturovaná data jsem|Domněnkou|Mým cílem je/.test(t2)) bad.push('old observation text');
   if (!t2.includes('Zdroj: Google Search Central, Systémy řazení') || !t2.includes('Last updated 2025-12-10')) bad.push('Google source line');
   if (!/Celé pozorování: <a href="\/blog\/slabe-seo-konkurence-pocitacove-herny\/">Proč jsou ve vyhledávání vpředu i počítačové herny se slabým SEO\?<\/a>/.test(main)) bad.push('link to the study');
-  if (!/<a href="\/blog\/#gaming">Všechny články pro počítačové herny<\/a>/.test(main)) bad.push('group link');
+  if (/Všechny články pro počítačové herny/.test(main)) bad.push('group link removed by the brief of 05.12.2026 (the three cards are the whole group)');
+  if (!/<h3>Proč od 15 000 Kč měsíčně\?<\/h3>/.test(main.replace(/\u00a0|&nbsp;/g, ' ')) || !/Celé vysvětlení a kalkulačka: <a href="\/blog\/kolik-stoji-seo-pro-pocitacovou-hernu\/">Kolik stojí SEO pro počítačovou hernu\?<\/a>/.test(main)) bad.push('price block + link to the price article');
+  { const gc = [...((main.match(/related-posts[\s\S]*?<\/section>/) || [''])[0]).matchAll(/href="(\/blog\/[^"#]+\/)"/g)].map((m) => m[1]); if (JSON.stringify(gc) !== JSON.stringify(['/blog/kolik-stoji-seo-pro-pocitacovou-hernu/', '/blog/slabe-seo-konkurence-pocitacove-herny/', '/blog/web-nebo-socialni-site-pocitacova-herna/'])) bad.push('cards: ' + gc); }
   if (!/<h2[^>]*>Pro koho je to\?<\/h2>/.test(main)) bad.push('Pro koho je to?');
   const rawH = (await import('node:fs')).readFileSync('dist/seo-pro-pocitacove-herny-praha/index.html', 'utf8');
   const tocIds = [...rawH.matchAll(/<li><a href="#([^"]+)">/g)].map((m) => m[1]);
