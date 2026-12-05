@@ -32,7 +32,7 @@ for (const g of leafGroups) {
   p.children!.push(g);
 }
 const leavesOf = (g: MenuGroup) => g.children ? g.children.flatMap(leavesOf) : g.items!;
-const showNiches = false; // 05.12.2026: the "SEO pro / для / for" niche menu is hidden in every language (the home page no longer links to the niche pages); set to nicheGroups.length > 0 to bring it back
+const showNiches = nicheGroups.length > 0; // back in the header on 05.12.2026 (it was hidden for a few hours; the footer drop-down stays too)
 const nichesLabel = lang === 'ru' || lang === 'uk' ? 'SEO для' : lang === 'en' ? 'SEO for' : 'SEO pro';
 const inNiches = nicheGroups.some((g) => leavesOf(g).some((i) => i.page === pageKey));
 const inServices = (SERVICE_MENU as readonly PageKey[]).includes(pageKey as PageKey);
