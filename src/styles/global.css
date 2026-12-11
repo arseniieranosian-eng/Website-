@@ -255,7 +255,7 @@ ul, ol { padding-left: 1.2em; }
 .steps li { counter-increment: s; display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); }
 .steps li::before { content: counter(s, decimal-leading-zero); font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) { .steps--row { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); } .steps--row li { flex-direction: column; align-items: flex-start; } }
-.contact-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; font-size: 1.05rem; }
+.contact-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
 
 /* Reviews */
 .review { margin: 0; display: flex; flex-direction: column; }
@@ -312,11 +312,10 @@ tbody tr:last-child > * { border-bottom: 0; }
 /* Article */
 .post-head { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .post-head h1 { font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.8rem); }
-.prose { font-size: 1rem; }
-.prose h2 { font-size: 1.5rem; margin-top: 1.8em; }
+.prose h2 { margin-top: 1.8em; }
 .prose li { margin-bottom: 0.5em; }
 .post-card time { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
-.two-in-one .card h2 { font-size: 2rem; }
+.two-in-one .card h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.6rem); }
 
 /* Footer */
 .site-footer { background: var(--black); color: #c9cdd6; padding: 56px 0 24px; font-size: 0.93rem; }
@@ -427,7 +426,7 @@ table.compare { min-width: 0; }
 .case-steps { list-style: none; margin: 0; padding: 0; counter-reset: cs; display: grid; gap: 20px; }
 .case-steps li { counter-increment: cs; position: relative; padding-left: 52px; }
 .case-steps li::before { content: counter(cs); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; }
-.case-steps h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.case-steps h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .case-steps p { margin: 0; }
 .pullquote { margin: 0; padding: 8px 0 8px 24px; border-left: 4px solid var(--blue); }
 .pullquote p { margin: 0 0 12px; font-size: 1.35rem; line-height: 1.45; font-weight: 600; }
@@ -636,15 +635,15 @@ h2[id], .blog-group[id] { scroll-margin-top: 96px; }
 .small.muted { margin-top: 1.1rem; }
 .container + .container > .small.muted:first-child { margin-top: 18px; }
 /* Four-column comparison tables (articles): tighter cells, the first column wraps */
-table.compare--4 th, table.compare--4 td { padding: 12px 12px; font-size: 0.9rem; }
+table.compare--4 th, table.compare--4 td { padding: 12px 12px; }
 table.compare--4 th[scope='row'] { white-space: normal; width: 22%; }
 
 /* "SEO + GEO/AEO" band on the home pages: an AI-flavoured dark background (neural-network nodes on an indigo gradient), calm laconic text */
 .section--ai { position: relative; overflow: hidden; background: linear-gradient(90deg, rgb(8 10 32 / 88%) 0%, rgb(8 10 32 / 70%) 38%, rgb(8 10 32 / 0%) 72%), #0a0e2a url('/images/ai-bg.svg') center / cover no-repeat; color: #fff; padding: 72px 0; }
 @media (min-width: 768px) { .section--ai { padding: 104px 0; } }
 .ai-band-photo { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin: 28px 0 16px; box-shadow: 0 10px 34px rgb(0 0 0 / 35%); }
-.section--ai h2 { color: #fff; font-size: clamp(1.6rem, 3.2vw, 2.3rem); letter-spacing: -0.02em; margin-bottom: 0.5em; max-width: 22ch; }
-.section--ai p, .section--ai .lead { color: #c3cbe6; max-width: 52ch; font-size: 1.05rem; line-height: 1.65; }
+.section--ai h2 { color: #fff; letter-spacing: -0.02em; margin-bottom: 0.5em; max-width: 22ch; }
+.section--ai p, .section--ai .lead { color: #c3cbe6; max-width: 52ch; line-height: 1.65; }
 .section--ai .eyebrow--light { color: #9db4ff; letter-spacing: 0.14em; }
 .section--ai .btn--ghost-light { margin-top: 8px; border-color: rgb(157 180 255 / 45%); background: rgb(157 180 255 / 8%); backdrop-filter: blur(4px); }
 .section--ai .engines { gap: 10px; margin-top: 28px; }
