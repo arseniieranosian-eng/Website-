@@ -27,6 +27,8 @@ export const AUDIT_EXAMPLES: {
   name: string; description: string; uploadDate: string; duration: string; landing?: 'nicheMachinery';
   // `wide`: a 16:9 video (a normal YouTube video, link youtu.be/<id>) instead of a vertical Short; `inLanguage` of the presentation (default en).
   wide?: { width: number; height: number; note: string }; inLanguage?: string;
+  // `file`: a video hosted on this site (public/media), played by the browser player instead of the YouTube facade; no VideoObject.
+  file?: { src: string; poster: string; width: number; height: number; note: string };
 }[] = [
   {
     id: 'machinery-software',
@@ -54,6 +56,19 @@ export const AUDIT_EXAMPLES: {
     duration: 'PT26S',
     wide: { width: 1280, height: 591, note: 'Ukázka prezentace bezplatného SEO auditu pro web studia pilates (26 sekund, bez zvuku)' },
     inLanguage: 'ru',
+  },
+  {
+    id: 'eshop-natural',
+    niche: 'E-shop s přírodními produkty',
+    youtube: '',
+    poster: '/media/audit-example-eshop-cs-poster.jpg',
+    presentationLang: 'čeština (se zvukem)',
+    text: 'Ukázka technického auditu e-shopu před přechodem na českou doménu. Prezentace shrnuje výsledek crawlu přibližně 490 adres: kritických chyb je málo (chyby 404 u produktů a obrázky bez alt textu), dále varování a příležitosti, například title a description nebo nadpisy H1 a H2 vytvořené šablonou. Na konci je plán prací seřazený podle priority. Název obchodu ve videu není vidět.',
+    name: 'Ukázka prezentace technického auditu e-shopu',
+    description: 'Ukázka prezentace technického auditu e-shopu: přehled chyb, chyby 404, indexace, title a description, nadpisy, obrázky, bezpečnostní hlavičky a plán prací podle priority.',
+    uploadDate: '2026-12-12',
+    duration: 'PT43S',
+    file: { src: '/media/audit-example-eshop-cs.mp4', poster: '/media/audit-example-eshop-cs-poster.jpg', width: 1280, height: 686, note: 'Ukázka prezentace technického auditu e-shopu (43 sekund, se zvukem)' },
   },
 ];
 
