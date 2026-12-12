@@ -12,7 +12,7 @@ import { pageProps } from '../lib/page';
 import { lastModified } from '../lib/lastmod';
 import { auditSchemas } from '../lib/schema-audit-ru';
 import { AUDIT_UK as C, AUDIT_EXAMPLES_UK as AUDIT_EXAMPLES_RU, AUDIT_VIDEO as V } from '../data/audit-uk';
-import { REVIEWS } from '../data/reviews';
+import { auditReviews } from '../data/reviews';
 import { serviceByKey } from '../data/services';
 
 const lang = C.lang;
@@ -25,9 +25,7 @@ const modText = `${String(d).padStart(2, '0')}.${String(mo).padStart(2, '0')}.${
 
 // 1-2 fresh reviews from the shared source. The consultation review is about a different service and format
 // ("1,5 часа"), so it is not used here; Russian originals first, then the newest.
-const reviews = REVIEWS.filter((r) => !r.sample && !r.services.includes('consulting'))
-  .sort((a, b) => Number(b.origin === 'ru') - Number(a.origin === 'ru') || (b.date ?? '').localeCompare(a.date ?? ''))
-  .slice(0, 2);
+const reviews = auditReviews();
 const t = (k: Parameters<typeof path>[0]) => path(k, lang);
 const name = (k: keyof typeof META) => META[k][lang].name;
 const others = [

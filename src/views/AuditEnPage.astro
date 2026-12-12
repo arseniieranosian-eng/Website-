@@ -12,7 +12,7 @@ import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
 import { t as ui } from '../i18n/ui';
 import { AUDIT_EN as C, AUDIT_EN_UPDATED as MOD } from '../data/audit-en';
-import { featuredReviews } from '../data/reviews';
+import { auditReviews } from '../data/reviews';
 import { serviceByKey } from '../data/services';
 
 const lang = C.lang;
@@ -155,7 +155,7 @@ const U = ui(lang);
   <section class="section">
     <div class="container">
       <div class="section-head"><h2>{C.proofTitle}</h2><a class="link-arrow" href={t('reviews')}>{U.allReviews}</a></div>
-      <ReviewCards reviews={featuredReviews(3)} lang={lang} compact />
+      <ReviewCards reviews={auditReviews()} lang={lang} compact />
     </div>
   </section>
   <section class="section">

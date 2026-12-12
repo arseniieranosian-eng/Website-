@@ -8,6 +8,7 @@ type Entry = { kinds: string[]; langs?: Lang[] };
 const article = (n: string): Entry => ({ kinds: [n] });
 export const PAGE_ART: Partial<Record<PageKey, Entry>> = {
   // faq: no illustrations (the author's exception to the two-illustration rule, 02.11.2026)
+  audit: { kinds: ['audit'], langs: ['ru', 'uk'] }, // 12.12.2026: the audit reviews have no logo any more, so one picture is added
   contact: { kinds: ['contact', 'audit'] },
   thanks: { kinds: ['thanks', 'audit'] },
   thanksAudit: { kinds: ['thanks', 'audit'] },

@@ -126,6 +126,25 @@ export const REVIEWS: Review[] = [
     services: [],
     sample: false,
   },
+  {
+    id: 'google-audit',
+    origin: 'en',
+    source: 'Google Maps',
+    role: {
+      cs: 'klientka bezplatného auditu webu',
+      en: 'client of the free website audit',
+      ru: 'клиентка бесплатного аудита сайта',
+      uk: 'клієнтка безкоштовного аудиту сайту',
+    },
+    text: {
+      cs: 'Požádala jsem o audit svého webu a on byl mimořádně důkladný a pomohl mi opravit spoustu věcí, které jsem sama neviděla.',
+      en: 'I asked for an audit of my site, and he was exceptionally detailed, and he helped me fix a lot of things that I couldn\'t see.',
+      ru: 'Я попросила провести аудит моего сайта, и он был исключительно подробным и помог мне исправить много вещей, которых я сама не видела.',
+      uk: 'Я попросила провести аудит мого сайту, і він був надзвичайно докладним та допоміг мені виправити багато речей, яких я сама не бачила.',
+    },
+    services: [],
+    sample: false,
+  },
 ];
 
 const byDate = (a: Review, b: Review) => (b.date ?? '').localeCompare(a.date ?? '');
@@ -139,6 +158,9 @@ export const reviewsForService = (key: ServiceKey, limit = 2) =>
   REVIEWS.filter((r) => r.services.includes(key))
     .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99) || byDate(a, b))
     .slice(0, limit);
+
+// Reviews about the free audit itself (audit pages show only these).
+export const auditReviews = () => ['google-audit', 'machinery-software-audit'].map((id) => REVIEWS.find((r) => r.id === id)!);
 
 export const reviewsForCase = (key: 'caseKb') => REVIEWS.filter((r) => r.caseKey === key);
 
