@@ -13,6 +13,7 @@ import RelatedPosts from './RelatedPosts.astro';
 import ExpertNote from './ExpertNote.astro';
 import ServiceCards from './ServiceCards.astro';
 import FormatCards from './FormatCards.astro';
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import DoArt from './DoArt.astro';
 import { nicheTranslationSchemas } from '../lib/schema-niche-translation';
 
@@ -231,7 +232,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
     <section class="section section--grey">
       <div class="container narrow">
         <h2>{C.priceTitle}</h2>
-        {lang === 'cs' ? <FormatCards lang="cs" monthly={C.fullSeoMonthly} /> : <p class="answer">{C.priceAnswer}</p>}
+        {lang === 'cs' ? <FormatCards lang="cs" monthly={C.fullSeoMonthly} /> : <><p class="answer">{C.priceAnswer}</p><p class="muted small">{PRICE_DISCLAIMER[lang]}</p></>}
         {lang === 'cs' && C.priceWhy && (
           <div class="price-why">
             <h3>{C.priceWhy.title}</h3>

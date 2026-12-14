@@ -26,7 +26,7 @@ export const FULLSEO_UK = {
   // The euro estimate appears only in visible text (JSON-LD has CZK only).
   priceNiche: `Full SEO починається від ${fmtKc(FULLSEO_MONTHLY)} на місяць. Ціна для вашої ніші вказана на сторінці ніші.`,
   priceAnswer: `SEO-просування на рік коштує ${from} (≈ €600). Точна ціна залежить від обсягу робіт і ніші. Уточніть ціну в заявці, я запропоную найкращу вартість під ваш бюджет.`,
-  priceNote: 'Сума в євро орієнтовна, за курсом на дату публікації; основна ціна в кронах.',
+  priceNote: 'Зазначені ціни орієнтовні. Точну вартість визначаю індивідуально, виходячи з обсягу проекту. Сума в євро орієнтовна, за курсом на дату публікації; основна ціна в кронах.',
   // JSON-LD Offer.description: this sentence is also the answer of the first FAQ item.
   priceTerms: `${From}, точна ціна залежить від обсягу робіт і ніші`,
 

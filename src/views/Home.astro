@@ -5,6 +5,7 @@ import CzechNote from '../components/CzechNote.astro';
 import LogoStrip from '../components/LogoStrip.astro';
 import LeadForm from '../components/LeadForm.astro';
 import ServiceCards from '../components/ServiceCards.astro';
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import CaseTeaser from '../components/CaseTeaser.astro';
 import CaseArt from '../components/CaseArt.astro';
 import { TYPO_FORMULA, TYPO_FORMULA_UK } from '../data/case-summary';
@@ -177,6 +178,7 @@ const C = {
         <div><h2>{C.servicesTitle}</h2><p>{C.servicesText}</p></div>
       </div>
       <ServiceCards lang={lang} withAudit />
+      <p class="muted small">{PRICE_DISCLAIMER[lang]}</p>
     </div>
   </section>
 

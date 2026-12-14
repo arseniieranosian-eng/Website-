@@ -2,6 +2,7 @@
 // /en/3-month-start/ (brief of 28.11.2026, v2): structure and content follow /start-3-mesice/ (StartCsPage.astro); content: data/start-en.ts. English only (ru / uk / cs keep their own views).
 // JSON-LD: the layout graph + Service (no Offer / price) + FAQPage (6, 1:1). Body links go to English pages only.
 import { servicePhoto } from '../lib/service-photos';
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import CzechNote from '../components/CzechNote.astro';
@@ -62,6 +63,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
       <h2>{C.priceTitle}</h2>
       <p class="answer">{C.priceAnswer}</p>
       <p class="small muted">{C.priceNote}</p>
+      <p class="small muted">{PRICE_DISCLAIMER.en}</p>
     </div>
   </section>
 

@@ -25,7 +25,7 @@ export const CONSULTING_EN = {
 
   priceTitle: 'How much does an SEO consultation cost?',
   priceAnswer: `An SEO consultation costs ${fmtCzk(PRICES.questions)} (approx. €80) per hour, or ${fmtCzk(PRICES.audit)} (approx. €120) with a website audit and a consultation without a time limit. In the audit variant I prepare the audit and the presentation within 2 business days of receiving your website, and then we go through it together. The consultation takes place online or in person in Prague.`,
-  priceNote: 'The main price is in Czech koruna; the euro amounts are only an estimate.',
+  priceNote: 'All prices are indicative. The exact cost is determined individually based on the scope of the project. The main price is in Czech koruna; the euro amounts are only an estimate.',
   offers: [
     {
       id: 'questions' as const,

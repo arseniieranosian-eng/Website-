@@ -40,7 +40,7 @@ export const MAPS_CS = {
     },
   ],
   ratesNote: 'Platba se počítá za výsledky získané po dobu trvání smlouvy. Výsledek potvrzuje export statistik z administrace Firmy.cz a z Google Business Profile. Balíček Full je výhodnější než sjednávat vše zvlášť. Máte víc poboček? Každý profil se počítá zvlášť. Cena se vždy počítá za 1 profil.',
-  priceNote: 'Pokud potřebujete i web, mapy jsou už součástí balíčků Start na 3 měsíce a Full SEO.',
+  priceNote: 'Uvedené ceny jsou orientační. Přesnou cenu stanovím individuálně podle rozsahu projektu. Pokud potřebujete i web, mapy jsou už součástí balíčků Start na 3 měsíce a Full SEO.',
   priceImagesTitle: 'Ceník v přehledu',
   priceImages: [
     { src: '/images/maps/price-slide-1.webp', alt: 'Ceník propagace v mapách: hovory 1 000 Kč za 10, trasy 1 000 Kč za 20, prokliky na web 500 Kč za 10, vždy za 1 profil' },

@@ -26,7 +26,7 @@ export const MAPS_UK = {
 
   priceTitle: 'Скільки коштує просування в Google Maps і Mapy.com?',
   priceAnswer: `Просування в картах оплачується за результат: ви платите за реальні дзвінки, маршрути та переходи на сайт із карт. Мінімальний строк роботи ${term}.`,
-  priceNote: 'Якщо вам потрібен ще й сайт, карти вже входять у пакети «Старт на 3 місяці» і «Full SEO».',
+  priceNote: 'Зазначені ціни орієнтовні. Точну вартість визначаю індивідуально, виходячи з обсягу проекту. Якщо вам потрібен ще й сайт, карти вже входять у пакети «Старт на 3 місяці» і «Full SEO».',
   // Rates: shown as a list and emitted as priceSpecification (name = the visible label, price = the visible amount).
   rates: [
     ...UK_RATES.map((r) => ({ label: `${r.name}:`, text: `${r.unit}, 1 профіль`, price: r.price, spec: `${r.name}: ${r.unit}, 1 профіль` })),

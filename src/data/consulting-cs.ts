@@ -22,6 +22,7 @@ export const CONSULTING_CS = {
 
   priceTitle: 'Kolik stojí SEO konzultace?',
   priceAnswer: `SEO konzultace stojí ${fmtKc(PRICES.questions)} za hodinu, nebo ${fmtKc(PRICES.audit)} s auditem webu a konzultací bez časového omezení. U varianty s auditem připravím audit a prezentaci do 2 pracovních dnů od zaslání webu a pak je společně probereme. Konzultace probíhá online nebo osobně v Praze.`,
+  priceNote: 'Uvedené ceny jsou orientační. Přesnou cenu stanovím individuálně podle rozsahu projektu.',
   offers: [
     {
       id: 'questions' as const,

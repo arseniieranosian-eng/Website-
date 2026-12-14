@@ -2,6 +2,7 @@
 // Blog article "Kolik stojí SEO pro počítačovou hernu" (cs), brief of 03.12.2026. Content: data/post-kolik-stoji-gaming-cs.ts.
 // About the PRICE, not the result. Body links: the three service pages (source line, K4), the audit (closing CTA), /o-mne/ (byline), /kontakt/ (K7) and ONE link each to the Praha / Brno niche pages in H2-1;
 // the articles are linked only through the cards at the end (rule F). The calculator is a small inline script: it calls no network, stores nothing (no localStorage, no cookie) and sends nothing to analytics.
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import Base from '../layouts/Base.astro';
 import QuoteCaption from '../components/QuoteCaption.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
@@ -36,6 +37,7 @@ const minutes = Math.max(3, Math.ceil(words / 200));
     <div class="container narrow">
       <h2>{C.priceTitle}</h2>
       <p class="answer">{C.priceAnswer}</p>
+      <p class="muted small">{PRICE_DISCLAIMER.cs}</p>
       <p class="small muted">{C.sourceLabel} {C.source.before} <a href={t('consulting')}>{C.source.consulting}</a>{C.source.mid1} <a href={t('start')}>{C.source.start}</a> {C.source.mid2} <a href={t('fullSeo')}>{C.source.full}</a> {C.source.after}</p>
       <p>{C.landingLead} <a href={t('nicheGaming')}>{C.landingLink}</a>.</p>
     </div>

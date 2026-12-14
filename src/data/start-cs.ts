@@ -26,6 +26,7 @@ export const START_CS = {
 
   priceTitle: 'Kolik stojí SEO start na 3 měsíce?',
   priceAnswer: `SEO start na 3 měsíce stojí ${price}. Platba: ${fmtKc(PAY1)} na začátku a ${fmtKc(PAY2)} po dohodě. V ceně je práce na webu i na mapách Google, Mapy.com a Firmy.cz, týdenní reporty a call podle zájmu.`,
+  priceNote: 'Uvedené ceny jsou orientační. Přesnou cenu stanovím individuálně podle rozsahu projektu.',
   // JSON-LD Offer.description: the first FAQ answer without its final period.
   offerTerms: `${price}, ${payment}`,
 

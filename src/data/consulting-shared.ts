@@ -85,3 +85,10 @@ export interface ConsultingContent {
     videoLanguage?: string;
   };
 }
+
+export const PRICE_DISCLAIMER = {
+  cs: 'Uvedené ceny jsou orientační. Přesnou cenu stanovím individuálně podle rozsahu projektu.',
+  ru: 'Указанные цены ориентировочные. Точную стоимость определяю индивидуально, исходя из объёма проекта.',
+  en: 'All prices are indicative. The exact cost is determined individually based on the scope of the project.',
+  uk: 'Зазначені ціни орієнтовні. Точну вартість визначаю індивідуально, виходячи з обсягу проекту.',
+} as const;

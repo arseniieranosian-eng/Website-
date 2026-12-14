@@ -2,6 +2,7 @@
 // Blog article "Сколько стоит SEO для онлайн-фитнеса и wellness" (ru only, no hreflang pairs), brief of 05.12.2026. Content: data/post-skolko-stoit-fitness-ru.ts.
 // About the PRICE, not the result. Body links: the three service pages (source line, K4), the audit (closing CTA), the about page (byline), the contact page (K7) and ONE link to the niche page in H2-1;
 // no article cards (the niche has no other article: like the other ru articles there is no related block). The calculator is a small inline script: no network, nothing stored, nothing sent to analytics.
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import Base from '../layouts/Base.astro';
 import QuoteCaption from '../components/QuoteCaption.astro';
 import { META } from '../i18n/meta';
@@ -35,6 +36,7 @@ const minutes = Math.max(3, Math.ceil(words / 200));
     <div class="container narrow">
       <h2>{C.priceTitle}</h2>
       <p class="answer">{C.priceAnswer}</p>
+      <p class="muted small">{PRICE_DISCLAIMER.ru}</p>
       <p class="small muted">{C.sourceLabel} {C.source.before} <a href={t('consulting')}>{C.source.consulting}</a>{C.source.mid1} <a href={t('start')}>{C.source.start}</a> {C.source.mid2} <a href={t('fullSeo')}>{C.source.full}</a> {C.source.after}</p>
       <p>{C.landingLead} <a href={t('nicheFitness')}>{C.landingLink}</a>.</p>
     </div>
