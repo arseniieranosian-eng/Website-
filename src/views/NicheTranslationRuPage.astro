@@ -1,6 +1,7 @@
 ---
 // Russian niche landing page "SEO для переводческих агентств в Праге" (ru), brief of 24.10.2026: localisation of the Czech Praha page (hreflang pair cs ↔ ru from ONLY_LANGS).
 // Content: data/niche-translation-ru.ts. Own section order of the brief; no prices, no quote, no video, no agency names.
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import Base from '../layouts/Base.astro';
 import DoArt from '../components/DoArt.astro';
 import { priceLineRu } from '../data/niche-prices';
@@ -28,6 +29,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
       </div>
       <p class="muted small hero-price">{priceLineRu('translation')}</p>
+      <p class="muted small hero-price">{PRICE_DISCLAIMER.ru}</p>
     </div>
   </section>
 
@@ -86,6 +88,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
 
       <h3>{C.priceTitle}</h3>
       <p class="answer">{C.priceAnswer}</p>
+      <p class="muted small">{PRICE_DISCLAIMER.ru}</p>
 
       <h3>{C.formatsTitle}</h3>
       <p class="answer">{C.formatsAnswer}</p>

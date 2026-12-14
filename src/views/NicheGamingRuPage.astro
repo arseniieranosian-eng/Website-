@@ -1,6 +1,7 @@
 ---
 // Niche landing page "SEO и GEO/AEO для компьютерных клубов в Праге" (ru), brief of 25.10.2026. Content: data/niche-gaming-ru.ts. Localisation of the Czech page (hreflang pair). Own structure: page types, what I do, for whom, local presence (a link only),
 // audit scope table and technical checklist, cooperation, FAQ. No prices, no quote, no video, no observations, no funnel articles yet.
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import Base from '../layouts/Base.astro';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
@@ -74,6 +75,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     <div class="container narrow">
       <h2>{C.priceTitle}</h2>
       <p class="answer">{C.priceAnswer}</p>
+      <p class="muted small">{PRICE_DISCLAIMER.ru}</p>
     </div>
   </section>
 

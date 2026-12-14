@@ -1,6 +1,7 @@
 ---
 // Niche landing page "SEO и GEO/AEO для магазинов электроники в Праге" (ru), brief of 25.10.2026 (rules A–G). Content: data/niche-electronics-ru.ts. Commercial intent only: help, the author's
 // dated observation (verbatim), for whom, audit scope table + technical checklist, maps offer, start and prices (single sources), FAQ. No quote, no case, no video, no funnel articles yet.
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import Base from '../layouts/Base.astro';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
@@ -88,6 +89,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
     <div class="container narrow">
       <h2>{C.coopTitle}</h2>
       <p class="answer">{C.coopAnswer}</p>
+      <p class="muted small">{PRICE_DISCLAIMER.ru}</p>
       <p>{C.coopLinks.map((l, i) => <>{i > 0 && ' · '}<a class="link-arrow" href={t(l.page)}>{l.text}</a></>)}</p>
     </div>
   </section>

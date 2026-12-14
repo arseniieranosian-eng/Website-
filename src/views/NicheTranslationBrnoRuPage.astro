@@ -1,6 +1,7 @@
 ---
 // Russian niche landing page "SEO для переводческих агентств в Брно" (ru), brief of 1.11.2026: the pair of the Czech Brno page (hreflang cs ↔ ru from ONLY_LANGS). Content: data/niche-translation-brno-ru.ts.
 // Own order of the brief: search check, what I do (+ quote), the review video, practice, cooperation, audit, formats with prices, reviews, FAQ, CTA. No form, no VideoObject, no Quotation / HowTo markup.
+import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import Base from '../layouts/Base.astro';
 import DoArt from '../components/DoArt.astro';
 import ServiceArt from '../components/ServiceArt.astro';
@@ -32,6 +33,7 @@ const cite = new URL(t('nicheBrno'), site).href;
         <a class="btn btn--primary btn--lg" href={t('audit')}>{C.heroAudit}</a>
       </div>
       <p class="muted small hero-price">{priceLineRu('translation')}</p>
+      <p class="muted small hero-price">{PRICE_DISCLAIMER.ru}</p>
     </div>
   </section>
 
