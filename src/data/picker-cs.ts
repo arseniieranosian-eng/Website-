@@ -2,7 +2,7 @@
 import { PRICES, fmtKc } from './consulting-shared';
 import { START_PRICE } from './start-shared';
 import { FULLSEO_MONTHLY } from './fullseo-shared';
-import { MAPS_FULL_MONTHLY } from './maps-shared';
+import { MAPS_FULL_MONTHLY, MAPS_MIN_MONTHS } from './maps-shared';
 
 const kc = (n: number) => fmtKc(n).replace(/ /g, ' ');
 
@@ -10,7 +10,7 @@ export type PickerResult = 'audit' | 'consulting' | 'start' | 'fullSeo' | 'maps'
 
 export const PICKER_CS = {
   title: 'Nevíte, kde začít?',
-  intro: 'Odpovězte na 2–3 otázky a doporučíme službu, která odpovídá vaší situaci.',
+  intro: 'Odpovězte na 2–3 otázky a ukážeme službu, která odpovídá vaší situaci.',
   noscript: 'Pro výběr služby vypněte blokování skriptů nebo se podívejte na přehled služeb níže.',
   pathLabel: 'Potřebujete:',
   restart: 'Začít znovu',
@@ -37,6 +37,6 @@ export const PICKER_CS = {
     consulting: { title: 'Konzultace', text: 'Online nebo osobně v Praze. Projdeme stav webu, priority a plán na 12 měsíců.', price: `od ${kc(PRICES.questions)} / hodina`, cta: 'Domluvit konzultaci' },
     start: { title: 'SEO Start na 3 měsíce', text: 'Audit, opravy, klíčová slova, optimalizace hlavních stránek a profily na mapách — vše za 3 měsíce.', price: kc(START_PRICE), cta: 'Více o SEO Startu' },
     fullSeo: { title: 'Full SEO na rok', text: 'Kompletní SEO, GEO/AEO, obsah, linkbuilding a mapy. Týdenní reporty, písemná smlouva na 12 měsíců.', price: `od ${kc(FULLSEO_MONTHLY)} / měsíc`, cta: 'Více o Full SEO' },
-    maps: { title: 'Lokální SEO — Mapy', text: 'Google Business Profile, Mapy.com a Firmy.cz — nastavení, optimalizace a práce s recenzemi.', price: `${kc(MAPS_FULL_MONTHLY)} / měsíc za profil`, cta: 'Více o mapách' },
+    maps: { title: 'Lokální SEO — Mapy', text: 'Google Business Profile, Mapy.com a Firmy.cz — nastavení, optimalizace a práce s recenzemi.', price: `balíček ${kc(MAPS_FULL_MONTHLY)} / měsíc za profil, min. ${MAPS_MIN_MONTHS} měsíce`, cta: 'Více o mapách' },
   },
 };
