@@ -17,24 +17,15 @@ export const HOME_CS = {
   heroContact: 'Napište mi',
   formTitle: 'Bezplatný SEO audit',
 
-  navTitle: 'Kam dál? Vyberte podle toho, co potřebujete',
-  navAnswer: 'Nevíte, kam jít dál? Vyberte situaci, která je vám nejblíž, a otevře se správná stránka.',
-  nav: [
-    { need: 'Chci jen zkontrolovat web', page: 'audit' as const, text: 'Krátká prezentace s hlavními technickými chybami do 24 hodin, zdarma.' },
-    { need: 'Potřebuji poradit a mít plán', page: 'consulting' as const, text: 'Odpovědi na vaše otázky a plán, co dělat dál.' },
-    { need: 'Chci rychlý start na 3 měsíce', page: 'start' as const, text: 'Intenzivní práce na webu a mapách od auditu po optimalizaci.' },
-    { need: 'Chci dlouhodobý růst', page: 'fullSeo' as const, text: 'Roční péče podle plánu: strategie, obsah a monitoring.' },
-    { need: 'Jsem lokální firma', page: 'maps' as const, text: 'Google Maps a Mapy.com: profil, recenze a lokální pozice.' },
-    { need: 'Chci rozumět GEO/AEO', page: 'geo' as const, title: 'SEO a GEO/AEO', text: 'Jak SEO a GEO/AEO funguje a proč je dělám společně.' },
-  ],
-
   servicesTitle: 'Jaké služby nabízím?',
+  servicesAnswer: 'Vyberte podle toho, co potřebujete: u každé služby vidíte cenu a najdete odkaz na podrobnosti.',
   services: [
-    { page: 'audit' as const, text: 'Krátká prezentace s hlavními technickými chybami webu, bez hovoru a bez závazku.', meta: 'Zdarma, do 24 hodin' },
-    { page: 'consulting' as const, text: 'Kontrola webu, odpovědi na otázky a jasný akční plán. Online nebo osobně v Praze.', meta: `Od ${fmtKc(PRICES.questions)} (1 hodina nebo bez časového limitu)` },
-    { page: 'start' as const, text: 'Intenzivní práce od auditu a oprav po klíčová slova a optimalizaci klíčových stránek.', meta: `${fmtKc(START_PRICE)}, 3 měsíce` },
-    { page: 'fullSeo' as const, text: 'Roční péče: strategie, obsah, technický monitoring a GEO/AEO.', meta: `Od ${fmtKc(FULLSEO_MONTHLY)} měsíčně, 12 měsíců` },
-    { page: 'maps' as const, text: 'Lokální SEO: profil, recenze a lokální pozice.', meta: 'Od 4 měsíců' },
+    { need: 'Chci jen zkontrolovat web', page: 'audit' as const, text: 'Krátká prezentace s hlavními technickými chybami webu, bez hovoru a bez závazku.', meta: 'Zdarma, do 24 hodin' },
+    { need: 'Potřebuji poradit a mít plán', page: 'consulting' as const, text: 'Kontrola webu, odpovědi na otázky a jasný akční plán. Online nebo osobně v Praze.', meta: `Od ${fmtKc(PRICES.questions)} (1 hodina nebo bez časového limitu)` },
+    { need: 'Chci rychlý start na 3 měsíce', page: 'start' as const, text: 'Intenzivní práce od auditu a oprav po klíčová slova a optimalizaci klíčových stránek.', meta: `${fmtKc(START_PRICE)}, 3 měsíce` },
+    { need: 'Chci dlouhodobý růst', page: 'fullSeo' as const, text: 'Roční péče: strategie, obsah, technický monitoring a GEO/AEO.', meta: `Od ${fmtKc(FULLSEO_MONTHLY)} měsíčně, 12 měsíců` },
+    { need: 'Jsem lokální firma', page: 'maps' as const, text: 'Lokální SEO: profil, recenze a lokální pozice.', meta: 'Od 4 měsíců' },
+    { need: 'Chci rozumět GEO/AEO', page: 'geo' as const, title: 'SEO a GEO/AEO', text: 'Jak SEO a GEO/AEO funguje a proč je dělám společně.', meta: 'Součást každé služby' },
   ],
   servicesMore: 'Více',
 
@@ -113,7 +104,7 @@ export const HOME_CS = {
     { q: 'Za jak dlouho přijdou první výsledky?', a: 'Čas ani výsledek nelze zaručit, protože záleží na stavu webu, na konkurenci a na rozsahu úprav. Nejdřív proběhne bezplatný technický audit, který ukáže chyby indexace a duplicitní stránky. Podle něj se dohodne postup. Žádný termín slíbit nemohu, proto ho neuvádím.' },
     { q: 'Pracujete i mimo Prahu?', a: 'Ano. Pracuji převážně na dálku, s klienty po celém Česku i v zahraničí; osobní schůzka v Praze je možná.' },
     { q: 'Čím se liší SEO a GEO/AEO?', a: 'SEO míří na pozice v Googlu a Seznamu, GEO/AEO na to, aby vás doporučovaly a citovaly AI nástroje. Dělám je společně.', link: 'geo' as const, linkText: 'SEO a GEO/AEO' },
-    { q: 'Co když nevím, kterou službu potřebuji?', a: 'Začněte bezplatným auditem nebo konzultací, případně použijte výše blok „Kam dál?“.' },
+    { q: 'Co když nevím, kterou službu potřebuji?', a: 'Začněte bezplatným auditem nebo konzultací, případně použijte výše výběr služby.' },
   ],
   faqMore: 'Všechny dotazy',
 

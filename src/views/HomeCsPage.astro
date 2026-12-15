@@ -86,32 +86,17 @@ import QuoteAuthor from "../components/QuoteAuthor.astro";
     </div>
   </section>
 
-  <!-- WHERE NEXT: the hub navigator (plain links) -->
-  <section class="section section--tight">
-    <div class="container">
-      <h2>{C.navTitle}</h2>
-      <p class="answer">{C.navAnswer}</p>
-      <div class="grid grid-3">
-        {C.nav.map((n) => (
-          <a class="card card--link" href={t(n.page)}>
-            {servicePhoto(lang, n.page) ? <img class:list={['svc-card-photo', servicePhoto(lang, n.page)!.wide && 'svc-card-photo--wide']} src={servicePhoto(lang, n.page)!.src} width={servicePhoto(lang, n.page)!.width} height={servicePhoto(lang, n.page)!.height} alt="" loading="lazy" decoding="async" /> : <ServiceArt kind={n.page} size={84} lang={lang} />}
-            <p class="eyebrow">{n.need}</p>
-            <h3>{n.title ?? name(n.page)}</h3>
-            <p>{n.text}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
+  <!-- SERVICES: one block (the former "Kam dál?" navigator merged in: situation label + price on every card) -->
   <section class="section section--grey" id="services">
     <div class="container">
       <h2>{C.servicesTitle}</h2>
+      <p class="answer">{C.servicesAnswer}</p>
       <div class="grid grid-3">
         {C.services.map((s) => (
           <a class="card card--link service-card" href={t(s.page)}>
-            <h3>{name(s.page)}</h3>
+            {servicePhoto(lang, s.page) ? <img class:list={['svc-card-photo', servicePhoto(lang, s.page)!.wide && 'svc-card-photo--wide']} src={servicePhoto(lang, s.page)!.src} width={servicePhoto(lang, s.page)!.width} height={servicePhoto(lang, s.page)!.height} alt="" loading="lazy" decoding="async" /> : <ServiceArt kind={s.page} size={84} lang={lang} />}
+            <p class="eyebrow">{s.need}</p>
+            <h3>{s.title ?? name(s.page)}</h3>
             <p>{s.text}</p>
             <span class="meta">{s.meta}</span>
             <span class="link-arrow">{C.servicesMore}</span>

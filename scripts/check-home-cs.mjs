@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from './fs-clean.mjs';
 import { join } from 'node:path';
 
 const BASE = 'https://seo-eranosian.com';
-const SECTIONS = ['SEO, které přivádí poptávky. Ve vyhledávačích i v AI.', 'Nevíte, kde začít?', 'Kam dál? Vyberte podle toho, co potřebujete', 'Jaké služby nabízím?', 'Jaké výsledky už mají moji klienti?', 'Proč mi klienti věří?', 'Časté otázky', 'Kdo za tím stojí?', 'Zjistěte, kolik zákazníků vám uniká'];
+const SECTIONS = ['SEO, které přivádí poptávky. Ve vyhledávačích i v AI.', 'Nevíte, kde začít?', 'Jaké služby nabízím?', 'Jaké výsledky už mají moji klienti?', 'Proč mi klienti věří?', 'Časté otázky', 'Kdo za tím stojí?', 'Zjistěte, kolik zákazníků vám uniká'];
 const LINKS = ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/seo-a-geo/', '/pripadove-studie/', '/pripadove-studie/seo-prekladatelska-agentura/', '/pripadove-studie/seo-tiskarna/', '/recenze/', '/caste-dotazy/', '/o-mne/', '/kontakt/', '/ochrana-osobnich-udaju/'];
 const FORBIDDEN = ['první pozice', 'YoY', '3 roky', 'průměrný růst', '55–60', 'ChatGPT v odpovědích', 'technický stav a rychlost', '4–8 týdnů', '3–6 měsíců', 'krátký call po auditu', 'SEO agentur', 'B2B ×3'];
 
@@ -41,7 +41,7 @@ for (const l of LINKS) if (!h.includes(`href="${l}"`)) e(`missing internal link 
 const blogLinks = [...main.matchAll(/href="(\/blog\/[^"]*)"/g)].map((m) => m[1]);
 if (blogLinks.length) e(`no blog links in the body (the research block was removed on 05.12.2026): ${blogLinks}`);
 if (/★|AggregateRating|ratingValue/.test(h)) e('no stars / AggregateRating');
-if (/<ul class="checks">/.test(main.split('Kam dál?')[0])) e('the hero list of audit scope must be gone');
+if (/<ul class="checks">/.test(main.split('Jaké služby nabízím?')[0])) e('the hero list of audit scope must be gone');
 
 // Hero
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
@@ -51,13 +51,11 @@ if (!mainTxt.includes('SEO specialista v Praze')) e('eyebrow');
 if (!/<input[^>]*name="website"/.test(h) || !/Chci bezplatný audit/.test(main)) e('hero form with the audit button');
 if (/SEO \+ GEO/.test(main)) e('the form must not offer "SEO + GEO/AEO"');
 
-// Navigator: six cards, plain links
-const nav = (main.match(/Kam dál\?[\s\S]*?<\/section>/) || [''])[0];
-if ([...nav.matchAll(/<a class="card card--link"/g)].length !== 6 || /<script|carousel|swiper/i.test(nav)) e('navigator: six plain link cards expected');
-// Services: four cards with the prices of the shared sources, no price for maps
+// Services (the former "Kam dál?" navigator is merged in): six plain link cards with a situation label, a price line each, no price for maps and GEO
 const sv = (main.match(/Jaké služby nabízím\?[\s\S]*?<\/section>/) || [''])[0];
 const meta = [...sv.matchAll(/<span class="meta">([^<]*)<\/span>/g)].map((m) => norm(m[1]));
-if (JSON.stringify(meta) !== JSON.stringify(['Zdarma, do 24 hodin', 'Od 2 000 Kč (1 hodina nebo bez časového limitu)', '50 000 Kč, 3 měsíce', 'Od 15 000 Kč měsíčně, 12 měsíců', 'Od 4 měsíců'])) e(`service meta: ${JSON.stringify(meta)}`);
+if ([...sv.matchAll(/<a class="card card--link service-card"/g)].length !== 6 || /Kam dál/.test(main) || /<script|carousel|swiper/i.test(sv)) e('services: six link cards expected, no "Kam dál?" block');
+if (JSON.stringify(meta) !== JSON.stringify(['Zdarma, do 24 hodin', 'Od 2 000 Kč (1 hodina nebo bez časového limitu)', '50 000 Kč, 3 měsíce', 'Od 15 000 Kč měsíčně, 12 měsíců', 'Od 4 měsíců', 'Součást každé služby'])) e(`service meta: ${JSON.stringify(meta)}`);
 if (/Kč/.test(txt((sv.match(/\/mapy\/[\s\S]*?<\/a>/) || [''])[0]))) e('maps: no price on the card');
 // Results: four cases with their single formulas
 const FORMULAS = ['Poptávky z formuláře ×8 (červen proti květnu)', 'Poptávky z formuláře ×24 (+2300 %): jaro (březen–květen) → léto (červen–srpen) 2026, jedno okno, ne meziročně. Od nízké základny', '1 200 → 10 500 návštěv za měsíc, +775 %, červenec 2024 → červenec 2025', '+55 % organické návštěvnosti, březen → září 2025 (7 měsíců), relativní data od nízké základny nového webu', 'Poptávky tři měsíce po sobě +65–70 % měsíčně, B2B poptávky ×3 (+200 %), březen–září 2026'];
@@ -65,7 +63,7 @@ for (const f of [FORMULAS[2], FORMULAS[4]]) if (!mainTxt.includes(f)) e(`case fo
 if (!mainTxt.includes('Názvy klientů a absolutní čísla nezveřejňuji. Počty a procenta jsou relativní data.')) e('results note');
 // Trust bar right after the hero, before the navigator: five HTML tiles with periods (same data as /o-mne/)
 const tb = main.indexOf('class="trust-bar"');
-if (tb < 0 || !(tb < main.indexOf('Kam dál?')) || !(main.indexOf('class="hero"') < tb) || [...main.matchAll(/<dl class="stats stats--five">[\s\S]*?<\/dl>/g)].length !== 1 || [...(main.match(/<dl class="stats stats--five">[\s\S]*?<\/dl>/) || [''])[0].matchAll(/<dd>/g)].length !== 6) e('trust bar: six tiles right after the hero, before "Kam dál?"');
+if (tb < 0 || !(tb < main.indexOf('Jaké služby nabízím?')) || !(main.indexOf('class="hero"') < tb) || [...main.matchAll(/<dl class="stats stats--five">[\s\S]*?<\/dl>/g)].length !== 1 || [...(main.match(/<dl class="stats stats--five">[\s\S]*?<\/dl>/) || [''])[0].matchAll(/<dd>/g)].length !== 6) e('trust bar: six tiles right after the hero, before "Jaké služby nabízím?"');
 if (/Výsledky v číslech<\/h2>/.test(main)) e('no old numbers heading');
 // The same formulas live on the case pages / the Start page (one source)
 if (!txt(readFileSync('dist/pripadove-studie/seo-v-nizke-sezone/index.html', 'utf8')).includes(FORMULAS[1])) e('season page: formula differs from the home page');
