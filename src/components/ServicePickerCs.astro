@@ -1,0 +1,76 @@
+---
+// Step-by-step service selector of the Czech home page (brief of 15.12.2026): 2-3 questions -> one service with a link to its page.
+// Inline script: no network, no storage, no analytics; the answers are never sent anywhere. Without JS only the <noscript> line is shown.
+import { PICKER_CS as P } from '../data/picker-cs';
+import { path } from '../i18n/routes';
+const href = (k: string) => path(k as any, 'cs');
+const nextKind = (n: string) => (n.startsWith('q') ? 'step' : 'result');
+---
+<div class="picker" data-picker hidden>
+  {Object.entries(P.steps).map(([id, s]) => (
+    <fieldset class="picker__step" data-step={id} hidden={id !== 'q1'}>
+      <legend class="picker__q">{s.question}</legend>
+      <div class="picker__options">
+        {s.options.map((o) => <button type="button" class="picker__opt" aria-pressed="false" data-v={o.v} data-next={o.next} data-crumb={o.crumb}>{o.text}</button>)}
+      </div>
+    </fieldset>
+  ))}
+  {Object.entries(P.results).map(([id, r]) => (
+    <div class="card picker__result" data-result={id} hidden>
+      <p class="picker__path" data-path>{P.pathLabel}</p>
+      <h3>{r.title}</h3>
+      <p>{r.text}</p>
+      <p class="picker__price"><strong>{r.price}</strong></p>
+      <p><a class="btn btn--primary" href={href(id)}>{r.cta}</a></p>
+      <p class="muted small">{P.disclaimer}</p>
+    </div>
+  ))}
+  <p class="picker__restart" data-restart hidden><button type="button" class="btn btn--secondary">{P.restart}</button></p>
+</div>
+<noscript><p class="muted">{P.noscript}</p></noscript>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-picker]');
+  if (!root) return;
+  var steps = {}, results = {};
+  root.querySelectorAll('[data-step]').forEach(function (el) { steps[el.dataset.step] = el; });
+  root.querySelectorAll('[data-result]').forEach(function (el) { results[el.dataset.result] = el; });
+  var restart = root.querySelector('[data-restart]');
+  var path = []; // [{ step, btn }]
+  function show(el) {
+    if (!el.hidden) { el.classList.add('is-in'); return; }
+    el.hidden = false; el.classList.remove('is-in');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); });
+  }
+  function hide(el) { el.hidden = true; el.classList.remove('is-in'); }
+  function render() {
+    var vis = {}, cur = 'q1', i, k;
+    for (i = 0; i < path.length; i++) { vis[cur] = path[i].btn; cur = path[i].btn.dataset.next; }
+    var isResult = !!results[cur];
+    for (k in steps) {
+      if (k in vis || (!isResult && k === cur)) {
+        show(steps[k]);
+        steps[k].querySelectorAll('.picker__opt').forEach(function (b) { b.setAttribute('aria-pressed', b === vis[k] ? 'true' : 'false'); });
+      } else hide(steps[k]);
+    }
+    for (k in results) { if (isResult && k === cur) show(results[k]); else hide(results[k]); }
+    if (isResult) {
+      var label = results[cur].querySelector('[data-path]');
+      if (!label.dataset.base) label.dataset.base = label.textContent;
+      label.textContent = label.dataset.base + ' ' + path.map(function (p) { return p.btn.dataset.crumb; }).join(' → ');
+      show(restart);
+    } else hide(restart);
+  }
+  root.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.picker__opt');
+    if (b) {
+      var step = b.closest('[data-step]').dataset.step, cut = path.length, i;
+      for (i = 0; i < path.length; i++) { if (path[i].btn.closest('[data-step]').dataset.step === step) { cut = i; break; } }
+      path = path.slice(0, cut); path.push({ btn: b }); render(); return;
+    }
+    if (ev.target.closest('[data-restart]')) { path = []; render(); }
+  });
+  root.hidden = false;
+  show(steps.q1);
+})();
+</script>
