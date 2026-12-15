@@ -37,6 +37,6 @@ export const PICKER_CS = {
     consulting: { title: 'Konzultace', text: 'Online nebo osobně v Praze. Projdeme stav webu, priority a plán na 12 měsíců.', price: `od ${kc(PRICES.questions)} / hodina`, cta: 'Domluvit konzultaci' },
     start: { title: 'SEO Start na 3 měsíce', text: 'Audit, opravy, klíčová slova, optimalizace hlavních stránek a profily na mapách — vše za 3 měsíce.', price: kc(START_PRICE), cta: 'Více o SEO Startu' },
     fullSeo: { title: 'Full SEO na rok', text: 'Kompletní SEO, GEO/AEO, obsah, linkbuilding a mapy. Týdenní reporty, písemná smlouva na 12 měsíců.', price: `od ${kc(FULLSEO_MONTHLY)} / měsíc`, cta: 'Více o Full SEO' },
-    maps: { title: 'Lokální SEO — Mapy', text: 'Google Business Profile, Mapy.com a Firmy.cz — nastavení, optimalizace a práce s recenzemi.', price: `od ${kc(MAPS_FULL_MONTHLY)} / měsíc za profil`, cta: 'Více o mapách' },
+    maps: { title: 'Lokální SEO — Mapy', text: 'Google Business Profile, Mapy.com a Firmy.cz — nastavení, optimalizace a práce s recenzemi.', price: `${kc(MAPS_FULL_MONTHLY)} / měsíc za profil`, cta: 'Více o mapách' },
   },
 };
