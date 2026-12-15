@@ -194,9 +194,8 @@ ul, ol { padding-left: 1.2em; }
   .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-/* "Proč mi klienti věří?" (WhyTrustCs.astro): the four plain (non-link) reason cards share one background and, on mobile, stack into a single text column; a thin top accent on each breaks that wall */
-.grid-4 .card:not(.card--link) { position: relative; padding-top: 28px; }
-.grid-4 .card:not(.card--link)::before { content: ''; position: absolute; top: 0; left: 24px; width: 32px; height: 3px; background: var(--blue); border-radius: 0 0 2px 2px; }
+.grid-4 .card:not(.card--link) { position: relative; padding-top: 52px; }
+.grid-4 .card:not(.card--link) > .icon { position: absolute; top: 16px; left: 24px; color: var(--blue); }
 .card h2 { font-size: 1.35rem; }
 .card--link { display: flex; flex-direction: column; text-decoration: none; color: var(--text); transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
 .card--link:hover { color: var(--text); border-color: #c6cfe0; box-shadow: var(--shadow); transform: translateY(-2px); }

@@ -7,6 +7,7 @@ import { WHY_TRUST_CS } from '../data/why-trust-cs';
 import { WHY_TRUST_EN } from '../data/why-trust-en';
 import { WHY_TRUST_RU } from '../data/why-trust-ru';
 import { WHY_TRUST_UK } from '../data/why-trust-uk';
+import Icon from './Icon.astro';
 import type { Lang } from '../i18n/routes';
 interface Props { tone?: 'white' | 'grey'; cases?: boolean; lang?: 'cs' | 'en' | 'ru' | 'uk' } // cases=false: no link to the case list (the maps page has no case for now)
 const { tone = 'white', cases = true, lang = 'cs' } = Astro.props;
@@ -19,7 +20,7 @@ const linkedin = SITE.socials.find((s) => s.name === 'LinkedIn')!.url;
     <h2>{W.title}</h2>
     <p class="answer">{W.answer}</p>
     <div class="grid grid-4">
-      {W.reasons.map((r) => <div class="card"><h3>{r.title}</h3><p>{r.text}</p></div>)}
+      {W.reasons.map((r) => <div class="card"><h3>{r.title}</h3><Icon name={r.icon} size={28} /><p>{r.text}</p></div>)}
     </div>
     <p style="margin-top: 20px">{cases ? W.verifyLead : W.verifyLeadNoCases} <a href={linkedin} rel="me noopener" target="_blank">LinkedIn</a> · <a href={path('reviews', lang)}>{L.reviews}</a>{cases && <> · <a href={path('cases', lang)}>{L.cases}</a></>} · <a class="link-arrow" href={path('about', lang)}>{W.more}</a></p>
   </div>
