@@ -57,7 +57,7 @@ const webPage = lang === 'en' && PG ? [{ '@type': 'WebPage', '@id': `${pageUrl}#
       </div>
     </section>
     {PG!.groups.map((g, i) => (
-      <section class={i % 2 === 0 ? 'section section--tight' : 'section section--grey'}>
+      <section class={(i % 2 === 0 ? 'section section--tight' : 'section section--grey') + ' faq-group'}>
         <div class="container narrow">
           <h2 id={g.id}>{g.title}</h2>
           <div class="faq-open">{g.items.map((f) => <div><h3>{f.q}</h3><p>{linkParts(f.a).map((p) => p.href ? <a href={p.href}>{p.text}</a> : p.text)}</p></div>)}</div>
