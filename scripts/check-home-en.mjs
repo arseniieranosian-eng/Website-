@@ -5,7 +5,7 @@ const BASE = 'https://seo-eranosian.com';
 const H1 = 'English-speaking SEO specialist in Prague: enquiries from Google, Seznam and AI';
 const TITLE = 'SEO & GEO/AEO Specialist in Prague | Eranosian';
 const DESC = 'English-speaking SEO and GEO/AEO specialist in Prague for Google, Seznam and AI search. Start with a free technical audit.';
-const SECTIONS = [H1, 'Which service fits you?', 'Why search in Czechia needs local knowledge', 'Case studies', 'Frequently asked questions', 'About me', 'Find out whether your site has technical errors'];
+const SECTIONS = [H1, 'Not sure where to start?', 'Why search in Czechia needs local knowledge', 'Case studies', 'Frequently asked questions', 'About me', 'Find out whether your site has technical errors'];
 const LINKS = ['/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/seo-and-geo/', '/en/case-studies/', '/en/reviews/', '/en/faq/', '/en/about/', '/en/contact/', '/en/privacy-policy/'];
 const FORBIDDEN = ['we guarantee', 'guaranteed results', 'Years in SEO', '55–60', '×8', '8×', 'ChatGPT and AI Overviews', 'free audit and a short call', '4–8 weeks', 'page one', 'SEO agency', '/blog'];
 
@@ -55,20 +55,19 @@ if (!mainTxt.includes('I check technical errors such as indexing and duplicate p
 // Trust bar: the same 5 tiles as on the Czech and Russian home pages (since 29.10.2026), with periods, right after the hero
 const tb = main.indexOf('class="trust-bar"');
 const tiles = [...(main.match(/<dl class="stats[^"]*">[\s\S]*?<\/dl>/) || [''])[0].matchAll(/<dt>([\s\S]*?)<\/dt><dd>([^<]*)<\/dd>/g)].map((m) => txt(m[1]) + ' | ' + norm(m[2]));
-if (tb < 0 || !(main.indexOf('class="hero') < tb) || tb > main.indexOf('Which service fits you?') || tiles.length !== 6) e('trust bar: six HTML tiles right after the hero');
+if (tb < 0 || !(main.indexOf('class="hero') < tb) || tb > main.indexOf('Not sure where to start?') || tiles.length !== 6) e('trust bar: six HTML tiles right after the hero');
 const need = ['print shop, July 2024 → July 2025', 'translation agency, spring → summer 2026, from a low base', 'new educational platform, March → September 2025', 'Czechia, Russia, Bulgaria, India', 'I adapt content, not just translate it'];
 for (const n of need) if (!tiles.some((x) => x.includes(n))) e(`trust tile: ${n}`);
 if (!tiles.some((x) => /\+775/.test(x)) || !tiles.some((x) => /×24/.test(x)) || !tiles.some((x) => /\+55/.test(x))) e('trust tile figures');
 if (!mainTxt.includes('Client names are not published. Counts and percentages are relative data.')) e('trust note');
 
-// Hub table: five services, no prices, links to the EN pages
-const tbl = (main.match(/Which service fits you\?[\s\S]*?<\/table>/) || [''])[0];
-const rows = [...tbl.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
-if (rows.length !== 6 || rows[0].join('|') !== 'Service|What it is|Best for|Time' || !rows.slice(1).map((r) => r[0]).join('|').startsWith('Free audit|SEO consulting in Prague|3-month start|Full SEO|Maps')) e(`hub table: ${JSON.stringify(rows.map((r) => r[0]))}`);
-if (/[€$]|Kč|CZK|\bEUR\b/.test(tbl) || /(\d[\d,. ]*)\s?(Kč|CZK|EUR)/.test(mainTxt)) e('no prices on the home page');
+// Service selector (the hub table was removed on 16.12.2026): no prices anywhere on the page, the five service links are in the markup
+if (/[€$]|Kč|CZK|\bEUR\b/.test(mainTxt) || /(\d[\d,. ]*)\s?(Kč|CZK|EUR)/.test(mainTxt)) e('no prices on the home page');
+if (/Which service fits you|<table/.test(main)) e('the hub table must be gone');
+if ([...main.matchAll(/data-result="/g)].length !== 5) e('selector: five results');
 if (!mainTxt.includes('GEO/AEO is included in every service.')) e('hub note');
 // Answer-first
-for (const [hd, ans] of [['Which service fits you?', 'Start with a free technical audit'], ['Why search in Czechia needs local knowledge', 'Czech customers search in Google, Seznam and Mapy.com']]) {
+for (const [hd, ans] of [['Not sure where to start?', 'Answer 2–3 questions'], ['Why search in Czechia needs local knowledge', 'Czech customers search in Google, Seznam and Mapy.com']]) {
   if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="(answer|lead)">${ans}`).test(h)) e(`answer-first: ${hd}`);
 }
 // GEO platforms list and link

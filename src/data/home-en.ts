@@ -17,18 +17,6 @@ export const HOME_EN = {
 
   trustTitle: 'Results with a method and a source',
 
-  hubTitle: 'Which service fits you?',
-  hubAnswer: 'Start with a free technical audit if you want to know whether your site has technical errors. Choose consulting for answers and a plan, a 3-month start for a foundation, Full SEO for year-round growth, and Maps for local search.',
-  hub: {
-    head: ['Service', 'What it is', 'Best for', 'Time'],
-    rows: [
-      { page: 'audit' as const, label: 'Free audit', what: 'technical errors: indexing, duplicate pages, other technical problems', best: 'checking your site for technical errors', time: 'presentation within 24 hours' },
-      { page: 'consulting' as const, label: 'SEO consulting in Prague', what: 'one hour, or an audit with a 12-month plan', best: 'answers and an action plan', time: 'one-off' },
-      { page: 'start' as const, label: '3-month start', what: 'audit, fixes, key-page optimisation', best: 'building the foundation', time: '3 months' },
-      { page: 'fullSeo' as const, label: 'Full SEO', what: 'strategy, quarterly priorities, new content each month', best: 'long-term growth', time: '12 months' },
-      { page: 'maps' as const, label: 'Maps (Google + Mapy.com)', what: 'local SEO on Google Maps and Mapy.com', best: 'businesses that win customers locally', time: 'from 4 months' },
-    ],
-  },
   hubNote: 'GEO/AEO is included in every service.',
 
   czTitle: 'Why search in Czechia needs local knowledge',

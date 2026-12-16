@@ -2,7 +2,6 @@
 // The English home page /en/ (hub), built from the brief of 21.10.2026: a separate adaptation for English-speaking entrepreneurs and
 // expats in Czechia. Content: data/home-en.ts, trust bar: data/trust-en.ts (same five tiles as the Czech and Russian versions). No blog links, reviews from the shared source.
 import { NICKNAME } from '../data/site';
-import ServiceArt from '../components/ServiceArt.astro';
 import Base from '../layouts/Base.astro';
 import CzechNote from '../components/CzechNote.astro';
 import CaseArt from '../components/CaseArt.astro';
@@ -72,35 +71,12 @@ const m = META.home[lang];
     <div class="container"><TrustBar lang={lang} /></div>
   </section>
 
-  <!-- SERVICE SELECTOR (same component as on the Czech home page; no prices) -->
-  <section class="section section--tight" id="service-picker">
+  <!-- SERVICE SELECTOR (same component as on the Czech home page; no prices; replaced the "Which service fits you?" table on 16.12.2026) -->
+  <section class="section section--grey" id="service-picker">
     <div class="container">
       <h2>{PICKER_EN.title}</h2>
       <p class="answer">{PICKER_EN.intro}</p>
       <ServicePicker lang="en" />
-    </div>
-  </section>
-
-  <!-- WHICH SERVICE FITS YOU? (hub table, no prices) -->
-  <section class="section section--grey" id="services">
-    <div class="container">
-      <h2>{C.hubTitle}</h2>
-      <p class="answer">{C.hubAnswer}</p>
-      <div class="table-wrap">
-        <table class="compare">
-          <thead><tr>{C.hub.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-          <tbody>
-            {C.hub.rows.map((r) => (
-              <tr>
-                <th scope="row"><span class="svc-name"><ServiceArt kind={r.page} lang={lang} />{<a href={t(r.page)}>{r.label}</a>}</span></th>
-                <td>{r.what}</td>
-                <td>{r.best}</td>
-                <td>{r.time}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
       <p class="muted small">{C.hubNote}</p>
     </div>
   </section>

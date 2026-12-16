@@ -2,7 +2,7 @@
 export const PICKER_EN = {
   title: 'Not sure where to start?',
   intro: 'Answer 2–3 questions and I will show the service that matches your situation.',
-  noscript: 'To use the selector, enable scripts, or see the overview of services below.',
+  noscript: 'To use the selector, enable scripts, or open the Services menu at the top of the page.',
   pathLabel: 'You need:',
   restart: 'Start again',
   disclaimer: 'The choice is only a guide. A free audit shows what your site really needs.',
