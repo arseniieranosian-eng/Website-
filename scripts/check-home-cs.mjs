@@ -46,7 +46,7 @@ if (/<ul class="checks">/.test(main.split('Jaké služby nabízím?')[0])) e('th
 // Hero
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 const words = lead.split(/\s+/).length;
-if (!lead.startsWith('Jsem SEO a GEO/AEO specialista v Praze a pracuji osobně') || words < 35 || words > 60) e(`hero answer (${words} words)`);
+if (!lead.startsWith('Pomáhám firmám získávat poptávky z Googlu, Seznamu i odpovědí AI.') || !lead.includes('Jsem SEO a GEO/AEO specialista v Praze a pracuji osobně') || words < 35 || words > 60) e(`hero answer (${words} words)`);
 if (!mainTxt.includes('SEO specialista v Praze')) e('eyebrow');
 if (!/<input[^>]*name="website"/.test(h) || !/Chci bezplatný audit/.test(main)) e('hero form with the audit button');
 if (/SEO \+ GEO/.test(main)) e('the form must not offer "SEO + GEO/AEO"');

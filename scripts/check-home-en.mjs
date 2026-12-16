@@ -45,7 +45,7 @@ if (/<ul class="checks">/.test(main.split('Results with a method')[0])) e('the h
 // Hero: direct answer, photo + name, two buttons, form with the note
 const lead = txt((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 const words = lead.split(/\s+/).length;
-if (lead !== 'I am Arsenii Eranosian, an English-speaking SEO and GEO/AEO specialist in Prague. I help businesses in Czechia get found in Google, Seznam and AI answers, working in English, Czech, Russian or Ukrainian. Start with a free technical audit: no call and no obligation.' || words < 35 || words > 60) e(`hero answer (${words} words)`);
+if (lead !== 'I help businesses in Czechia get found in Google, Seznam and AI answers. I am Arsenii Eranosian, an English-speaking SEO and GEO/AEO specialist in Prague, working in English, Czech, Russian or Ukrainian. Start with a free technical audit: no call and no obligation.' || words < 35 || words > 60) e(`hero answer (${words} words)`);
 if (!/class="hero-person"[\s\S]*?Arsenii Eranosian[\s\S]*?SEO specialist in Prague/.test(main)) e('hero: photo, name, role');
 if (!/<a class="btn btn--primary btn--lg" href="\/en\/free-audit\/">Get my free audit<\/a>/.test(main) || !/btn--secondary btn--lg" href="\/en\/consulting\/">Book a consultation<\/a>/.test(main)) e('hero buttons');
 if (!/<input[^>]*name="website"/.test(h)) e('hero form');

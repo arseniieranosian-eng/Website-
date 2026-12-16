@@ -9,7 +9,7 @@ export const HOME_EN = {
   updatedLabel: 'Updated',
   heroName: 'Arsenii Eranosian',
   eyebrow: 'SEO specialist in Prague',
-  lead: 'I am Arsenii Eranosian, an English-speaking SEO and GEO/AEO specialist in Prague. I help businesses in Czechia get found in Google, Seznam and AI answers, working in English, Czech, Russian or Ukrainian. Start with a free technical audit: no call and no obligation.',
+  lead: 'I help businesses in Czechia get found in Google, Seznam and AI answers. I am Arsenii Eranosian, an English-speaking SEO and GEO/AEO specialist in Prague, working in English, Czech, Russian or Ukrainian. Start with a free technical audit: no call and no obligation.',
   heroAudit: 'Get my free audit',
   heroConsult: 'Book a consultation',
   formTitle: 'Free SEO audit',
