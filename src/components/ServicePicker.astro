@@ -52,8 +52,8 @@ const href = (k: string) => path(k as any, lang);
     for (k in steps) {
       if (k in vis || (!isResult && k === cur)) {
         show(steps[k]);
-        steps[k].querySelectorAll('.picker__opt').forEach(function (b) { b.setAttribute('aria-pressed', b === vis[k] ? 'true' : 'false'); });
       } else hide(steps[k]);
+      steps[k].querySelectorAll('.picker__opt').forEach(function (b) { b.setAttribute('aria-pressed', b === vis[k] ? 'true' : 'false'); });
     }
     for (k in results) { if (isResult && k === cur) show(results[k]); else hide(results[k]); }
     if (isResult) {
@@ -68,7 +68,8 @@ const href = (k: string) => path(k as any, lang);
     if (b) {
       var step = b.closest('[data-step]').dataset.step, cut = path.length, i;
       for (i = 0; i < path.length; i++) { if (path[i].btn.closest('[data-step]').dataset.step === step) { cut = i; break; } }
-      path = path.slice(0, cut); path.push({ btn: b }); render(); return;
+      var again = cut < path.length && path[cut].btn === b; // a second click on the chosen option undoes it and everything after it
+      path = path.slice(0, cut); if (!again) path.push({ btn: b }); render(); return;
     }
     if (ev.target.closest('[data-restart]')) { path = []; render(); }
   });
