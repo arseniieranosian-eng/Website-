@@ -937,7 +937,7 @@ html.kr-open { overflow: hidden; }
 .sc-calc__cmp td { text-align: right; white-space: nowrap; }
 .sc-calc__out div[hidden], .sc-calc__err[hidden], .sc-calc__zero[hidden] { display: none; }
 
-/* Home page selector "Nevíte, kde začít?" (ServicePickerCs.astro): options as buttons, the next step / result fades in */
+/* Home page selector "Nevíte, kde začít?" (ServicePicker.astro, all languages): options as buttons, the next step / result fades in */
 .picker { display: grid; gap: 16px; max-width: 720px; }
 .picker[hidden], .picker [hidden] { display: none; }
 .picker__step { margin: 0; padding: 0; border: 0; min-width: 0; opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease; }

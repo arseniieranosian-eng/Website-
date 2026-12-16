@@ -1,10 +1,12 @@
 ---
-// Step-by-step service selector of the Czech home page (brief of 15.12.2026): 2-3 questions -> one service with a link to its page.
+// Step-by-step service selector of the home pages (cs: brief of 15.12.2026; en / ru / uk: same tree, data in picker-*.ts): 2-3 questions -> one service with a link to its page.
 // Inline script: no network, no storage, no analytics; the answers are never sent anywhere. Without JS only the <noscript> line is shown.
-import { PICKER_CS as P } from '../data/picker-cs';
-import { path } from '../i18n/routes';
-const href = (k: string) => path(k as any, 'cs');
-const nextKind = (n: string) => (n.startsWith('q') ? 'step' : 'result');
+import { PICKERS } from '../data/pickers';
+import { path, type Lang } from '../i18n/routes';
+interface Props { lang?: Lang }
+const { lang = 'cs' } = Astro.props;
+const P = PICKERS[lang];
+const href = (k: string) => path(k as any, lang);
 ---
 <div class="picker" data-picker hidden>
   {Object.entries(P.steps).map(([id, s]) => (

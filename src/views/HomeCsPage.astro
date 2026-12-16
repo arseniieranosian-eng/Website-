@@ -13,7 +13,7 @@ import AuthorCircle from '../components/AuthorCircle.astro';
 import AuthorMedia from '../components/AuthorMedia.astro';
 import NicheArt from '../components/NicheArt.astro';
 import TrustBarCs from '../components/TrustBarCs.astro';
-import ServicePickerCs from '../components/ServicePickerCs.astro';
+import ServicePicker from '../components/ServicePicker.astro';
 import { PICKER_CS } from '../data/picker-cs';
 import WhyTrustCs from '../components/WhyTrustCs.astro';
 import { META } from '../i18n/meta';
@@ -82,7 +82,7 @@ import QuoteAuthor from "../components/QuoteAuthor.astro";
     <div class="container">
       <h2>{PICKER_CS.title}</h2>
       <p class="answer">{PICKER_CS.intro}</p>
-      <ServicePickerCs />
+      <ServicePicker lang="cs" />
     </div>
   </section>
 

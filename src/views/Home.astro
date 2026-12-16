@@ -27,6 +27,8 @@ import { NICHE_READY } from '../i18n/routes';
 import { featuredReviews } from '../data/reviews';
 import { homeFaq } from '../data/faq';
 import WhyTrustCs from '../components/WhyTrustCs.astro';
+import ServicePicker from '../components/ServicePicker.astro';
+import { PICKERS } from '../data/pickers';
 import { postsByLang } from '../lib/blog';
 
 interface Props { lang: Lang }
@@ -169,6 +171,15 @@ const C = {
   <!-- 2. Trust bar: the same five tiles as on the Czech and English home pages (data/trust-ru.ts) -->
   <section class="section section--tight" aria-label={C.proofTitle}>
     <div class="container"><TrustBar lang={lang as 'en' | 'ru' | 'uk'} /></div>
+  </section>
+
+  <!-- 2b. Service selector (same component and tree as on the Czech home page) -->
+  <section class="section section--tight" id="service-picker">
+    <div class="container">
+      <h2>{PICKERS[lang].title}</h2>
+      <p class="answer">{PICKERS[lang].intro}</p>
+      <ServicePicker lang={lang} />
+    </div>
   </section>
 
   <!-- 3. Services -->

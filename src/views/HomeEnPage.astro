@@ -19,6 +19,8 @@ import { lastModified } from '../lib/lastmod';
 import { homeCsSchemas } from '../lib/schema-home-cs';
 import { HOME_EN as C } from '../data/home-en';
 import TrustBar from '../components/TrustBar.astro';
+import ServicePicker from '../components/ServicePicker.astro';
+import { PICKER_EN } from '../data/picker-en';
 import { REVIEWS } from '../data/reviews';
 
 const lang = C.lang;
@@ -68,6 +70,15 @@ const m = META.home[lang];
   <!-- TRUST BAR (the same five tiles as on the Czech and Russian home pages) -->
   <section class="section section--tight" aria-label={C.trustTitle}>
     <div class="container"><TrustBar lang={lang} /></div>
+  </section>
+
+  <!-- SERVICE SELECTOR (same component as on the Czech home page; no prices) -->
+  <section class="section section--tight" id="service-picker">
+    <div class="container">
+      <h2>{PICKER_EN.title}</h2>
+      <p class="answer">{PICKER_EN.intro}</p>
+      <ServicePicker lang="en" />
+    </div>
   </section>
 
   <!-- WHICH SERVICE FITS YOU? (hub table, no prices) -->
