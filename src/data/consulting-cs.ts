@@ -1,6 +1,6 @@
 // Czech content of /konzultace/ (brief of 19.10.2026): an adaptation for the Czech market, not a translation
-// of the Russian page. Prices come from consulting-shared.ts, the packages' prices from start-shared / fullseo-shared.
-import { fmtKc, PRICES, QUESTIONS_HOURS } from './consulting-shared';
+// of the Russian page. Prices of this page come from consulting-shared.ts (PRICES_CS_PAGE), the packages' prices from start-shared / fullseo-shared.
+import { fmtKc, PRICES_CS_PAGE as PRICES, QUESTIONS_HOURS } from './consulting-shared';
 import { CASE_LINE, TYPO_LINE_CS } from './case-summary';
 import { START_PRICE } from './start-shared';
 import { FULLSEO_MONTHLY } from './fullseo-shared';

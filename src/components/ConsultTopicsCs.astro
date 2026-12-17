@@ -1,0 +1,61 @@
+---
+// Topic selector of /konzultace/ (cs), brief of 17.12.2026. Inline script: no network, no storage, no analytics; the choice never leaves the page.
+// Without JS only the <noscript> line is shown. Rule: 1-2 topics without redesign/migration -> the hour; otherwise the audit with a plan.
+import { TOPICS_CS as T } from '../data/consult-topics-cs';
+---
+<div class="topics" data-topics hidden>
+  <fieldset class="topics__group">
+    <legend class="sr-only">{T.groupLabel}</legend>
+    <div class="topics__grid">
+      {T.topics.map((t) => (
+        <label class="topics__opt"><input type="checkbox" value={t.id} data-redesign={t.redesign ? '1' : undefined} /><span>{t.label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="topics__result" data-result hidden>
+    <h3>{T.prepareTitle}</h3>
+    <ul class="checks">
+      {T.topics.map((t) => <li data-prep={t.id} hidden>{t.prepare}</li>)}
+    </ul>
+    {Object.entries(T.formats).map(([k, f]) => (
+      <div data-format={k} hidden>
+        <p class="topics__lead"><strong>{f.lead}</strong></p>
+        <div class="card topics__card">
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+          <p><a class="btn btn--primary" href="#form" data-prefill={f.prefill}>{T.cta}</a></p>
+        </div>
+      </div>
+    ))}
+    <p class="muted small">{T.disclaimer}</p>
+    <p><button type="button" class="btn btn--secondary" data-restart>{T.restart}</button></p>
+  </div>
+</div>
+<noscript><p class="muted">{T.noscript}</p></noscript>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-topics]');
+  if (!root) return;
+  var boxes = [].slice.call(root.querySelectorAll('input[type="checkbox"]'));
+  var result = root.querySelector('[data-result]');
+  var preps = {}, formats = {};
+  root.querySelectorAll('[data-prep]').forEach(function (el) { preps[el.dataset.prep] = el; });
+  root.querySelectorAll('[data-format]').forEach(function (el) { formats[el.dataset.format] = el; });
+  function render() {
+    var on = boxes.filter(function (b) { return b.checked; });
+    var redesign = on.some(function (b) { return b.dataset.redesign; });
+    var key = on.length <= 2 && !redesign ? 'hour' : 'audit';
+    var k;
+    for (k in preps) preps[k].hidden = !on.some(function (b) { return b.value === k; });
+    for (k in formats) formats[k].hidden = k !== key;
+    if (!on.length) { result.hidden = true; result.classList.remove('is-in'); return; }
+    if (result.hidden) {
+      result.hidden = false; result.classList.remove('is-in');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { result.classList.add('is-in'); }); });
+    }
+  }
+  root.addEventListener('change', render);
+  root.querySelector('[data-restart]').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); render(); });
+  root.hidden = false;
+})();
+</script>

@@ -61,7 +61,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
   consulting: {
     cs: {
       name: 'SEO konzultace',
-      title: 'SEO konzultace — od 2 000 Kč za hodinu | Eranosian',
+      title: 'SEO konzultace — od 3 000 Kč za hodinu | Eranosian',
       description: 'Potřebujete nezávislý pohled na SEO webu? Konzultace online nebo v Praze, odpovědi na otázky i audit s plánem na 12 měsíců.',
       h1: 'SEO konzultace',
     },

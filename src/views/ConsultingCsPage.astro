@@ -12,7 +12,9 @@ import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
 import { lastModified } from '../lib/lastmod';
 import { consultingCsSchemas } from '../lib/schema-consulting-cs';
-import { fmtKc, fmtCzk, PRICES } from '../data/consulting-shared';
+import { fmtKc, fmtCzk, PRICES, PRICES_CS_PAGE } from '../data/consulting-shared';
+import ConsultTopicsCs from '../components/ConsultTopicsCs.astro';
+import { TOPICS_CS } from '../data/consult-topics-cs';
 import { CONSULTING_CS } from '../data/consulting-cs';
 import { CONSULTING_EN } from '../data/consulting-en';
 import { reviewsWithFallback } from '../data/reviews';
@@ -22,10 +24,11 @@ interface Props { lang?: 'cs' | 'en' }
 const lang = Astro.props.lang ?? 'cs';
 const C: typeof CONSULTING_CS = (lang === 'en' ? CONSULTING_EN : CONSULTING_CS) as any;
 const money = lang === 'en' ? fmtCzk : fmtKc;
+const PRICE = lang === 'en' ? PRICES : PRICES_CS_PAGE; // the English page keeps the old prices until the author updates it
 const site = Astro.site!;
 
 // Visible date and JSON-LD dateModified both come from git (see lib/lastmod.ts).
-const MOD = lastModified(['src/views/ConsultingCsPage.astro', lang === 'en' ? 'src/data/consulting-en.ts' : 'src/data/consulting-cs.ts', 'src/data/blog-posts.ts', 'src/components/RelatedPosts.astro', 'src/data/consulting-shared.ts', 'src/data/reviews.ts'], '2026-10-19');
+const MOD = lastModified(['src/views/ConsultingCsPage.astro', lang === 'en' ? 'src/data/consulting-en.ts' : 'src/data/consulting-cs.ts', 'src/data/blog-posts.ts', 'src/components/RelatedPosts.astro', 'src/data/consulting-shared.ts', 'src/data/reviews.ts', 'src/data/consult-topics-cs.ts', 'src/components/ConsultTopicsCs.astro'], '2026-10-19');
 const [y, mo, d] = MOD.split('-').map(Number);
 const modText = lang === 'en' ? `${String(d).padStart(2, '0')}.${String(mo).padStart(2, '0')}.${y}` : `${d}. ${mo}. ${y}`;
 
@@ -76,7 +79,7 @@ import QuoteFigure from '../components/QuoteFigure.astro';
         <table class="compare">
           <thead><tr>{C.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
           <tbody>
-            {C.offers.map((o) => <tr><th scope="row"><span class="svc-name"><ServiceArt kind={o.id} lang={lang} />{o.name}</span></th><td style="white-space:nowrap">{money(PRICES[o.id])}</td><td>{o.duration}</td><td>{o.gets}</td></tr>)}
+            {C.offers.map((o) => <tr><th scope="row"><span class="svc-name"><ServiceArt kind={o.id} lang={lang} />{o.name}</span></th><td style="white-space:nowrap">{money(PRICE[o.id])}</td><td>{o.duration}</td><td>{o.gets}</td></tr>)}
           </tbody>
         </table>
       </div>
@@ -91,6 +94,17 @@ import QuoteFigure from '../components/QuoteFigure.astro';
       <ul class="checks">{C.forWhom.map((x) => <li>{x}</li>)}</ul>
     </div>
   </section>
+
+  <!-- TOPIC SELECTOR (cs only, brief of 17.12.2026): what to prepare and which format fits -->
+  {lang === 'cs' && (
+  <section class="section section--tight" id="temata">
+    <div class="container narrow">
+      <h2>{TOPICS_CS.title}</h2>
+      <p class="answer">{TOPICS_CS.intro}</p>
+      <ConsultTopicsCs />
+    </div>
+  </section>
+  )}
 
   <!-- WHAT IS INCLUDED -->
   <section class="section">

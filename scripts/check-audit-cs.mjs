@@ -112,7 +112,8 @@ if (hasVideo) {
 }
 // One source: the case line equals the shared one, the consultation prices come from the consultation page
 if (!mainTxt.includes('Překladatelská agentura se třemi pobočkami')) e('case line from the shared source');
-if (!readFileSync('dist/konzultace/index.html', 'utf8').includes('2 000') ) e('consultation price source');
+// 17.12.2026: /konzultace/ has its own prices now (3 000 / 5 000 Kč); the audit page still shows the old ones until the author updates it
+if (!readFileSync('dist/konzultace/index.html', 'utf8').includes('3 000 Kč') ) e('consultation price source');
 // The old page text is gone
 if (/Technické SEO|Mapy a lokální SEO<\/strong>|ChatGPT/.test(main)) e('old five-direction block must be gone');
 

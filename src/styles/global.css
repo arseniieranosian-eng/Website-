@@ -958,3 +958,22 @@ html.kr-open { overflow: hidden; }
 .picker__result h3 { margin: 0 0 6px; }
 .picker__result p { margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) { .picker__step, .picker__result, .picker__restart { transition: none; transform: none; } }
+
+/* /konzultace/ (cs) topic selector (ConsultTopicsCs.astro): checkboxes as bordered options; the result fades in the first time only, later changes are instant */
+.topics { display: grid; gap: 20px; }
+.topics[hidden], .topics [hidden] { display: none; }
+.topics__group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.topics__grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.topics__opt { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--white); border: 2px solid #b4c0dc; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 36, 92, 0.08); color: var(--navy); font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; }
+.topics__opt:hover { border-color: var(--blue); background: #f5f8ff; }
+.topics__opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.topics__opt:has(input:checked) { border-color: var(--blue); background: #eef3ff; font-weight: 700; box-shadow: none; }
+.topics__opt:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.topics__result { opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.topics__result.is-in { opacity: 1; transform: none; }
+.topics__result h3 { margin: 0 0 8px; }
+.topics__lead { margin: 20px 0 10px; color: var(--navy); }
+.topics__card h3 { margin: 0 0 6px; }
+.topics__card p { margin-bottom: 10px; }
+.topics__card p:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .topics__result { transition: none; transform: none; } }
