@@ -13,8 +13,8 @@ import { pageProps } from '../lib/page';
 import { lastModified } from '../lib/lastmod';
 import { consultingCsSchemas } from '../lib/schema-consulting-cs';
 import { fmtKc, fmtCzk, PRICES, PRICES_CS_PAGE } from '../data/consulting-shared';
-import ConsultTopicsCs from '../components/ConsultTopicsCs.astro';
-import { TOPICS_CS } from '../data/consult-topics-cs';
+import ConsultTopics from '../components/ConsultTopics.astro';
+import { TOPICS } from '../data/consult-topics';
 import { CONSULTING_CS } from '../data/consulting-cs';
 import { CONSULTING_EN } from '../data/consulting-en';
 import { reviewsWithFallback } from '../data/reviews';
@@ -28,7 +28,7 @@ const PRICE = lang === 'en' ? PRICES : PRICES_CS_PAGE; // the English page keeps
 const site = Astro.site!;
 
 // Visible date and JSON-LD dateModified both come from git (see lib/lastmod.ts).
-const MOD = lastModified(['src/views/ConsultingCsPage.astro', lang === 'en' ? 'src/data/consulting-en.ts' : 'src/data/consulting-cs.ts', 'src/data/blog-posts.ts', 'src/components/RelatedPosts.astro', 'src/data/consulting-shared.ts', 'src/data/reviews.ts', 'src/data/consult-topics-cs.ts', 'src/components/ConsultTopicsCs.astro'], '2026-10-19');
+const MOD = lastModified(['src/views/ConsultingCsPage.astro', lang === 'en' ? 'src/data/consulting-en.ts' : 'src/data/consulting-cs.ts', 'src/data/blog-posts.ts', 'src/components/RelatedPosts.astro', 'src/data/consulting-shared.ts', 'src/data/reviews.ts', `src/data/consult-topics-${lang}.ts`, 'src/components/ConsultTopics.astro'], '2026-10-19');
 const [y, mo, d] = MOD.split('-').map(Number);
 const modText = lang === 'en' ? `${String(d).padStart(2, '0')}.${String(mo).padStart(2, '0')}.${y}` : `${d}. ${mo}. ${y}`;
 
@@ -95,16 +95,14 @@ import QuoteFigure from '../components/QuoteFigure.astro';
     </div>
   </section>
 
-  <!-- TOPIC SELECTOR (cs only, brief of 17.12.2026): what to prepare and which format fits -->
-  {lang === 'cs' && (
-  <section class="section section--tight" id="temata">
+  <!-- TOPIC SELECTOR (cs: brief of 17.12.2026, en: the same block): what to prepare and which format fits -->
+  <section class="section section--tight" id="topics">
     <div class="container narrow">
-      <h2>{TOPICS_CS.title}</h2>
-      <p class="answer">{TOPICS_CS.intro}</p>
-      <ConsultTopicsCs />
+      <h2>{TOPICS[lang].title}</h2>
+      <p class="answer">{TOPICS[lang].intro}</p>
+      <ConsultTopics lang={lang} />
     </div>
   </section>
-  )}
 
   <!-- WHAT IS INCLUDED -->
   <section class="section">

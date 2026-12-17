@@ -1,7 +1,11 @@
 ---
-// Topic selector of /konzultace/ (cs), brief of 17.12.2026. Inline script: no network, no storage, no analytics; the choice never leaves the page.
+// Topic selector of the consultation pages (cs: brief of 17.12.2026; en / ru / uk: the same block, data in consult-topics-*.ts). Inline script: no network, no storage, no analytics; the choice never leaves the page.
 // Without JS only the <noscript> line is shown. Rule: 1-2 topics without redesign/migration -> the hour; otherwise the audit with a plan.
-import { TOPICS_CS as T } from '../data/consult-topics-cs';
+import { TOPICS } from '../data/consult-topics';
+import type { Lang } from '../i18n/routes';
+interface Props { lang?: Lang }
+const { lang = 'cs' } = Astro.props;
+const T = TOPICS[lang];
 ---
 <div class="topics" data-topics hidden>
   <fieldset class="topics__group">

@@ -20,6 +20,8 @@ import { CONSULTING_RU } from '../data/consulting-ru';
 import { CONSULTING_UK } from '../data/consulting-uk';
 import { reviewsWithFallback } from '../data/reviews';
 import { serviceByKey } from '../data/services';
+import ConsultTopics from '../components/ConsultTopics.astro';
+import { TOPICS } from '../data/consult-topics';
 
 interface Props { lang: 'ru' | 'en' | 'uk' }
 const { lang } = Astro.props;
@@ -29,7 +31,7 @@ const site = Astro.site!;
 
 // Visible date and JSON-LD dateModified both come from git (see lib/lastmod.ts).
 const MOD = lastModified(
-  ['src/views/ConsultingPage.astro', 'src/data/consulting-ru.ts', 'src/data/consulting-shared.ts', 'src/data/reviews.ts'],
+  ['src/views/ConsultingPage.astro', 'src/data/consulting-ru.ts', 'src/data/consulting-shared.ts', 'src/data/reviews.ts', `src/data/consult-topics-${lang}.ts`, 'src/components/ConsultTopics.astro'],
   '2026-10-19',
 );
 const [y, mo, d] = MOD.split('-').map(Number);
@@ -100,6 +102,15 @@ const others = [
       {C.forWhomAnswer && <p class="answer">{C.forWhomAnswer}</p>}
       <ul class="checks">{C.forWhom.map((x) => <li>{x}</li>)}</ul>
       <p class="muted">{C.forWhomNote}</p>
+    </div>
+  </section>
+
+  <!-- TOPIC SELECTOR: what to prepare and which format fits (same block as on the Czech page) -->
+  <section class="section section--tight" id="topics">
+    <div class="container narrow">
+      <h2>{TOPICS[lang].title}</h2>
+      <p class="answer">{TOPICS[lang].intro}</p>
+      <ConsultTopics lang={lang} />
     </div>
   </section>
 
