@@ -1,4 +1,4 @@
-import { PRICES as PRICES_OLD, PRICES_CS_PAGE, QUESTIONS_HOURS } from '../data/consulting-shared';
+import { PRICES_CONSULTING as PRICES, QUESTIONS_HOURS } from '../data/consulting-shared';
 import type { CONSULTING_CS } from '../data/consulting-cs';
 import type { CONSULTING_EN } from '../data/consulting-en';
 import { META } from '../i18n/meta';
@@ -10,7 +10,6 @@ import { ids, quotationSchema } from './schema';
 // the BreadcrumbList come from the layout. No VideoObject (no video on this page), no AggregateRating. Prices in CZK only.
 export function consultingCsSchemas(site: URL, C: typeof CONSULTING_CS | typeof CONSULTING_EN, opts: { modified: string; reviews: Review[] }) {
   const lang = C.lang;
-  const PRICES = lang === 'cs' ? PRICES_CS_PAGE : PRICES_OLD; // the English page keeps the old prices for now
   const abs = (p: string) => new URL(p, site).href;
   const url = abs(path('consulting', lang));
   const m = META.consulting[lang];

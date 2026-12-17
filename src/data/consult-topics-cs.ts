@@ -1,9 +1,9 @@
 // Topic selector of /konzultace/ (cs), brief of 17.12.2026: the visitor ticks the topics, gets "what to prepare" and a suggested format.
-// The prices are those of this page (PRICES_CS_PAGE). Nothing is stored or sent. No prices of other services in the block.
-import { fmtKc, PRICES_CS_PAGE } from './consulting-shared';
+// The prices are those of this page (PRICES_CONSULTING). Nothing is stored or sent. No prices of other services in the block.
+import { fmtKc, PRICES_CONSULTING } from './consulting-shared';
 
-const hour = fmtKc(PRICES_CS_PAGE.questions);
-const audit = fmtKc(PRICES_CS_PAGE.audit);
+const hour = fmtKc(PRICES_CONSULTING.questions);
+const audit = fmtKc(PRICES_CONSULTING.audit);
 
 export const TOPICS_CS = {
   title: 'Nevíte, co na konzultaci řešit?',

@@ -3,7 +3,7 @@
 // be checked). No guarantees, the word "agency" is never used about the author. Differences from the Czech page that cannot be avoided: no "Related articles" block (the blog exists in Czech only), no second case line
 // (the print-shop case has no English page), no link to the Czech review of a real estate agency website. The three audit slides are English re-creations of the Czech ones (public/images/consulting/en/), the two other
 // example images are the original screenshots (Russian-language messages) with an English translation in the text below them.
-import { fmtCzk, PRICES, QUESTIONS_HOURS } from './consulting-shared';
+import { fmtCzk, PRICES_CONSULTING as PRICES, QUESTIONS_HOURS } from './consulting-shared';
 import { CASE_LINE } from './case-summary';
 import { START_PRICE } from './start-shared';
 import { FULLSEO_MONTHLY } from './fullseo-shared';
@@ -24,7 +24,7 @@ export const CONSULTING_EN = {
   heroAudit: 'Free audit',
 
   priceTitle: 'How much does an SEO consultation cost?',
-  priceAnswer: `An SEO consultation costs ${fmtCzk(PRICES.questions)} (approx. €80) per hour, or ${fmtCzk(PRICES.audit)} (approx. €120) with a website audit and a consultation without a time limit. In the audit variant I prepare the audit and the presentation within 2 business days of receiving your website, and then we go through it together. The consultation takes place online or in person in Prague.`,
+  priceAnswer: `An SEO consultation costs ${fmtCzk(PRICES.questions)} (approx. €120) per hour, or ${fmtCzk(PRICES.audit)} (approx. €200) with a website audit and a consultation without a time limit. In the audit variant I prepare the audit and the presentation within 2 business days of receiving your website, and then we go through it together. The consultation takes place online or in person in Prague.`,
   priceNote: 'All prices are indicative. The exact cost is determined individually based on the scope of the project. The main price is in Czech koruna; the euro amounts are only an estimate.',
   offers: [
     {

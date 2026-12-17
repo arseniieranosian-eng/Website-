@@ -31,7 +31,7 @@ const h1s = [...h.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => txt(m[1]));
 if (h1s.length !== 1 || h1s[0] !== H1) e(`H1: ${JSON.stringify(h1s)}`);
 const hs = [...h.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g)].map((m) => txt(m[1])).filter((x) => SECTIONS.includes(x));
 if (JSON.stringify(hs) !== JSON.stringify(SECTIONS)) e(`section order: ${JSON.stringify(hs)}`);
-if (!body.includes('from 2,000 CZK · online or in Prague')) e('price badge missing');
+if (!body.includes('from 3,000 CZK · online or in Prague')) e('price badge missing');
 for (const f of FORBIDDEN) if (body.includes(f)) e(`forbidden text: ${f}`);
 for (const l of LINKS) if (!h.includes(`href="${l}"`)) e(`missing internal link ${l}`);
 if (/<video|★|AggregateRating|ratingValue|VideoObject/.test(h)) e('video / stars / AggregateRating / VideoObject must not be on this page');
@@ -39,8 +39,8 @@ if (!/<table/.test(h)) e('comparison table must be HTML');
 const rows = [...h.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
 const EXPECT = [
   ['Option', 'Price', 'Duration', 'What you get'],
-  ['Answers to your questions', '2,000 CZK', '1 hour', 'Answers to your questions about your website and SEO and a short written summary after the call'],
-  ['Consultation + website audit', '3,000 CZK', 'No time limit', 'A website audit and a presentation with a 12-month action plan within 2 business days, then a consultation where we go through everything and I answer your questions'],
+  ['Answers to your questions', '3,000 CZK', '1 hour', 'Answers to your questions about your website and SEO and a short written summary after the call'],
+  ['Consultation + website audit', '5,000 CZK', 'No time limit', 'A website audit and a presentation with a 12-month action plan within 2 business days, then a consultation where we go through everything and I answer your questions'],
 ];
 if (JSON.stringify(rows) !== JSON.stringify(EXPECT)) e(`table: ${JSON.stringify(rows)}`);
 
@@ -58,11 +58,11 @@ if (JSON.stringify(sv.availableLanguage) !== '["cs","en","ru"]') e('availableLan
 const [o1, o2] = sv.offers;
 if (sv.offers.length !== 2 || o1.priceCurrency !== 'CZK' || o2.priceCurrency !== 'CZK') e('two CZK offers expected');
 const ps = o1.priceSpecification;
-if (!ps || ps.price !== '2000' || ps.priceCurrency !== 'CZK' || ps.referenceQuantity.value !== 1 || ps.referenceQuantity.unitCode !== 'HUR' || 'price' in o1) e('offer 1 must be 2000 CZK per 1 HUR via priceSpecification');
-if (o2.price !== '3000' || 'priceSpecification' in o2) e('offer 2 must be price 3000');
+if (!ps || ps.price !== '3000' || ps.priceCurrency !== 'CZK' || ps.referenceQuantity.value !== 1 || ps.referenceQuantity.unitCode !== 'HUR' || 'price' in o1) e('offer 1 must be 3000 CZK per 1 HUR via priceSpecification');
+if (o2.price !== '5000' || 'priceSpecification' in o2) e('offer 2 must be price 5000');
 for (const o of sv.offers) if (!body.includes(o.name) || !body.includes(o.description)) e(`offer not visible verbatim: ${o.name}`);
 if (/€|EUR/.test(JSON.stringify(ld))) e('no euro in JSON-LD');
-if (!body.includes('approx. €80') || !body.includes('approx. €120')) e('approximate euro amounts in the visible text');
+if (!body.includes('approx. €120') || !body.includes('approx. €200')) e('approximate euro amounts in the visible text');
 const cat = sv.hasOfferCatalog;
 const lis = (h.match(/<h2[^>]*>What is included in an SEO consultation\?<\/h2>\s*<ul class="checks">([\s\S]*?)<\/ul>/) || [, ''])[1];
 const incl = [...lis.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => txt(m[1]).replace(/ ([:,.])/g, '$1'));
@@ -76,7 +76,7 @@ if (ht) e('no HowTo on the English page');
 if (sv.provider['@id'] !== by('Person')['@id']) e('provider must reference Person');
 const rel = (sv.isRelatedTo ?? []).map((r) => r['@id']);
 for (const p of ['/en/3-month-start/', '/en/full-seo/']) if (!rel.includes(`${BASE}${p}#service`)) e(`isRelatedTo ${p}`);
-for (const [hd, ans] of [['How much does an SEO consultation cost?', 'An SEO consultation costs 2,000 CZK'], ['In which languages is the consultation held?', 'The consultation is held in Czech, English, Russian and Ukrainian']]) {
+for (const [hd, ans] of [['How much does an SEO consultation cost?', 'An SEO consultation costs 3,000 CZK'], ['In which languages is the consultation held?', 'The consultation is held in Czech, English, Russian and Ukrainian']]) {
   if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">${ans}`).test(h)) e(`answer-first: ${hd}`);
 }
 // The shared 50 000 Kč / 15 000 Kč come from one source

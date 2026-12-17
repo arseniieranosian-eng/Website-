@@ -55,6 +55,6 @@ for (const p of ['/en/maps/']) { // (the Start and Full SEO pages show their pri
   if (/\d[\d,]*\s?(CZK|EUR|€)|€\s?\d|Kč/.test(t)) e(`${p}: prices must not be added without the author's decision`);
 }
 const cons = txt((readFileSync('dist/en/consulting/index.html', 'utf8').match(/<main[\s\S]*?<\/main>/) || [''])[0]);
-if (!cons.includes('2,000 CZK (approx. €80) per hour, or 3,000 CZK (approx. €120)') || /rate of/.test(cons)) e('consulting prices stay as they are (no exchange-rate note without the author\'s date)');
+if (!cons.includes('3,000 CZK (approx. €120) per hour, or 5,000 CZK (approx. €200)') || /rate of/.test(cons)) e('consulting prices stay as they are (no exchange-rate note without the author\'s date)');
 if (errs.length) { console.error('✗ check-en-1:\n  - ' + errs.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-en-1: ok (19 English pages, ${seenDates} with lastmod, 7 Titles unified, English 404)`);

@@ -73,7 +73,7 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     },
     ru: {
       name: 'Консультации',
-      title: 'SEO-консультация и аудит: от 2 000 Kč | Eranosian',
+      title: 'SEO-консультация и аудит: от 3 000 Kč | Eranosian',
       description: 'Нужен независимый взгляд на SEO вашего сайта? Консультация онлайн или в Праге: ответы, аудит и план на 12 месяцев. Запишитесь.',
       h1: 'SEO консультация',
     },

@@ -3,8 +3,8 @@ export const fmtCzk = (n: number) => `${n.toLocaleString('en-US')} CZK`; // Engl
 export const fmtKc = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč`;
 
 export const PRICES = { questions: 2000, audit: 3000 } as const;
-// /konzultace/ (cs) only, brief of 17.12.2026: the other pages still read PRICES until the author updates them.
-export const PRICES_CS_PAGE = { questions: 3000, audit: 5000 } as const;
+// The four consultation pages (cs brief of 17.12.2026; en / ru / uk moved on 17.12.2026): the rest of the site still reads PRICES until the author updates it.
+export const PRICES_CONSULTING = { questions: 3000, audit: 5000 } as const;
 export const QUESTIONS_HOURS = 1;
 export const MIN_PRICE = Math.min(...Object.values(PRICES));
 

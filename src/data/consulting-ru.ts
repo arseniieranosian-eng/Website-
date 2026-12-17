@@ -1,7 +1,7 @@
 // Russian content of /ru/konsultacii/ (brief of 19.10.2026): an adaptation for Russian-speaking
 // business owners in Czechia, the EU and the USA, not a translation of the Czech page.
 // Prices come from consulting-shared.ts (one source for all languages).
-import { fmtKc, PRICES, type ConsultingContent } from './consulting-shared';
+import { fmtKc, PRICES_CONSULTING as PRICES, type ConsultingContent } from './consulting-shared';
 import { CASE_LINE, TYPO_LINE } from './case-summary';
 
 export const CONSULTING_RU: ConsultingContent = {
@@ -14,7 +14,7 @@ export const CONSULTING_RU: ConsultingContent = {
 
   priceTitle: 'Сколько стоит SEO консультация?',
   // Euro amounts are approximate and appear only in visible text (JSON-LD has CZK only).
-  priceAnswer: `Часовая SEO консультация стоит ${fmtKc(PRICES.questions)} (≈ €80). Консультация с подробным аудитом сайта и планом на 12 месяцев стоит ${fmtKc(PRICES.audit)} (≈ €120) и по времени не ограничена: аудит и презентацию с планом я готовлю в течение 2 рабочих дней после получения сайта, затем мы созваниваемся, я всё представляю и отвечаю на ваши вопросы.`,
+  priceAnswer: `Часовая SEO консультация стоит ${fmtKc(PRICES.questions)} (≈ €120). Консультация с подробным аудитом сайта и планом на 12 месяцев стоит ${fmtKc(PRICES.audit)} (≈ €200) и по времени не ограничена: аудит и презентацию с планом я готовлю в течение 2 рабочих дней после получения сайта, затем мы созваниваемся, я всё представляю и отвечаю на ваши вопросы.`,
   priceNote: 'Указанные цены ориентировочные. Точную стоимость определяю индивидуально, исходя из объёма проекта. Сумма в евро рассчитана по курсу на дату публикации, основная цена в кронах.',
   offers: [
     {

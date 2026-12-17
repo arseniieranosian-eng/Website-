@@ -1,5 +1,5 @@
 import { SITE } from '../data/site';
-import { PRICES, QUESTIONS_HOURS, type ConsultingContent } from '../data/consulting-shared';
+import { PRICES_CONSULTING as PRICES, QUESTIONS_HOURS, type ConsultingContent } from '../data/consulting-shared';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { ids } from './schema';

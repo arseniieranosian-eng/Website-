@@ -15,7 +15,7 @@ import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
 import { lastModified } from '../lib/lastmod';
 import { consultingSchemas } from '../lib/schema-consulting';
-import { fmtKc, fmtCzk, PRICES } from '../data/consulting-shared';
+import { fmtKc, fmtCzk, PRICES_CONSULTING } from '../data/consulting-shared';
 import { CONSULTING_RU } from '../data/consulting-ru';
 import { CONSULTING_UK } from '../data/consulting-uk';
 import { reviewsWithFallback } from '../data/reviews';
@@ -78,7 +78,7 @@ const others = [
           <article class="card offer">
             <ServiceArt kind={o.id} size={96} lang={lang} />
             <h3>{o.name}</h3>
-            <p class="price"><strong>{money(PRICES[o.id])}</strong> · {o.duration}</p>
+            <p class="price"><strong>{money(PRICES_CONSULTING[o.id])}</strong> · {o.duration}</p>
             <p>{o.cardText}</p>
             <a class="btn btn--secondary" href="#form" data-prefill={o.prefill}>{o.cta}</a>
           </article>

@@ -18,7 +18,7 @@ export const META_UK: Partial<Record<PageKey, PageMeta>> = {
   },
   consulting: {
     name: 'Консультації',
-    title: 'SEO-консультація й аудит: від 2 000 Kč | Eranosian',
+    title: 'SEO-консультація й аудит: від 3 000 Kč | Eranosian',
     description: 'Потрібен незалежний погляд на SEO сайту? Консультація онлайн або в Празі: відповіді, аудит і план на 12 місяців. Запишіться.',
     h1: 'SEO-консультація',
   },

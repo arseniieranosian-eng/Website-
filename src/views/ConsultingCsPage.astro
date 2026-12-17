@@ -12,7 +12,7 @@ import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
 import { lastModified } from '../lib/lastmod';
 import { consultingCsSchemas } from '../lib/schema-consulting-cs';
-import { fmtKc, fmtCzk, PRICES, PRICES_CS_PAGE } from '../data/consulting-shared';
+import { fmtKc, fmtCzk, PRICES_CONSULTING } from '../data/consulting-shared';
 import ConsultTopics from '../components/ConsultTopics.astro';
 import { TOPICS } from '../data/consult-topics';
 import { CONSULTING_CS } from '../data/consulting-cs';
@@ -24,7 +24,7 @@ interface Props { lang?: 'cs' | 'en' }
 const lang = Astro.props.lang ?? 'cs';
 const C: typeof CONSULTING_CS = (lang === 'en' ? CONSULTING_EN : CONSULTING_CS) as any;
 const money = lang === 'en' ? fmtCzk : fmtKc;
-const PRICE = lang === 'en' ? PRICES : PRICES_CS_PAGE; // the English page keeps the old prices until the author updates it
+const PRICE = PRICES_CONSULTING;
 const site = Astro.site!;
 
 // Visible date and JSON-LD dateModified both come from git (see lib/lastmod.ts).

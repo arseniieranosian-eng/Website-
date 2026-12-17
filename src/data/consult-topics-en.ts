@@ -1,5 +1,5 @@
-// Topic selector of the en consultation page. The prices are those shown in this page's own price table (shared PRICES), so the block follows them when the author updates them.
-import { fmtCzk, PRICES } from './consulting-shared';
+// Topic selector of the en consultation page. The prices are those shown in this page's own price table (PRICES_CONSULTING), so the block always matches it.
+import { fmtCzk, PRICES_CONSULTING as PRICES } from './consulting-shared';
 
 const hour = fmtCzk(PRICES.questions);
 const audit = fmtCzk(PRICES.audit);
