@@ -1,8 +1,8 @@
 ---
-// Mini-diagnostic "Je pro vás SEO start?" of /start-3-mesice/ (brief of 18.12.2026): 2-3 questions -> one card (Start / Full SEO / consultation).
+// Mini-diagnostic of the Start pages (cs "Je pro vás SEO start?"; brief of 18.12.2026, en / ru / uk translated): 2-3 questions -> one card (Start / Full SEO / consultation).
 // Inline script: no network, no storage, no analytics; the answers are never sent anywhere. Without JS only the <noscript> line is shown.
-import { path } from '../i18n/routes';
-interface Props { D: any; lang: 'cs' }
+import { path, type Lang } from '../i18n/routes';
+interface Props { D: any; lang: Lang }
 const { D, lang } = Astro.props;
 const href = (k: string) => (k === 'start' ? '#form' : path(k as any, lang));
 ---

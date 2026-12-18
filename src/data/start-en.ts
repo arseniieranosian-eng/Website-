@@ -4,6 +4,9 @@
 // No Offer / price markup in JSON-LD. No Czech articles or niches are linked.
 import { CASE_LINE, TYPO_LINE_EN, EDU_LINE_EN, HALF_LINE_EN } from './case-summary';
 import { CONSULTING_EN } from './consulting-en';
+import { fmtCzk, PRICES_CONSULTING } from './consulting-shared';
+import { START_PRICE } from './start-shared';
+import { FULLSEO_MONTHLY } from './fullseo-shared';
 
 export const START_EN_UPDATED = '2026-11-03'; // the visible date is set by hand by the author (the previous value of the page is kept)
 
@@ -21,6 +24,37 @@ export const START_EN = {
   priceTitle: 'How much does the 3-month SEO start cost?',
   priceAnswer: 'The 3-month SEO start costs 50,000 CZK (approx. €2,050). Payment: 25,000 CZK (approx. €1,020) at the start and 25,000 CZK (approx. €1,020) by agreement.',
   priceNote: 'Prices are in Czech koruna (CZK). Approximate EUR amounts use the Czech National Bank rate of 27 November 2026 (24.435 CZK per EUR).',
+
+  // Mini-diagnostic after the "who is it for" block (brief of 18.12.2026, translated from start-cs.ts). Prices come from the shared constants.
+  diagnostic: {
+    title: 'Is the SEO start right for you?',
+    lead: 'Answer 2–3 questions and see which service fits your website.',
+    steps: {
+      q1: { question: 'Do you have a website or an online shop?', options: [
+        { text: 'Yes, I have a website', next: 'q2', crumb: 'I have a website' },
+        { text: 'No, I am only planning one', next: 'consulting', crumb: 'Only planning' },
+      ] },
+      q2: { question: "What is the current state of your website's SEO?", options: [
+        { text: 'I have never worked on SEO systematically', next: 'start', crumb: 'No SEO system' },
+        { text: 'Traffic dropped after a redesign or migration', next: 'start', crumb: 'Drop after redesign' },
+        { text: 'SEO is already running and I want to grow further', next: 'q3', crumb: 'SEO already running' },
+        { text: 'I am not sure, I need to get my bearings', next: 'consulting', crumb: 'Need to get oriented' },
+      ] },
+      q3: { question: 'How long have you been doing SEO?', options: [
+        { text: 'Less than 6 months', next: 'start', crumb: 'Less than 6 months' },
+        { text: 'More than 6 months', next: 'fullSeo', crumb: 'More than 6 months' },
+      ] },
+    },
+    results: {
+      start: { verdict: 'A 3-month SEO start fits your situation.', title: 'A 3-month SEO start', text: `An intensive three-month programme: audit, structure, key pages, maps and measurement. Price: ${fmtCzk(START_PRICE)} (approx. €2,050).`, cta: 'I am interested in the SEO start' },
+      fullSeo: { verdict: 'A 12-month Full SEO fits your website.', title: 'Full SEO for 12 months', text: `A year-long cooperation with a monthly strategy, content, link building and regular reports. From ${fmtCzk(FULLSEO_MONTHLY)} per month (approx. €610).`, cta: 'Learn more about Full SEO' },
+      consulting: { verdict: 'Get advice first: we will go through your website and suggest next steps.', title: 'SEO consultation', text: `We will go through your website, answer your questions and suggest next steps. From ${fmtCzk(PRICES_CONSULTING.questions)} (approx. €120).`, cta: 'Book a consultation' },
+    },
+    pathLabel: 'Your answers:',
+    disclaimer: 'Indicative guidance only: we will choose the exact format after getting to know your website.',
+    restart: 'Start again',
+    noscript: { before: 'To choose a service, enable JavaScript or go to the ', link: 'consultation', after: '.' },
+  },
 
   forWhomTitle: 'Who is it for?',
   forWhom: [

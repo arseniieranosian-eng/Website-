@@ -1,7 +1,8 @@
 // Russian content of /ru/start-3-mesyaca/ (brief of 19.10.2026): an adaptation for Russian-speaking
 // business owners in Czechia, the EU and the USA, not a translation of the Czech page.
 // Prices come from start-shared.ts (one source for all languages).
-import { fmtKc } from './consulting-shared';
+import { fmtKc, PRICES_CONSULTING } from './consulting-shared';
+import { FULLSEO_MONTHLY } from './fullseo-shared';
 import { START_PAYMENTS, START_PRICE } from './start-shared';
 import { CONSULTING_RU } from './consulting-ru';
 import { CASE_LINE, TYPO_LINE, EDU_LINE, SEASON_LINE } from './case-summary';
@@ -59,6 +60,37 @@ export const START_RU = {
   resultsTitle: 'Когда будут первые результаты?',
   resultsAnswer: 'Срок и результат гарантировать нельзя, потому что всё зависит от состояния сайта, конкуренции и объёма правок. Сначала проходит бесплатный технический аудит: он показывает ошибки индексации и дубли страниц. По его итогам согласуется порядок работ. Назвать срок я не могу, поэтому не указываю его.',
   resultsNote: '',
+
+  // Mini-diagnostic after the "who is it for" block (brief of 18.12.2026, translated from start-cs.ts). Prices come from the shared constants.
+  diagnostic: {
+    title: 'Подходит ли вам SEO-старт?',
+    lead: 'Ответьте на 2–3 вопроса, и вы узнаете, какая услуга подойдёт для вашего сайта.',
+    steps: {
+      q1: { question: 'Есть ли у вас сайт или интернет-магазин?', options: [
+        { text: 'Да, сайт есть', next: 'q2', crumb: 'Сайт есть' },
+        { text: 'Нет, пока только планирую', next: 'consulting', crumb: 'Пока планирую' },
+      ] },
+      q2: { question: 'В каком состоянии SEO вашего сайта сейчас?', options: [
+        { text: 'SEO системно не занимался(-лась)', next: 'start', crumb: 'SEO без системы' },
+        { text: 'После редизайна или миграции упал трафик', next: 'start', crumb: 'Падение после редизайна' },
+        { text: 'SEO уже идёт, хочу расти дальше', next: 'q3', crumb: 'SEO уже идёт' },
+        { text: 'Не знаю, нужно сориентироваться', next: 'consulting', crumb: 'Нужно сориентироваться' },
+      ] },
+      q3: { question: 'Как давно вы занимаетесь SEO?', options: [
+        { text: 'Меньше 6 месяцев', next: 'start', crumb: 'Меньше 6 месяцев' },
+        { text: 'Больше 6 месяцев', next: 'fullSeo', crumb: 'Больше 6 месяцев' },
+      ] },
+    },
+    results: {
+      start: { verdict: 'Для вашей ситуации подходит SEO-старт на 3 месяца.', title: 'SEO-старт на 3 месяца', text: `Трёхмесячная интенсивная программа: аудит, структура, главные страницы, карты и измерения. Стоимость ${price}.`, cta: 'Хочу SEO-старт' },
+      fullSeo: { verdict: 'Для вашего сайта подходит Full SEO на 12 месяцев.', title: 'Full SEO на 12 месяцев', text: `Годовое сотрудничество с ежемесячной стратегией, контентом, линкбилдингом и регулярными отчётами. От ${fmtKc(FULLSEO_MONTHLY)} в месяц.`, cta: 'Узнать больше о Full SEO' },
+      consulting: { verdict: 'Сначала проконсультируйтесь: разберём ваш сайт и предложим следующие шаги.', title: 'SEO-консультация', text: `Разберём ваш сайт, ответим на вопросы и предложим следующие шаги. От ${fmtKc(PRICES_CONSULTING.questions)}.`, cta: 'Заказать консультацию' },
+    },
+    pathLabel: 'Ваши ответы:',
+    disclaimer: 'Ориентировочная подсказка — конкретный формат выберем после знакомства с вашим сайтом.',
+    restart: 'Начать заново',
+    noscript: { before: 'Чтобы выбрать услугу, включите JavaScript или перейдите на страницу ', link: 'консультации', after: '.' },
+  },
 
   forWhomTitle: 'Для кого подходит продвижение на 3 месяца?',
   forWhom: [

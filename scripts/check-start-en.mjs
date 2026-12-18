@@ -24,8 +24,9 @@ if (lead !== 'An intensive first stage of SEO: for 3 months I work fully on your
 const badge = inl((main.match(/<p class="price-badge">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (badge !== '50,000 CZK (approx. €2,050) · 3 months · weekly reports' || w(badge) !== 10) e(`badge ${w(badge)}`);
 if (!/On this page/.test(main)) e('table of contents');
+// 18.12.2026: the mini-diagnostic adds one H2 ("Is the SEO start right for you?") and the consultation price (€120).
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-const want = ['How much does the 3-month SEO start cost?', 'Who is it for?', 'What is included in the price?', 'Are the Google and Mapy.com profiles part of the package?', 'How it works', 'When will the first results come?', 'Do you guarantee first place on Google?', '3-month start, or Full SEO for a year?', 'What has it brought clients?', 'What clients say', 'Why do clients trust me?', 'Questions about the 3-month start', 'Consultation first?', 'Send an enquiry', 'Other services'];
+const want = ['How much does the 3-month SEO start cost?', 'Who is it for?', 'Is the SEO start right for you?', 'What is included in the price?', 'Are the Google and Mapy.com profiles part of the package?', 'How it works', 'When will the first results come?', 'Do you guarantee first place on Google?', '3-month start, or Full SEO for a year?', 'What has it brought clients?', 'What clients say', 'Why do clients trust me?', 'Questions about the 3-month start', 'Consultation first?', 'Send an enquiry', 'Other services'];
 if (h2.join('|') !== want.join('|')) e(`H2: ${h2}`);
 const ans = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]));
 if (w(ans[0]) !== 24 || ans[0] !== 'The 3-month SEO start costs 50,000 CZK (approx. €2,050). Payment: 25,000 CZK (approx. €1,020) at the start and 25,000 CZK (approx. €1,020) by agreement.') e(`price answer ${w(ans[0])}`);
@@ -65,10 +66,10 @@ if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i)
 const body = txt(main);
 if (/4[–-]8 weeks|months 3[–-]6|ideal first step|paid per result|scaling the reach|significant share|\bEU\b|guarantee(?!d honestly| first place| first| first place on)/i.test(body.replace(/Do you guarantee first place on Google\?|cannot be guaranteed honestly|First place cannot be guaranteed/g, ''))) e(`forbidden wording: ${body.match(/4[–-]8 weeks|months 3[–-]6|ideal first step|paid per result|scaling the reach|significant share|\bEU\b/i)}`);
 const eur = [...body.matchAll(/€\s?[\d,]+/g)].map((m) => m[0].replace(/\s/g, ''));
-if (eur.some((x) => !['€2,050', '€1,020', '€610'].includes(x))) e(`EUR amounts: ${eur}`);
+if (eur.some((x) => !['€2,050', '€1,020', '€610', '€120'].includes(x))) e(`EUR amounts: ${eur}`);
 if ([...body.matchAll(/[\d,]+ CZK \(approx\./g)].length < 4) e('CZK amounts with approx. EUR');
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
 if (links.some((l) => (/^\/(?!en\/)/.test(l) && l !== '/start-3-mesice/') || /\/blog\/|seo-pro-/.test(l))) e(`links to non-English pages: ${links.filter((l) => /^\/(?!en\/)/.test(l))}`);
 if (/[ěščřžýáíéúůďťň]/.test(body.replace(/Czech/g, ''))) e('Czech letters');
 if (errs.length) { console.error('✗ check-start-en:\n  - ' + errs.join('\n  - ')); process.exit(1); }
-console.log('✓ check-start-en: ok (15 H2, 6 FAQ, 4 cases, 4 Other services)');
+console.log('✓ check-start-en: ok (16 H2, 6 FAQ, 4 cases, 4 Other services)');
