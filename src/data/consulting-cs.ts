@@ -147,7 +147,7 @@ export const CONSULTING_CS = {
     serviceName: 'SEO konzultace',
     serviceType: 'SEO konzultace',
     audience: 'Majitelé firem, firmy před redesignem nebo migrací webu',
-    availableLanguage: ['cs', 'en', 'ru'],
+    availableLanguage: ['cs', 'en', 'ru', 'uk'],
     areaServed: [
       { '@type': 'Country', name: 'Česko' },
       { '@type': 'Country', name: 'Spojené státy' },

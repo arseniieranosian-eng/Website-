@@ -147,7 +147,7 @@ export const CONSULTING_EN = {
     serviceName: 'SEO consultation',
     serviceType: 'SEO consultation',
     audience: 'Business owners, companies before a website redesign or migration',
-    availableLanguage: ['cs', 'en', 'ru'],
+    availableLanguage: ['cs', 'en', 'ru', 'uk'],
     areaServed: [
       { '@type': 'Country', name: 'Czechia' },
       { '@type': 'Country', name: 'United States' },

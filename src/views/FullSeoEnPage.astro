@@ -39,7 +39,7 @@ const others = [
 ] as const;
 const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base {...pageProps('fullSeo', lang)} schema={[serviceSchema(site, m.name, m.description, path('fullSeo', lang)), faqLd]}>
+<Base {...pageProps('fullSeo', lang)} schema={[{ ...serviceSchema(site, m.name, m.description, path('fullSeo', lang)), areaServed: [{ '@type': 'Country', name: 'Czechia' }, { '@type': 'Country', name: 'United States' }, { '@type': 'AdministrativeArea', name: 'European Union' }] }, faqLd]}>
   <!-- HERO -->
   <section class="page-hero">
     <div class="container hero-art-split">

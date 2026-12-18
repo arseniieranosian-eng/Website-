@@ -75,7 +75,8 @@ const date = h.match(/Aktualizováno: <time datetime="([^"]+)">([^<]+)<\/time>/)
 if (!date || date[1] !== wp.dateModified) e(`dateModified ${wp.dateModified} != visible ${date && date[1]}`);
 if (!body.includes(sv.description)) e('Service.description not visible');
 if (sv.name !== H1) e('Service.name');
-if (JSON.stringify(sv.availableLanguage) !== '["cs","en","ru"]') e('availableLanguage');
+// 17.12.2026: the page text says the consultation is held in Ukrainian too, so "uk" is listed.
+if (JSON.stringify(sv.availableLanguage) !== '["cs","en","ru","uk"]') e('availableLanguage');
 const [o1, o2] = sv.offers;
 if (sv.offers.length !== 2 || o1.priceCurrency !== 'CZK' || o2.priceCurrency !== 'CZK') e('two CZK offers expected');
 const ps = o1.priceSpecification;
