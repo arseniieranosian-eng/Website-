@@ -1,0 +1,79 @@
+---
+// Mini-diagnostic "Je pro vás SEO start?" of /start-3-mesice/ (brief of 18.12.2026): 2-3 questions -> one card (Start / Full SEO / consultation).
+// Inline script: no network, no storage, no analytics; the answers are never sent anywhere. Without JS only the <noscript> line is shown.
+import { path } from '../i18n/routes';
+interface Props { D: any; lang: 'cs' }
+const { D, lang } = Astro.props;
+const href = (k: string) => (k === 'start' ? '#form' : path(k as any, lang));
+---
+<div class="diagnostic" data-diagnostic hidden>
+  {Object.entries(D.steps).map(([id, s]: [string, any]) => (
+    <fieldset class="diagnostic__step" data-step={id} hidden={id !== 'q1'}>
+      <legend class="diagnostic__q">{s.question}</legend>
+      <div class="diagnostic__options">
+        {s.options.map((o: any) => <button type="button" class="diagnostic__opt" aria-pressed="false" data-next={o.next} data-crumb={o.crumb}>{o.text}</button>)}
+      </div>
+    </fieldset>
+  ))}
+  <div aria-live="polite">
+    {Object.entries(D.results).map(([id, r]: [string, any]) => (
+      <div class="diagnostic__result" data-result={id} hidden>
+        <p class="diagnostic__verdict">{r.verdict}</p>
+        <div class="card">
+          <p class="diagnostic__path" data-path>{D.pathLabel}</p>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+          <p><a class="btn btn--primary" href={href(id)}>{r.cta}</a></p>
+        </div>
+        <p class="muted small">{D.disclaimer}</p>
+      </div>
+    ))}
+  </div>
+  <p class="diagnostic__restart" data-restart hidden><button type="button" class="btn btn--secondary">{D.restart}</button></p>
+</div>
+<noscript><p class="muted">{D.noscript.before}<a href={path('consulting', lang)}>{D.noscript.link}</a>{D.noscript.after}</p></noscript>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-diagnostic]');
+  if (!root) return;
+  var steps = {}, results = {};
+  root.querySelectorAll('[data-step]').forEach(function (el) { steps[el.dataset.step] = el; });
+  root.querySelectorAll('[data-result]').forEach(function (el) { results[el.dataset.result] = el; });
+  var restart = root.querySelector('[data-restart]');
+  var path = [];
+  function show(el) {
+    if (!el.hidden) { el.classList.add('is-in'); return; }
+    el.hidden = false; el.classList.remove('is-in');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); });
+  }
+  function hide(el) { el.hidden = true; el.classList.remove('is-in'); }
+  function render() {
+    var vis = {}, cur = 'q1', i, k;
+    for (i = 0; i < path.length; i++) { vis[cur] = path[i]; cur = path[i].dataset.next; }
+    var isResult = !!results[cur];
+    for (k in steps) {
+      if (k in vis || (!isResult && k === cur)) show(steps[k]); else hide(steps[k]);
+      steps[k].querySelectorAll('.diagnostic__opt').forEach(function (b) { b.setAttribute('aria-pressed', b === vis[k] ? 'true' : 'false'); });
+    }
+    for (k in results) { if (isResult && k === cur) show(results[k]); else hide(results[k]); }
+    if (isResult) {
+      var label = results[cur].querySelector('[data-path]');
+      if (!label.dataset.base) label.dataset.base = label.textContent;
+      label.textContent = label.dataset.base + ' ' + path.map(function (b) { return b.dataset.crumb; }).join(' → ');
+      show(restart);
+    } else hide(restart);
+  }
+  root.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.diagnostic__opt');
+    if (b) {
+      var step = b.closest('[data-step]').dataset.step, cut = path.length, i;
+      for (i = 0; i < path.length; i++) { if (path[i].closest('[data-step]').dataset.step === step) { cut = i; break; } }
+      var again = cut < path.length && path[cut] === b;
+      path = path.slice(0, cut); if (!again) path.push(b); render(); return;
+    }
+    if (ev.target.closest('[data-restart]')) { path = []; render(); }
+  });
+  root.hidden = false;
+  show(steps.q1);
+})();
+</script>

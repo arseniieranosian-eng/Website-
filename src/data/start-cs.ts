@@ -1,6 +1,6 @@
 // Czech content of /start-3-mesice/ (brief of 19.10.2026): an adaptation for the Czech market, not a
 // translation of the Russian page. Prices come from start-shared.ts / fullseo-shared.ts / maps-shared.ts.
-import { fmtKc } from './consulting-shared';
+import { fmtKc, PRICES_CONSULTING } from './consulting-shared';
 import { START_PAYMENTS, START_PRICE } from './start-shared';
 import { FULLSEO_MONTHLY } from './fullseo-shared';
 import { MAPS_MIN_MONTHS } from './maps-shared';
@@ -29,6 +29,37 @@ export const START_CS = {
   priceNote: 'Uvedené ceny jsou orientační. Přesnou cenu stanovím individuálně podle rozsahu projektu.',
   // JSON-LD Offer.description: the first FAQ answer without its final period.
   offerTerms: `${price}, ${payment}`,
+
+  // Mini-diagnostic between "Pro koho" and "Co je v ceně" (brief of 18.12.2026). Prices come from the shared constants.
+  diagnostic: {
+    title: 'Je pro vás SEO start?',
+    lead: 'Odpovězte na 2–3 otázky a zjistíte, která služba se hodí pro váš web.',
+    steps: {
+      q1: { question: 'Máte web nebo e-shop?', options: [
+        { text: 'Ano, mám web', next: 'q2', crumb: 'Mám web' },
+        { text: 'Ne, teprve plánuji', next: 'consulting', crumb: 'Teprve plánuji' },
+      ] },
+      q2: { question: 'Jaký je aktuální stav SEO vašeho webu?', options: [
+        { text: 'SEO jsem nikdy systematicky neřešil/a', next: 'start', crumb: 'SEO bez systému' },
+        { text: 'Po redesignu nebo migraci klesla návštěvnost', next: 'start', crumb: 'Pokles po redesignu' },
+        { text: 'SEO už běží a chci růst dál', next: 'q3', crumb: 'SEO už běží' },
+        { text: 'Nevím, potřebuji se zorientovat', next: 'consulting', crumb: 'Potřebuji se zorientovat' },
+      ] },
+      q3: { question: 'Jak dlouho SEO děláte?', options: [
+        { text: 'Méně než 6 měsíců', next: 'start', crumb: 'Méně než 6 měsíců' },
+        { text: 'Déle než 6 měsíců', next: 'fullSeo', crumb: 'Déle než 6 měsíců' },
+      ] },
+    },
+    results: {
+      start: { verdict: 'Pro vaši situaci se hodí SEO start na 3 měsíce.', title: 'SEO start na 3 měsíce', text: `Tříměsíční intenzivní program: audit, struktura, hlavní stránky, mapy a měření. Cena ${price}.`, cta: 'Mám zájem o SEO start' },
+      fullSeo: { verdict: 'Pro váš web se hodí Full SEO na 12 měsíců.', title: 'Full SEO na 12 měsíců', text: `Roční spolupráce s měsíční strategií, obsahem, linkbuildingem a pravidelnými reporty. Od ${fmtKc(FULLSEO_MONTHLY)} měsíčně.`, cta: 'Zjistit více o Full SEO' },
+      consulting: { verdict: 'Nejdřív se poraďte — projdeme váš web a navrhneme další kroky.', title: 'SEO konzultace', text: `Projdeme váš web, zodpovíme otázky a navrhneme další kroky. Od ${fmtKc(PRICES_CONSULTING.questions)}.`, cta: 'Objednat konzultaci' },
+    },
+    pathLabel: 'Vaše odpovědi:',
+    disclaimer: 'Orientační doporučení — konkrétní formát zvolíme po seznámení s vaším webem.',
+    restart: 'Začít znovu',
+    noscript: { before: 'Pro výběr služby zapněte JavaScript nebo přejděte na stránku ', link: 'konzultace', after: '.' },
+  },
 
   forWhomTitle: 'Pro koho je SEO start vhodný?',
   forWhom: [
