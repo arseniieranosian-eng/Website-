@@ -9,7 +9,9 @@ const CS_PATH = '/seo-pro-zubni-ordinace-praha/';
 const H1 = 'SEO и GEO/AEO для стоматологий в Праге: заявки из Google и ИИ';
 const TITLE = 'SEO для стоматологий Прага от 24 000 Kč/мес';
 const SECTIONS = [H1, 'Что я делаю для стоматологии?', 'Как проходит сотрудничество?', 'Сколько это стоит?', 'Что я увидел на сайтах стоматологий в Праге?', 'Кому SEO имеет смысл, а кому нет?', 'Что такое запись через ZnamyLekar.cz и почему я учитываю её у клиники?', 'Частые вопросы', 'Другие статьи', 'Хотите узнать, какие технические ошибки есть на вашем сайте?'];
-const CS_LINKS = ['/blog/kolik-stoji-seo-pro-zubni-ordinaci/', '/blog/slabe-seo-konkurence-zubni-ordinace/', '/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/web-ordinace-nebo-mapy-a-katalogy/', '/blog/faq-na-webu-zubni-ordinace/'];
+// 19.12.2026: kolik-stoji and slabe-seo have Russian translations now (RU_BLOG_LINKS); the other three stay Czech
+const RU_BLOG_LINKS = ['/ru/blog/skolko-stoit-seo-dlya-stomatologii/', '/ru/blog/slabaya-seo-konkurenciya-stomatologii/', '/ru/blog/stomatologiya-na-kartah-chto-ya-obnaruzhil/'];
+const CS_LINKS = ['/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/web-ordinace-nebo-mapy-a-katalogy/', '/blog/faq-na-webu-zubni-ordinace/'];
 const RU_LINKS = ['/ru/besplatnyj-audit/', '/ru/konsultacii/', '/ru/start-3-mesyaca/', '/ru/full-seo/', '/ru/karty/', '/ru/obo-mne/'];
 const FORBIDDEN = ['(?<!не )гарантирую', 'гарантированно(?![а-я])', 'первое место', 'SEO агентств', 'лучш', 'рекомендуем', 'заруча'];
 const dec = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -50,7 +52,8 @@ for (const l of CS_LINKS) {
   const m = links.find((x) => x[1] === l);
   if (!m) e(`missing Czech link ${l}`); else if (!/lang="cs"/.test(m[0])) e(`Czech link without lang="cs": ${l}`);
 }
-if (hrefs.some((l) => /^\/ru\/blog\//.test(l))) e('link to a Russian blog page that does not exist');
+for (const l of RU_BLOG_LINKS) if (!hrefs.includes(l)) e(`missing Russian article link ${l}`);
+if (hrefs.some((l) => /^\/ru\/blog\//.test(l) && !RU_BLOG_LINKS.includes(l) && l !== '/ru/blog/')) e('link to an unexpected Russian blog page');
 if (hrefs.some((l) => /^\/(?!ru\/)/.test(l) && !CS_LINKS.includes(l) && l !== '/blog/')) e(`unexpected Czech link: ${hrefs.filter((l) => /^\/(?!ru\/)/.test(l) && !CS_LINKS.includes(l) && l !== '/blog/')}`);
 // same dates as the Czech page
 const csTxt = txt((cs.match(/<main[\s\S]*?<\/main>/) || [cs])[0]);

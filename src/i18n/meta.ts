@@ -407,7 +407,12 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'Kolik stojí SEO pro zubní ordinaci a z čeho se cena skládá?',
     },
     en: { name: 'How much SEO costs for a dental practice', title: 'How much SEO costs for a dental practice', description: 'How much SEO costs for a dental practice', h1: 'How much does SEO cost for a dental practice?' },
-    ru: { name: 'Сколько стоит SEO для стоматологии', title: 'Сколько стоит SEO для стоматологии', description: 'Сколько стоит SEO для стоматологии', h1: 'Сколько стоит SEO для стоматологии?' },
+    ru: {
+      name: 'Сколько стоит SEO для стоматологии',
+      title: 'Цена SEO для стоматологии от 24 000 Kč/мес',
+      description: 'Цены на SEO для стоматологий: консультация, Start на 3 месяца и Full SEO. Из чего складывается цена и что она включает.',
+      h1: 'Сколько стоит SEO для стоматологии и из чего складывается цена?',
+    },
     uk: { name: 'Скільки коштує SEO для стоматології', title: 'Скільки коштує SEO для стоматології', description: 'Скільки коштує SEO для стоматології', h1: 'Скільки коштує SEO для стоматології?' },
   },
   postKolikStojiElectronics: {
@@ -554,7 +559,12 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'Co jsem zjistil v kartách Google Maps a Mapy.com pro „stomatologie v Praze“',
     },
     en: { name: 'Dentistry on maps: what I found', title: 'Dentistry on maps: what I found', description: 'Dentistry on maps: what I found', h1: 'What I found in Google Maps and Mapy.com cards for "stomatologie v Praze"' },
-    ru: { name: 'Стоматология на картах: что я обнаружил', title: 'Стоматология на картах: что я обнаружил', description: 'Стоматология на картах: что я обнаружил', h1: 'Что я обнаружил в карточках Google Maps и Mapy.com по запросу «stomatologie v Praze»' },
+    ru: {
+      name: 'Что я обнаружил в карточках Google Maps и Mapy.com по запросу «stomatologie v Praze»',
+      title: 'Стоматология на картах: что нашёл | Eranosian',
+      description: 'На 21.11.2026 я просмотрел в Google Maps и на Mapy.com по 15 карточек запроса «stomatologie v Praze» и записал, что в них видно.',
+      h1: 'Что я обнаружил в карточках Google Maps и Mapy.com по запросу «stomatologie v Praze»',
+    },
   },
   postDentalProfile: {
     cs: {
@@ -585,7 +595,12 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'Co jsem zjistil ve výsledcích Googlu a Seznamu pro „stomatologie v Praze“',
     },
     en: { name: 'Weak SEO competitors of dental practices', title: 'Weak SEO competitors of dental practices', description: 'Weak SEO competitors of dental practices', h1: 'Why do dental practices with weak SEO rank ahead?' },
-    ru: { name: 'Слабое SEO у конкурентов-стоматологий', title: 'Слабое SEO у конкурентов-стоматологий', description: 'Слабое SEO у конкурентов-стоматологий', h1: 'Почему в поиске выше и стоматологии со слабым SEO?' },
+    ru: {
+      name: 'Что я обнаружил в выдаче Google и Seznam по запросу «stomatologie v Praze»',
+      title: 'Стоматология в Праге: что я обнаружил | Eranosian',
+      description: 'На 15.11.2026 просмотрел по 30 результатов Google и Seznam по запросу «stomatologie v Praze» и посчитал, что на сайтах.',
+      h1: 'Что я обнаружил в выдаче Google и Seznam по запросу «stomatologie v Praze»',
+    },
   },
   postDupEshop: {
     cs: {

@@ -21,7 +21,7 @@ const cfg = {
   moreLead: 'Another article on why an agency website gets no enquiries.',
   sources: ['https://developers.google.com/search/docs/specialty/international/localized-versions', 'https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites', 'https://support.google.com/webmasters/answer/9012289'],
 };
-// 19.12.2026: the observation was recounted after the Russian dental page joined its Czech pair (95 -> 97 addresses); the sources-checked date (28 November 2026) is unchanged.
+// 19.12.2026: the observation was recounted after the Russian dental page joined its Czech pair (95 -> 97 -> 103 addresses: the three translated dental articles joined their Czech pairs); the sources-checked date (28 November 2026) is unchanged.
 const OBS_RX = /^On 19 December 2026 I checked the language versions of this site in the built pages and in the sitemap: (\d+) addresses in (\d+) languages\. Every address has a built page, and every version lists itself and the other versions\. This is a check of one site on one day, not a rule for other sites\.$/;
 const res = checkEnArticle(cfg);
 const { errs, answers, main } = res;

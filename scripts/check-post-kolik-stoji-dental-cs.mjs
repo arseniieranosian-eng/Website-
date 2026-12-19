@@ -15,7 +15,8 @@ if (desc.length !== 107 || desc !== 'Ceny SEO pro zubní ordinace: konzultace, S
 if (h1 !== 'Kolik stojí SEO pro zubní ordinaci a z čeho se cena skládá?' || h1.length !== 59) e(`H1 ${h1.length}`);
 if (title === h1) e('title differs from H1');
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/blog/kolik-stoji-seo-pro-zubni-ordinaci/">')) e('canonical');
-if (/<link[^>]*rel="alternate"[^>]*hreflang/.test(h)) e('no hreflang link tags');
+// 19.12.2026: the RU translation exists, so the pair is exactly cs + ru + x-default (before it: none)
+if ((h.match(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]+"/g) || []).map((x) => x.match(/hreflang="([^"]+)"/)[1]).sort().join(',') !== 'cs,ru,x-default') e('hreflang: cs,ru,x-default');
 // questions and answers
 const h2s = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
 if (h2s.length !== 8 || h2s.some((x) => !x.endsWith('?') && x !== 'Časté otázky' && x !== 'Další články')) e('H2: ' + JSON.stringify(h2s));

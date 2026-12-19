@@ -87,6 +87,7 @@ import PostPairsCsPage from '../views/PostPairsCsPage.astro';
 import PostRealtyCsPage from '../views/PostRealtyCsPage.astro';
 import PostKolikStojiGamingCsPage from '../views/PostKolikStojiGamingCsPage.astro';
 import PostKolikStojiDentalCsPage from '../views/PostKolikStojiDentalCsPage.astro';
+import PostKolikStojiDentalRuPage from '../views/PostKolikStojiDentalRuPage.astro';
 import PostKolikStojiElectronicsCsPage from '../views/PostKolikStojiElectronicsCsPage.astro';
 import PostKolikStojiRealtyCsPage from '../views/PostKolikStojiRealtyCsPage.astro';
 import PostRealtyNoLeadsCsPage from '../views/PostRealtyNoLeadsCsPage.astro';
@@ -126,9 +127,11 @@ import PostAccNoEnquiriesEnPage from '../views/PostAccNoEnquiriesEnPage.astro';
 import PostAccServicePageEnPage from '../views/PostAccServicePageEnPage.astro';
 import PostOneTimeCsPage from '../views/PostOneTimeCsPage.astro';
 import PostDentalMapsObsCsPage from '../views/PostDentalMapsObsCsPage.astro';
+import PostDentalMapsObsRuPage from '../views/PostDentalMapsObsRuPage.astro';
 import PostDentalProfileCsPage from '../views/PostDentalProfileCsPage.astro';
 import PostCncObrabeniCsPage from '../views/PostCncObrabeniCsPage.astro';
 import PostWeakSeoDentalCsPage from '../views/PostWeakSeoDentalCsPage.astro';
+import PostWeakSeoDentalRuPage from '../views/PostWeakSeoDentalRuPage.astro';
 import PostWeakSeoRealtyCsPage from '../views/PostWeakSeoRealtyCsPage.astro';
 import PostWeakSeoRealtyRuPage from '../views/PostWeakSeoRealtyRuPage.astro';
 import PostFaqDentalCsPage from '../views/PostFaqDentalCsPage.astro';
@@ -209,6 +212,7 @@ const View = props.key && !isService(props.key) && !(props.key === 'home' && (pr
 {props.key === 'postKolikStojiRealty' && props.lang === 'cs' && <PostKolikStojiRealtyCsPage />}
 {props.key === 'postKolikStojiElectronics' && props.lang === 'cs' && <PostKolikStojiElectronicsCsPage />}
 {props.key === 'postKolikStojiDental' && props.lang === 'cs' && <PostKolikStojiDentalCsPage />}
+{props.key === 'postKolikStojiDental' && props.lang === 'ru' && <PostKolikStojiDentalRuPage />}
 {props.key === 'postKolikStojiGaming' && props.lang === 'cs' && <PostKolikStojiGamingCsPage />}
 {props.key === 'postRealtySmall' && props.lang === 'cs' && <PostRealtySmallCsPage />}
 {props.key === 'postRealtyListings' && props.lang === 'cs' && <PostRealtyListingsCsPage />}
@@ -221,9 +225,11 @@ const View = props.key && !isService(props.key) && !(props.key === 'home' && (pr
 {props.key === 'postWebPages' && props.lang === 'cs' && <PostWebPagesCsPage />}
 {props.key === 'postDupEshop' && props.lang === 'cs' && <PostDupEshopCsPage />}
 {props.key === 'postWeakSeoDental' && props.lang === 'cs' && <PostWeakSeoDentalCsPage />}
+{props.key === 'postWeakSeoDental' && props.lang === 'ru' && <PostWeakSeoDentalRuPage />}
 {props.key === 'postCncObrabeni' && props.lang === 'cs' && <PostCncObrabeniCsPage />}
 {props.key === 'postDentalProfile' && props.lang === 'cs' && <PostDentalProfileCsPage />}
 {props.key === 'postDentalMapsObs' && props.lang === 'cs' && <PostDentalMapsObsCsPage />}
+{props.key === 'postDentalMapsObs' && props.lang === 'ru' && <PostDentalMapsObsRuPage />}
 {props.key === 'postOneTime' && props.lang === 'cs' && <PostOneTimeCsPage />}
 {props.key === 'postDentalWebMaps' && props.lang === 'cs' && <PostDentalWebMapsCsPage />}
 {props.key === 'postProfileMgmt' && props.lang === 'cs' && <PostProfileMgmtCsPage />}

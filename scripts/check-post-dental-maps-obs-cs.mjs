@@ -15,7 +15,8 @@ if (h1 !== 'Co jsem zjistil v kartách Google Maps a Mapy.com pro „stomatologi
 if (desc !== 'K 21. 11. 2026 jsem v Google Maps a na Mapy.com prošel po 15 kartách dotazu „stomatologie v Praze“ a zapsal, co je v nich vidět.' || desc.length !== 128) e(`description ${desc.length}`);
 if (title.replace(/ \| Eranosian$/, '') === h1) e('Title must differ from H1');
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/blog/stomatologie-v-mapach-co-jsem-zjistil/">')) e('canonical');
-if (/<link rel="alternate"[^>]*hreflang=/.test(h)) e('hreflang: none by the convention of the published articles');
+// 19.12.2026: the RU translation exists, so the pair is exactly cs + ru + x-default (before it: none)
+if ((h.match(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]+"/g) || []).map((x) => x.match(/hreflang="([^"]+)"/)[1]).sort().join(',') !== 'cs,ru,x-default') e('hreflang: cs,ru,x-default');
 if (!/Aktualizováno: <time datetime="2026-11-21">21\. 11\. 2026<\/time>/.test(h)) e('dates 21. 11. 2026');
 const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (lead.split(' ').length !== 55 || !lead.startsWith('K 21. 11. 2026 jsem v Google Maps a na Mapy.com prošel po 15 kartách pro dotaz „stomatologie v Praze“. Web a telefon měly všechny karty. Odpověď majitele bylo vidět u 10 z 15 karet na Googlu a u 6 z 15 na Mapy.com.') || !lead.endsWith('ne průzkum trhu, a nevysvětluje pozice.')) e(`summary ${lead.split(' ').length}`);

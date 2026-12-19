@@ -14,7 +14,7 @@ if (title !== 'Stomatologie v Praze: co jsem zjistil | Eranosian' || title.lengt
 if (h1 !== 'Co jsem zjistil ve výsledcích Googlu a Seznamu pro „stomatologie v Praze“' || h1.length !== 73) e('H1');
 if (desc.length !== 128 || !desc.startsWith('K 15. 11. 2026 jsem na Googlu a Seznamu prošel po 30 výsledcích')) e(`description ${desc.length}`);
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/blog/slabe-seo-konkurence-zubni-ordinace/">')) e('canonical');
-if (!h.includes('hreflang="x-default"') && !h.includes('hreflang="cs')) e('hreflang');
+if ((h.match(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]+"/g) || []).map((x) => x.match(/hreflang="([^"]+)"/)[1]).sort().join(',') !== 'cs,ru,x-default') e('hreflang: cs,ru,x-default (RU translation 19.12.2026)');
 if (!/Aktualizováno: <time datetime="2026-11-15">15\. 11\. 2026<\/time>/.test(h)) e('dates: 4. 11. 2026 / 15. 11. 2026');
 if (!main.includes('Aktualizace 15. 11. 2026: původní pozorování z 31. 10. 2026 (14 webů) jsem nahradil širším vzorkem z Googlu a Seznamu.')) e('update line');
 const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]).split(' ').length;

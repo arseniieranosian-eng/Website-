@@ -27,6 +27,7 @@ import { POST_REDESIGN_PLAN_CS, POST_REDESIGN_PLAN_PUBLISHED } from './post-rede
 import { POST_CNC_CS, POST_CNC_PUBLISHED } from './post-cnc-obrabeni-cs';
 import { POST_PROFILE_CS, POST_PROFILE_PUBLISHED } from './post-dental-profile-cs';
 import { POST_MAPS_OBS_CS, POST_MAPS_OBS_PUBLISHED } from './post-dental-maps-obs-cs';
+import { POST_MAPS_OBS_RU, POST_MAPS_OBS_RU_PUBLISHED } from './post-dental-maps-obs-ru';
 import { POST_ONETIME_CS, POST_ONETIME_PUBLISHED } from './post-one-time-cs';
 import { POST_WEBMAPS_CS, POST_WEBMAPS_PUBLISHED } from './post-dental-web-maps-cs';
 import { POST_PROFMGMT_CS, POST_PROFMGMT_PUBLISHED } from './post-profile-mgmt-cs';
@@ -34,6 +35,7 @@ import { POST_DENTAL_BRNO_CS, POST_DENTAL_BRNO_PUBLISHED } from './post-dental-b
 import { DRAFT_READY } from '../i18n/routes';
 import { POST_ACCWEBMAPS_CS, POST_ACCWEBMAPS_PUBLISHED } from './post-acc-web-maps-cs';
 import { POST_WEAK_SEO_DENTAL_CS, POST_WEAK_SEO_DENTAL_PUBLISHED } from './post-weak-seo-dental-cs';
+import { POST_WEAK_SEO_DENTAL_RU, POST_WEAK_SEO_DENTAL_RU_PUBLISHED } from './post-weak-seo-dental-ru';
 import { POST_WEAK_SEO_REALTY_CS, POST_WEAK_SEO_REALTY_PUBLISHED } from './post-weak-seo-realty-cs';
 import { POST_WEAK_SEO_REALTY_RU, POST_WEAK_SEO_REALTY_RU_PUBLISHED } from './post-weak-seo-realty-ru';
 import { POST_FAQ_DENTAL_CS, POST_FAQ_DENTAL_PUBLISHED } from './post-faq-dental-cs';
@@ -42,6 +44,7 @@ import { POST_SERVICES_REALTY_CS, POST_SERVICES_REALTY_PUBLISHED } from './post-
 import { POST_MAKLERI_REALTY_CS, POST_MAKLERI_REALTY_PUBLISHED } from './post-makleri-realty-cs';
 import { POST_KOLIK_STOJI_GAMING_CS, POST_KOLIK_STOJI_GAMING_PUBLISHED } from './post-kolik-stoji-gaming-cs';
 import { POST_KOLIK_STOJI_DENTAL_CS, POST_KOLIK_STOJI_DENTAL_PUBLISHED } from './post-kolik-stoji-dental-cs';
+import { POST_SKOLKO_STOIT_DENTAL_RU, POST_SKOLKO_STOIT_DENTAL_PUBLISHED } from './post-skolko-stoit-dental-ru';
 import { POST_KOLIK_STOJI_ELECTRONICS_CS, POST_KOLIK_STOJI_ELECTRONICS_PUBLISHED } from './post-kolik-stoji-electronics-cs';
 import { POST_KOLIK_STOJI_REALTY_CS, POST_KOLIK_STOJI_REALTY_PUBLISHED } from './post-kolik-stoji-realty-cs';
 import { POST_ELECTRONICS_OBS_CS, POST_ELECTRONICS_OBS_PUBLISHED } from './post-electronics-obs-cs';
@@ -100,9 +103,11 @@ const ALL: DedicatedPost[] = [
   { key: 'postProfileMgmt', lang: 'cs', date: POST_PROFMGMT_PUBLISHED, title: META.postProfileMgmt.cs.h1, description: META.postProfileMgmt.cs.description, image: POST_PROFMGMT_CS.cover },
   { key: 'postOneTime', lang: 'cs', date: POST_ONETIME_PUBLISHED, title: META.postOneTime.cs.h1, description: META.postOneTime.cs.description, image: POST_ONETIME_CS.cover },
   { key: 'postDentalMapsObs', lang: 'cs', date: POST_MAPS_OBS_PUBLISHED, title: META.postDentalMapsObs.cs.h1, description: META.postDentalMapsObs.cs.description, image: POST_MAPS_OBS_CS.cover },
+  { key: 'postDentalMapsObs', lang: 'ru', date: POST_MAPS_OBS_RU_PUBLISHED, title: META.postDentalMapsObs.ru.h1, description: META.postDentalMapsObs.ru.description, image: POST_MAPS_OBS_RU.cover },
   { key: 'postDentalProfile', lang: 'cs', date: POST_PROFILE_PUBLISHED, title: META.postDentalProfile.cs.h1, description: META.postDentalProfile.cs.description, image: POST_PROFILE_CS.cover },
   { key: 'postCncObrabeni', lang: 'cs', date: POST_CNC_PUBLISHED, title: META.postCncObrabeni.cs.h1, description: META.postCncObrabeni.cs.description, image: POST_CNC_CS.cover },
   { key: 'postWeakSeoDental', lang: 'cs', date: POST_WEAK_SEO_DENTAL_PUBLISHED, title: META.postWeakSeoDental.cs.h1, description: META.postWeakSeoDental.cs.description, image: POST_WEAK_SEO_DENTAL_CS.cover },
+  { key: 'postWeakSeoDental', lang: 'ru', date: POST_WEAK_SEO_DENTAL_RU_PUBLISHED, title: META.postWeakSeoDental.ru.h1, description: META.postWeakSeoDental.ru.description, image: POST_WEAK_SEO_DENTAL_RU.cover },
   { key: 'postFaqDental', lang: 'cs', date: POST_FAQ_DENTAL_PUBLISHED, title: META.postFaqDental.cs.h1, description: META.postFaqDental.cs.description, image: POST_FAQ_DENTAL_CS.cover },
   { key: 'postFaqRealty', lang: 'cs', date: POST_FAQ_REALTY_PUBLISHED, title: META.postFaqRealty.cs.h1, description: 'Jaké otázky do FAQ zařadit, kdo odpovědi schvaluje a kam FAQ umístit.', image: POST_FAQ_REALTY_CS.cover },
   { key: 'postServicesRealty', lang: 'cs', date: POST_SERVICES_REALTY_PUBLISHED, title: META.postServicesRealty.cs.h1, description: 'Co napsat na stránku služby realitní kanceláře: pro koho je, co zahrnuje, jak probíhá a co nechat ověřit makléřem.', image: POST_SERVICES_REALTY_CS.cover },
@@ -110,6 +115,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postKolikStojiRealty', lang: 'cs', date: POST_KOLIK_STOJI_REALTY_PUBLISHED, title: META.postKolikStojiRealty.cs.h1, description: 'Ceny konzultace, SEO Startu a Full SEO pro realitní kancelář, z čeho se cena skládá a mini kalkulačka.', image: POST_KOLIK_STOJI_REALTY_CS.cover },
   { key: 'postKolikStojiElectronics', lang: 'cs', date: POST_KOLIK_STOJI_ELECTRONICS_PUBLISHED, title: META.postKolikStojiElectronics.cs.h1, description: 'Ceny konzultace, SEO Startu a Full SEO pro obchod s elektronikou, z čeho se cena skládá a kalkulačka.', image: POST_KOLIK_STOJI_ELECTRONICS_CS.cover },
   { key: 'postKolikStojiDental', lang: 'cs', date: POST_KOLIK_STOJI_DENTAL_PUBLISHED, title: META.postKolikStojiDental.cs.h1, description: 'Ceny konzultace, SEO Startu a Full SEO pro zubní ordinaci, z čeho se cena skládá a kalkulačka.', image: POST_KOLIK_STOJI_DENTAL_CS.cover },
+  { key: 'postKolikStojiDental', lang: 'ru', date: POST_SKOLKO_STOIT_DENTAL_PUBLISHED, title: META.postKolikStojiDental.ru.h1, description: META.postKolikStojiDental.ru.description, image: POST_SKOLKO_STOIT_DENTAL_RU.cover },
   { key: 'postKolikStojiGaming', lang: 'cs', date: POST_KOLIK_STOJI_GAMING_PUBLISHED, title: META.postKolikStojiGaming.cs.h1, description: 'Ceny konzultace, SEO Startu a Full SEO pro počítačovou hernu, z čeho se cena skládá a kalkulačka.', image: POST_KOLIK_STOJI_GAMING_CS.cover },
   { key: 'postElectronicsObs', lang: 'cs', date: POST_ELECTRONICS_OBS_PUBLISHED, title: META.postElectronicsObs.cs.h1, description: META.postElectronicsObs.cs.description, image: POST_ELECTRONICS_OBS_CS.cover },
   { key: 'postTiskOnline', lang: 'cs', date: POST_TISK_ONLINE_PUBLISHED, title: META.postTiskOnline.cs.h1, description: META.postTiskOnline.cs.description, image: POST_TISK_ONLINE_CS.cover },
