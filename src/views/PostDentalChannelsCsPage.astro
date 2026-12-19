@@ -3,6 +3,7 @@
 // Informational: the only body link is the one to the FAQ article (rule F); the author's quote (rule J) is a plain blockquote without Quotation markup; the closing block has ONE button (rule H).
 import Base from '../layouts/Base.astro';
 import QuoteCaption from '../components/QuoteCaption.astro';
+import ChannelPicker from '../components/ChannelPicker.astro';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
@@ -89,6 +90,14 @@ const cite = new URL(path('postDentalChannels', lang), site).href;
     <div class="container narrow">
       <h2>{C.chooseTitle}</h2>
       <p class="answer">{C.chooseAnswer}</p>
+    </div>
+  </section>
+
+  <section class="section" id="vyber-kanalu">
+    <div class="container narrow">
+      <h2>Který kanál se hodí pro vaši ordinaci?</h2>
+      <p class="answer">Odpovězte na 3 otázky a ukážeme kanály, které dávají smysl pro vaši situaci.</p>
+      <ChannelPicker />
     </div>
   </section>
 

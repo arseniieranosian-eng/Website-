@@ -999,3 +999,32 @@ html.kr-open { overflow: hidden; }
 .diagnostic__result h3 { margin: 0 0 6px; }
 .diagnostic__result .card p { margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) { .diagnostic__step, .diagnostic__result, .diagnostic__restart { transition: none; transform: none; } }
+
+/* Channel picker of /blog/jak-ziskat-pacienty-pro-zubni-ordinaci/ (brief of 19.12.2026): own classes, same behaviour as the Start mini-diagnostic. */
+.channel-picker { display: grid; gap: 16px; max-width: 720px; }
+.channel-picker[hidden], .channel-picker [hidden] { display: none; }
+.channel-picker__step { margin: 0; padding: 0; border: 0; min-width: 0; opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.channel-picker__result, .channel-picker__restart { opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.channel-picker .is-in { opacity: 1; transform: none; }
+.channel-picker__q { padding: 0; margin: 0 0 10px; font-weight: 700; color: var(--navy, inherit); overflow-wrap: anywhere; }
+.channel-picker__options { display: grid; gap: 10px; }
+.channel-picker__opt { position: relative; text-align: left; width: 100%; padding: 14px 48px 14px 18px; font: inherit; font-weight: 500; color: var(--navy); background: var(--white); border: 2px solid #b4c0dc; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 36, 92, 0.08); cursor: pointer; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.15s; }
+.channel-picker__opt::after { content: ''; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; margin-top: -6px; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); transition: transform 0.15s; }
+.channel-picker__opt:hover { border-color: var(--blue); background: #f5f8ff; box-shadow: 0 3px 10px rgba(20, 36, 92, 0.12); transform: translateY(-1px); }
+.channel-picker__opt:hover::after { transform: translateX(3px) rotate(-45deg); }
+.channel-picker__opt:active { transform: none; }
+.channel-picker__opt[aria-pressed="true"] { border-color: var(--blue); background: #eef3ff; font-weight: 700; box-shadow: none; }
+.channel-picker__opt[aria-pressed="true"]::after { width: 10px; height: 5px; margin-top: -5px; border-right: 0; border-bottom: 2px solid var(--blue); border-left: 2px solid var(--blue); transform: rotate(-45deg); }
+.channel-picker__opt:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.channel-picker__verdict { margin: 0 0 10px; font-weight: 700; color: var(--navy, inherit); }
+.channel-picker__path { margin: 0 0 6px; color: var(--text-muted); font-size: 0.9em; }
+.channel-picker__result h3 { margin: 0 0 6px; }
+.channel-picker__result .card p { margin-bottom: 10px; }
+@media (prefers-reduced-motion: reduce) { .channel-picker__step, .channel-picker__result, .channel-picker__restart { transition: none; transform: none; } }
+.channel-picker__cards { display: grid; gap: 12px; }
+.channel-picker__cards .card h3 { margin: 0 0 6px; }
+.channel-picker__cards .card h3 a { text-decoration: none; }
+.channel-picker__cards .card h3 a:hover { text-decoration: underline; }
+.channel-picker__next { margin-top: 4px; }
+.channel-picker__next p { margin: 0 0 10px; font-weight: 700; }
+.channel-picker__btns { display: flex; flex-wrap: wrap; gap: 10px; }

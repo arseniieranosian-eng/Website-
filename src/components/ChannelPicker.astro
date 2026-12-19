@@ -1,0 +1,107 @@
+---
+// Channel picker of the dental channels article (cs, brief of 19.12.2026): 3 questions -> two channels (scoring below). Inline script: no network, no storage, no analytics;
+// the answers are never sent anywhere. Without JS only the <noscript> line is shown. Cards link to the H2 anchors of the same article.
+import { path } from '../i18n/routes';
+const lang = 'cs' as const;
+// Channels in priority order (a tie goes to the upper one). `anchor`: the H2 section of the article; "Spolupráce" has no own H2 (only a table row), so it points to the table.
+const CHANNELS = [
+  { id: 'web', name: 'Vlastní web, SEO a GEO/AEO', text: 'Pacient vás najde sám ve vyhledávání nebo v odpovědi AI. Výsledek ani čas nelze zaručit.', anchor: '#web' },
+  { id: 'mapy', name: 'Mapy, profily a katalogy lékařů', text: 'Rozhoduje poloha — pacient hledá ordinaci poblíž. Údaje je třeba udržovat.', anchor: '#mapy' },
+  { id: 'dop', name: 'Doporučení pacientů a kolegů', text: 'Funguje, když máte stálé pacienty a vztahy s kolegy. Nelze plánovat, ale doplňuje ostatní kanály.', anchor: '#doporuceni' },
+  { id: 'rek', name: 'Placená reklama', text: 'Pacienti přijdou rychle, ale jen po dobu platby. Ověřte pravidla komory.', anchor: '#reklama' },
+  { id: 'site', name: 'Sociální sítě', text: 'Ukážete ordinaci a tým. Vyžaduje pravidelnou práci.', anchor: '#reklama' },
+  { id: 'spol', name: 'Spolupráce s jinými ordinacemi', text: 'Spřízněné obory si posílají pacienty. Závisí na vztazích.', anchor: '#kanaly' },
+];
+// The order of the table in the brief (priority on a tie): web, mapy, dop, rek, site, spol.
+const Q = [
+  { q: 'V jaké fázi je vaše ordinace?', o: [
+    { t: 'Nová ordinace nebo nový web', s: { mapy: 3, web: 2, rek: 1 } },
+    { t: 'Máme pacienty, ale chceme víc', s: { dop: 3, mapy: 2, web: 1 } },
+    { t: 'Plný provoz, hledáme další růst', s: { spol: 2, site: 2, web: 1 } } ] },
+  { q: 'Kolik času můžete marketingu věnovat?', o: [
+    { t: 'Minimum — nemám na to čas ani tým', s: { mapy: 2, dop: 2, rek: 1 } },
+    { t: 'Občas — zvládnu jednoduché věci', s: { web: 2, mapy: 1 } },
+    { t: 'Pravidelně — mám čas nebo někoho, kdo pomůže', s: { web: 3, site: 2, spol: 1 } } ] },
+  { q: 'Potřebujete pacienty rychle, nebo můžete počkat?', o: [
+    { t: 'Rychle — ordinace se plní pomalu', s: { rek: 3, mapy: 1 } },
+    { t: 'Můžu počkat — jde mi o stabilní přísun', s: { web: 3, dop: 1, spol: 1 } } ] },
+];
+const DATA = JSON.stringify({ channels: CHANNELS.map((c) => c.id), scores: Q.map((q) => q.o.map((o) => o.s)) });
+---
+<div class="channel-picker" data-channel-picker data-config={DATA} hidden>
+  {Q.map((s, qi) => (
+    <fieldset class="channel-picker__step" data-step={qi} hidden={qi !== 0}>
+      <legend class="channel-picker__q">{s.q}</legend>
+      <div class="channel-picker__options">
+        {s.o.map((o, oi) => <button type="button" class="channel-picker__opt" aria-pressed="false" data-opt={oi}>{o.t}</button>)}
+      </div>
+    </fieldset>
+  ))}
+  <div aria-live="polite">
+    <div class="channel-picker__result" data-result hidden>
+      <p class="channel-picker__verdict">Pro vaši situaci dávají smysl tyto kanály:</p>
+      <div class="channel-picker__cards">
+        {CHANNELS.map((c) => (
+          <div class="card" data-card={c.id} hidden>
+            <h3><a href={c.anchor}>{c.name}</a></h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="muted small">Orientační přehled — konkrétní strategii navrhneme po seznámení s vaší ordinací.</p>
+      <div class="channel-picker__next">
+        <p>Chcete vědět, jak na tom váš web je?</p>
+        <div class="channel-picker__btns">
+          <a class="btn btn--primary" href={path('audit', lang)}>Bezplatný audit webu</a>
+          <a class="btn btn--secondary" href={path('nicheDental', lang)}>SEO pro zubní ordinace</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="channel-picker__restart" data-restart hidden><button type="button" class="btn btn--secondary">Začít znovu</button></p>
+</div>
+<noscript><p class="muted">Pro výběr kanálu zapněte JavaScript nebo si přečtěte srovnávací tabulku výše.</p></noscript>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-channel-picker]');
+  if (!root) return;
+  var cfg = JSON.parse(root.dataset.config);
+  var steps = root.querySelectorAll('[data-step]'), result = root.querySelector('[data-result]'), restart = root.querySelector('[data-restart]');
+  var cards = root.querySelectorAll('[data-card]');
+  var ans = [null, null, null];
+  function show(el) {
+    if (!el.hidden) { el.classList.add('is-in'); return; }
+    el.hidden = false; el.classList.remove('is-in');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); });
+  }
+  function hide(el) { el.hidden = true; el.classList.remove('is-in'); }
+  function top2() {
+    var sc = {}, i, k;
+    cfg.channels.forEach(function (c) { sc[c] = 0; });
+    for (i = 0; i < 3; i++) { var s = cfg.scores[i][ans[i]]; for (k in s) sc[k] += s[k]; }
+    return cfg.channels.map(function (c, idx) { return { c: c, s: sc[c], i: idx }; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; }).slice(0, 2).map(function (x) { return x.c; });
+  }
+  function render() {
+    var firstOpen = ans.indexOf(null), i;
+    steps.forEach(function (st, n) {
+      if (firstOpen === -1 || n <= firstOpen) show(st); else hide(st);
+      st.querySelectorAll('.channel-picker__opt').forEach(function (b) { b.setAttribute('aria-pressed', ans[n] === +b.dataset.opt ? 'true' : 'false'); });
+    });
+    if (firstOpen === -1) {
+      var win = top2();
+      cards.forEach(function (c) { c.hidden = win.indexOf(c.dataset.card) === -1; });
+      // order the two winners as scored
+      var wrap = cards[0].parentNode; win.slice().reverse().forEach(function (id) { wrap.insertBefore(root.querySelector('[data-card="' + id + '"]'), wrap.firstChild); });
+      show(result); show(restart);
+    } else { hide(result); if (ans.some(function (a) { return a !== null; })) show(restart); else hide(restart); }
+  }
+  root.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.channel-picker__opt');
+    if (b) { var n = +b.closest('[data-step]').dataset.step; ans[n] = ans[n] === +b.dataset.opt ? null : +b.dataset.opt; render(); return; }
+    if (ev.target.closest('[data-restart]')) { ans = [null, null, null]; render(); }
+  });
+  root.hidden = false;
+  show(steps[0]);
+})();
+</script>
