@@ -975,7 +975,12 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'SEO a GEO/AEO pro zubní ordinace v Praze: poptávky z Googlu a AI',
     },
     en: { name: 'SEO for dental practices in Prague', title: 'SEO for dental practices in Prague', description: 'SEO for dental practices in Prague', h1: 'SEO for dental practices in Prague' },
-    ru: { name: 'SEO для стоматологий в Праге', title: 'SEO для стоматологий в Праге', description: 'SEO для стоматологий в Праге', h1: 'SEO для стоматологий в Праге' },
+    ru: {
+      name: 'SEO для стоматологий в Праге',
+      title: 'SEO для стоматологий Прага от 24 000 Kč/мес',
+      description: 'Делаю SEO и GEO/AEO для стоматологий в Праге: технический базис сайта, страницы услуг и FAQ. Старт: бесплатный технический аудит.',
+      h1: 'SEO и GEO/AEO для стоматологий в Праге: заявки из Google и ИИ',
+    },
   },
   nicheDentalBrno: {
     cs: {

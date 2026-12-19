@@ -37,7 +37,8 @@ if (title !== TITLE || title.length > 50) e(`title: ${title} (${title.length})`)
 if (desc !== DESC || desc.length > 150) e(`description: ${desc} (${desc.length})`);
 if (!h.includes(`<link rel="canonical" href="${BASE}${URL_PATH}">`)) e('canonical');
 const alts = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)"/g)].map((m) => m[1]);
-if (alts.some((a) => !['cs', 'cs-CZ', 'x-default'].includes(a))) e(`hreflang: ${alts}`);
+// 19.12.2026: the Russian version /ru/seo-dlya-stomatologij-praga/ exists, so the pair cs + ru + x-default is expected (the Russian page is checked in check-niche-dental-ru.mjs).
+if (alts.join(',') !== 'cs,ru,x-default') e(`hreflang: ${alts}`);
 if ((main.match(/<h1[ >]/g) || []).length !== 1 || txt((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]) !== H1) e('H1');
 const hs = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
 const ZL = /ZNAMYLEKAR_PUBLISHED = true/.test(readFileSync('src/data/niche-dental-cs.ts', 'utf8')); // block of the brief of 05.11.2026 (blocked until S1–S3)

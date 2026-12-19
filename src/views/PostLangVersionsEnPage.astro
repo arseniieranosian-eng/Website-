@@ -8,7 +8,7 @@ import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
 import { postEnFunnelSchemas } from '../lib/schema-post-en-funnel';
-import { POST_LANGVERSIONS_EN as C, POST_LANGVERSIONS_EN_PUBLISHED as PUB, POST_LANGVERSIONS_EN_MODIFIED as MOD, POST_LANGVERSIONS_EN_CHECKED as CHECKED, POST_LANGVERSIONS_EN_OBS as OBS } from '../data/post-lang-versions-en';
+import { POST_LANGVERSIONS_EN as C, POST_LANGVERSIONS_EN_PUBLISHED as PUB, POST_LANGVERSIONS_EN_MODIFIED as MOD, POST_LANGVERSIONS_EN_CHECKED as CHECKED, POST_LANGVERSIONS_EN_OBS as OBS, POST_LANGVERSIONS_EN_OBS_DATE as OBS_DATE } from '../data/post-lang-versions-en';
 
 const lang = C.lang;
 const site = Astro.site!;
@@ -20,7 +20,7 @@ const OG = '/images/blog/og-czech-and-english-website-versions-translation-agenc
 const words = JSON.stringify(C).replace(/"[a-zA-Z0-9]+":/g, ' ').split(/\s+/).length;
 const minutes = Math.max(3, Math.ceil(words / 200));
 const cite = new URL(path('postLangVersionsEn', lang), site).href;
-const obs = `On ${CHECKED} I checked the language versions of this site in the built pages and in the sitemap: ${OBS.addresses} addresses in ${OBS.languages} languages. Every address has a built page, and every version lists itself and the other versions. This is a check of one site on one day, not a rule for other sites.`;
+const obs = `On ${OBS_DATE} I checked the language versions of this site in the built pages and in the sitemap: ${OBS.addresses} addresses in ${OBS.languages} languages. Every address has a built page, and every version lists itself and the other versions. This is a check of one site on one day, not a rule for other sites.`;
 ---
 <Base {...pageProps('postLangVersionsEn', lang)} ogType="article" ogImage={OG} schema={postEnFunnelSchemas(site, 'postLangVersionsEn', C, { published: PUB, modified: MOD })}>
   <section class="page-hero">

@@ -79,6 +79,7 @@ import NicheAccountingRuPage from '../views/NicheAccountingRuPage.astro';
 import NicheAccountingBrnoCsPage from '../views/NicheAccountingBrnoCsPage.astro';
 import NicheRealtyBrnoCsPage from '../views/NicheRealtyBrnoCsPage.astro';
 import NicheDentalCsPage from '../views/NicheDentalCsPage.astro';
+import NicheDentalRuPage from '../views/NicheDentalRuPage.astro';
 import PostNoLeadsCsPage from '../views/PostNoLeadsCsPage.astro';
 import PostClientsCsPage from '../views/PostClientsCsPage.astro';
 import PostB2bCsPage from '../views/PostB2bCsPage.astro';
@@ -284,6 +285,7 @@ const View = props.key && !isService(props.key) && !(props.key === 'home' && (pr
 {props.key === 'nicheAccountingBrno' && props.lang === 'cs' && <NicheAccountingBrnoCsPage />}
 {props.key === 'nicheRealtyBrno' && props.lang === 'cs' && <NicheRealtyBrnoCsPage />}
 {props.key === 'nicheDental' && props.lang === 'cs' && <NicheDentalCsPage />}
+{props.key === 'nicheDental' && props.lang === 'ru' && <NicheDentalRuPage />}
 {props.key === 'nicheDentalBrno' && props.lang === 'cs' && <NicheDentalBrnoCsPage />}
 {props.key === 'postDentalBrnoObs' && props.lang === 'cs' && <PostDentalBrnoObsCsPage />}
 {props.key === 'caseTypo' && props.lang === 'cs' && <CaseTypoCsPage />}
