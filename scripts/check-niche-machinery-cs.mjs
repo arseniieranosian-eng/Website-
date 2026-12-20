@@ -67,7 +67,7 @@ if (!ob[1] || txt(ob[1]) !== OBS || txt(ob[1]).split(' ').length !== 47) e('obse
 if (!ob[2] || JSON.stringify([...ob[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => txt(m[1]))) !== JSON.stringify(['Stránku s FAQ mělo 2 z 24 webů firem na Googlu a 4 z 21 na Seznamu.', 'Blog mělo 7 z 24 webů firem na Googlu a 3 z 21 na Seznamu.', 'Strukturovaná data mělo 15 z 24 webů firem na Googlu a 10 z 21 na Seznamu.'])) e('observation list (3 items)');
 if (/Domněnkou|slabé SEO|slabá konkurence|Mým cílem/i.test(mainTxt)) e('no weak-competition wording');
 if (!/Další články<\/h2>[\s\S]*?<h3>Co jsem zjistil ve výsledcích Googlu a Seznamu pro „CNC obrábění“<\/h3>/.test(main) || mainTxt.indexOf('Další články') < mainTxt.indexOf('Časté otázky') || mainTxt.indexOf('Další články') > mainTxt.indexOf('Další krok')) e('Další články: one card, before the CTA');
-if (!mainTxt.includes('Konzultace 2 000 Kč za hodinu, Full SEO pro strojírenské firmy od 20 000 Kč měsíčně podle rozsahu webu.') || /Konzultace od 2 000/.test(mainTxt)) e('prices in the summary');
+if (!mainTxt.includes('Konzultace 3 000 Kč za hodinu, Full SEO pro strojírenské firmy od 20 000 Kč měsíčně podle rozsahu webu.') || /Konzultace od 3 000/.test(mainTxt)) e('prices in the summary');
 if (!/Aktualizováno: <time datetime="2026-11-30">30\. 11\. 2026<\/time>/.test(h)) e("Aktualizováno 30. 11. 2026");
 // Capacity line
 if (!mainTxt.includes('k 16. 11. 2026 je obor strojírenských a výrobních firem volný') || /\d ze 3|max\. ?3/i.test(mainTxt)) e('capacity line, no counter');

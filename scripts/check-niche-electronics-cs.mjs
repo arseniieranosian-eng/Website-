@@ -64,7 +64,7 @@ if (!mainTxt.includes('Dne 12. 11. 2026 jsem prošel prvních 30 organických v�
 // Prices: the same as on the live service pages (single sources)
 const pg = (f) => txt(readFileSync(f, 'utf8'));
 const cons = pg('dist/konzultace/index.html'), start = pg('dist/start-3-mesice/index.html'), full = pg('dist/full-seo/index.html');
-for (const [p, where, label] of [['2 000 Kč', cons, 'konzultace'], ['3 000 Kč', cons, 'konzultace'], ['50 000 Kč', start, 'Start'], ['25 000 Kč', start, 'Start'], ['30 000 Kč', full, 'Full SEO']]) {
+for (const [p, where, label] of [['3 000 Kč', cons, 'konzultace'], ['5 000 Kč', cons, 'konzultace'], ['50 000 Kč', start, 'Start'], ['25 000 Kč', start, 'Start'], ['30 000 Kč', full, 'Full SEO']]) {
   // 17.12.2026: /konzultace/ has its own prices (3 000 / 5 000 Kč) until the author updates this page, so its consultation prices are not compared with it
   if (!where.includes(p) && label !== 'Full SEO' && label !== 'konzultace') e(`price ${p} not found on the ${label} page`);
   if (!mainTxt.includes(p) && p !== '25 000 Kč') e(`price ${p} missing on this page`);

@@ -1,7 +1,7 @@
 import { walk } from '../lib/cs-typo';
 // Full SEO price per niche (brief of 01.11.2026, "Ceny Full SEO po nišách"): ONE value per niche, the same in every city and language version, "od" (minimum per month), without VAT.
 // The "Kolik to stojí?" block (cs) / "Сколько это стоит?" (ru) and the price FAQ of every niche page are built from here, so two versions of the price text can never exist on one page.
-// Consultation (2 000 / 3 000 Kč) and Start (50 000 Kč) come from the shared sources; the general Full SEO price (fullseo-shared.ts) stays the minimum, "od 15 000 Kč".
+// Consultation (3 000 / 5 000 Kč) and Start (50 000 Kč) come from the shared sources; the general Full SEO price (fullseo-shared.ts) stays the minimum, "od 15 000 Kč".
 import { PRICES, fmtKc } from './consulting-shared';
 import { START_PRICE } from './start-shared';
 

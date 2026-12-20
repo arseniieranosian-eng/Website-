@@ -13,7 +13,7 @@ export const NICHE_ACCOUNTING_EN = {
   "authorName": "Arsenii Eranosian",
   "publishedLabel": "Published",
   "updatedLabel": "Updated",
-  "lead": "I work on SEO and GEO/AEO for accounting firms in Prague: the structure of the site, pages for services and a FAQ that answers what clients ask. You can work with me in English. I start with a free audit of technical errors: a short presentation within 24 hours, with no call and no obligation. A consultation costs from 2,000 CZK (approx. €80), Full SEO from 15,000 CZK per month (approx. €610).",
+  "lead": "I work on SEO and GEO/AEO for accounting firms in Prague: the structure of the site, pages for services and a FAQ that answers what clients ask. You can work with me in English. I start with a free audit of technical errors: a short presentation within 24 hours, with no call and no obligation. A consultation costs from 3,000 CZK (approx. €120), Full SEO from 15,000 CZK per month (approx. €610).",
   "heroAudit": "Get a free audit",
   "forTitle": "Is this page for you?",
   "forAnswer": "This page is for accounting firms and tax advisers based in Prague, whose owners or partners prefer to work in English, and for firms that serve both Czech and English-speaking clients. If your website has one language only, the audit, the plan and the other services still apply.",
@@ -60,7 +60,7 @@ export const NICHE_ACCOUNTING_EN = {
   },
   "price": {
     "title": "How much does it cost?",
-    "answer": "A consultation costs 2,000 CZK per hour (approx. €80), or 3,000 CZK (approx. €120) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050). Full SEO starts at 15,000 CZK per month (approx. €610). The audit is free. I am not a VAT payer, so the prices are final. EUR amounts are approximate, at the CNB rate of 27 November 2026 (24.435 CZK per EUR)."
+    "answer": "A consultation costs 3,000 CZK per hour (approx. €120), or 5,000 CZK (approx. €200) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050). Full SEO starts at 15,000 CZK per month (approx. €610). The audit is free. I am not a VAT payer, so the prices are final. EUR amounts are approximate, at the CNB rate of 27 November 2026 (24.435 CZK per EUR)."
   },
   "obs": {
     "title": "What did I find on the websites of accounting firms?",
@@ -94,7 +94,7 @@ export const NICHE_ACCOUNTING_EN = {
     },
     {
       "q": "How much does SEO for an accounting firm cost?",
-      "a": "A consultation costs 2,000 CZK per hour (approx. €80), or 3,000 CZK (approx. €120) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050) and Full SEO starts at 15,000 CZK per month (approx. €610). The audit of technical errors is free."
+      "a": "A consultation costs 3,000 CZK per hour (approx. €120), or 5,000 CZK (approx. €200) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050) and Full SEO starts at 15,000 CZK per month (approx. €610). The audit of technical errors is free."
     },
     {
       "q": "What does GEO/AEO mean for an accounting firm?",

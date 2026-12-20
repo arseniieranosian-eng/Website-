@@ -6,7 +6,7 @@
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import ServiceArt from './ServiceArt.astro';
-import { PRICE_DISCLAIMER } from '../data/consulting-shared';
+import { PRICE_DISCLAIMER, PRICES } from '../data/consulting-shared';
 import { servicePhoto } from '../lib/service-photos';
 
 interface Props { lang: 'cs' | 'en' | 'ru'; monthly: number; scope?: boolean; intro?: boolean }
@@ -22,7 +22,7 @@ const T = lang === 'ru' ? {
   intro: 'Вы начинаете с бесплатного аудита технических ошибок. Формат сотрудничества выберем после него.',
   more: ['Подробнее о консультации', 'Подробнее о SEO Start', 'Подробнее о Full SEO', 'Подробнее о картах'],
   cards: [
-    { k: 'consulting', price: `от ${kc(2000)} за час`, line: `${kc(3000)} с аудитом и планом на 12${NB}месяцев`, text: 'Разговор о сайте и дальнейших шагах.' },
+    { k: 'consulting', price: `от ${kc(PRICES.questions)} за час`, line: `${kc(PRICES.audit)} с аудитом и планом на 12${NB}месяцев`, text: 'Разговор о сайте и дальнейших шагах.' },
     { k: 'start', price: `${kc(50000)} за 3${NB}месяца`, line: `${kc(25000)} в начале, ещё ${kc(25000)} по договорённости`, text: 'Письменный договор.' },
     { k: 'fullSeo', price: `от ${kc(monthly)} в месяц`, line: 'Годовой письменный договор, каждый месяц оплачивается вперёд.', text: 'Точная цена зависит от объёма работы.' },
     { k: 'maps', price: 'Отдельно по особой цене, входят в Start и Full SEO.', line: 'Минимальный срок — 4 месяца.', text: '', plain: true },
@@ -32,7 +32,7 @@ const T = lang === 'ru' ? {
   intro: 'Začnete bezplatným auditem technických chyb. Formát spolupráce vybereme až po něm.',
   more: ['Více o konzultaci', 'Více o SEO Startu', 'Více o Full SEO', 'Více o mapách'],
   cards: [
-    { k: 'consulting', price: `od ${kc(2000)} za hodinu`, line: `${kc(3000)} s auditem a plánem na 12${NB}měsíců`, text: 'Rozhovor o webu a dalším postupu.' },
+    { k: 'consulting', price: `od ${kc(PRICES.questions)} za hodinu`, line: `${kc(PRICES.audit)} s auditem a plánem na 12${NB}měsíců`, text: 'Rozhovor o webu a dalším postupu.' },
     { k: 'start', price: `${kc(50000)} za 3${NB}měsíce`, line: `${kc(25000)} na začátku, dalších ${kc(25000)} po dohodě`, text: 'Písemná smlouva.' },
     { k: 'fullSeo', price: `od ${kc(monthly)} měsíčně`, line: 'Roční písemná smlouva, každý měsíc se platí předem.', text: scope ? 'Cena podle rozsahu webu.' : '' },
     { k: 'maps', price: 'Samostatně za zvláštní cenu, součástí Startu i Full SEO.', line: 'Minimální délka 4 měsíce.', text: '', plain: true },
@@ -42,7 +42,7 @@ const T = lang === 'ru' ? {
   intro: 'You start with a free audit of technical errors. We choose the format after it.',
   more: ['Learn more', 'Learn more', 'Learn more', 'Learn more'],
   cards: [
-    { k: 'consulting', price: `from ${kc(2000)} per hour ${e(2000)}`, line: `${kc(3000)} ${e(3000)} with an audit and a 12-month plan`, text: '' },
+    { k: 'consulting', price: `from ${kc(PRICES.questions)} per hour ${e(PRICES.questions)}`, line: `${kc(PRICES.audit)} ${e(PRICES.audit)} with an audit and a 12-month plan`, text: '' },
     { k: 'start', price: `${kc(50000)} for 3 months ${e(50000)}`, line: `${kc(25000)} ${e(25000)} at the start, another ${kc(25000)} by agreement`, text: 'Written contract.' },
     { k: 'fullSeo', price: `from ${kc(monthly)} per month ${e(monthly)}`, line: 'One-year written contract, each month paid in advance.', text: scope ? 'The price depends on the size of the website.' : '' },
     { k: 'maps', price: 'Priced separately; included in Start and Full SEO.', line: 'Minimum 4 months.', text: '', plain: true },

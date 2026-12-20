@@ -11,12 +11,12 @@ export function checkFormatCards(main, { lang, monthly }, e) {
   const kc = lang === 'cs' ? 'Kč' : 'CZK';
   const eur = (n) => `(approx. €${Math.round(n / 24.435 / 10) * 10})`.replace(/(\d)(\d{3})\)/, '$1,$2)');
   const want = lang === 'cs' ? [
-    [`od 2 000 ${kc} za hodinu`, `3 000 ${kc} s auditem a plánem na 12 měsíců`, 'Rozhovor o webu a dalším postupu.', 'Více o konzultaci'],
+    [`od 3 000 ${kc} za hodinu`, `5 000 ${kc} s auditem a plánem na 12 měsíců`, 'Rozhovor o webu a dalším postupu.', 'Více o konzultaci'],
     [`50 000 ${kc} za 3 měsíce`, `25 000 ${kc} na začátku, dalších 25 000 ${kc} po dohodě`, 'Písemná smlouva.', 'Více o SEO Startu'],
     [`od ${num(monthly, lang)} ${kc} měsíčně`, 'Roční písemná smlouva, každý měsíc se platí předem.', 'Více o Full SEO'],
     ['Samostatně za zvláštní cenu, součástí Startu i Full SEO.', 'Minimální délka 4 měsíce.', 'Více o mapách'],
   ] : [
-    [`from 2,000 ${kc} per hour ${eur(2000)}`, `3,000 ${kc} ${eur(3000)} with an audit and a 12-month plan`],
+    [`from 3,000 ${kc} per hour ${eur(3000)}`, `5,000 ${kc} ${eur(5000)} with an audit and a 12-month plan`],
     [`50,000 ${kc} for 3 months ${eur(50000)}`, `25,000 ${kc} ${eur(25000)} at the start, another 25,000 ${kc} by agreement`, 'Written contract.'],
     [`from ${num(monthly, lang)} ${kc} per month ${eur(monthly)}`, 'One-year written contract, each month paid in advance.'],
     ['Priced separately; included in Start and Full SEO.', 'Minimum 4 months.'],

@@ -61,7 +61,7 @@ if (JSON.stringify([...h.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => txt(
 const hRaw = rawRead('dist/ru/seo-dlya-perevodcheskih-agentstv-praga/index.html', 'utf8');
 const tocN = ((hRaw.match(/<nav[^>]*class="[^"]*toc[^"]*"[\s\S]*?<\/nav>/) || [''])[0].match(/<li/g) || []).length;
 if (tocN < 4 || tocN > 6) e(`contents: 4-6 items, got ${tocN}`);
-if (!/class="muted small hero-price">Консультация от 2\u00a0000\u00a0Kč, Full SEO для переводческих агентств от 15\u00a0000\u00a0Kč в месяц\. Остальные шаги выбираете после аудита\./.test(hRaw)) e('hero price line');
+if (!/class="muted small hero-price">Консультация от 3\u00a0000\u00a0Kč, Full SEO для переводческих агентств от 15\u00a0000\u00a0Kč в месяц\. Остальные шаги выбираете после аудита\./.test(hRaw)) e('hero price line');
 // Steps, H3s, case lines, audit table + checklist
 if ([...(main.match(/<ol class="steps">([\s\S]*?)<\/ol>/) || [, ''])[1].matchAll(/<li><span>/g)].length !== 4) e('four steps');
 const h3 = [...main.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map((m) => txt(m[1]));

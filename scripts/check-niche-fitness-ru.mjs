@@ -74,7 +74,7 @@ if (!mainTxt.includes('Профили студии на Google Картах, Map
 // Prices = the live RU service pages (single sources)
 const pg = (f) => txt(readFileSync(f, 'utf8'));
 const cons = pg('dist/ru/konsultacii/index.html'), start = pg('dist/ru/start-3-mesyaca/index.html'), full = pg('dist/ru/full-seo/index.html');
-for (const [p, where, label] of [['2 000 Kč', cons, 'консультации'], ['3 000 Kč', cons, 'консультации'], ['50 000 Kč', start, 'Start'], ['25 000 Kč', start, 'Start'], ['15 000 Kč', full, 'Full SEO']]) {
+for (const [p, where, label] of [['3 000 Kč', cons, 'консультации'], ['5 000 Kč', cons, 'консультации'], ['50 000 Kč', start, 'Start'], ['25 000 Kč', start, 'Start'], ['15 000 Kč', full, 'Full SEO']]) {
   // 17.12.2026: the consultation page moved to 3 000 / 5 000 Kč; niche pages keep the old prices until the author updates them.
   if (!where.includes(p) && label !== 'Full SEO' && label !== 'консультации') e(`price ${p} not found on the ${label} page`);
   if (!mainTxt.includes(p)) e(`price ${p} missing on this page`);

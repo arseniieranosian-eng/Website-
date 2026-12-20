@@ -33,10 +33,10 @@ const tables = [...main.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
 if (tables.length !== 1 || (tables[0].match(/<tr>/g) || []).length !== 5 || (tables[0].match(/<th scope="col">/g) || []).length !== 5) e('one table: header + 4 rows x 5 columns');
 else {
   const cells = [...tables[0].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => txt(m[1]));
-  for (const f of ['2 000 Kč za hodinu; 3 000 Kč s auditem webu', '50 000 Kč (25 000 Kč na začátku, 25 000 Kč po dohodě)', 'Od 15 000 Kč měsíčně, podle oboru a rozsahu webu', 'Úpravy za vás neprovádím, takže se tím neprovedou', 'Práce na webu i na mapách, týdenní reporty']) if (!cells.includes(f)) e(`table cell: ${f}`);
-  if (!/2 000 Kč/.test(tables[0].replace(/ /g, ' ')) || !/2 000 Kč/.test(tables[0])) e('non-breaking spaces in the prices');
+  for (const f of ['3 000 Kč za hodinu; 5 000 Kč s auditem webu', '50 000 Kč (25 000 Kč na začátku, 25 000 Kč po dohodě)', 'Od 15 000 Kč měsíčně, podle oboru a rozsahu webu', 'Úpravy za vás neprovádím, takže se tím neprovedou', 'Práce na webu i na mapách, týdenní reporty']) if (!cells.includes(f)) e(`table cell: ${f}`);
+  if (!/3 000 Kč/.test(tables[0].replace(/ /g, ' ')) || !/3 000 Kč/.test(tables[0])) e('non-breaking spaces in the prices');
 }
-if (!main.includes('Ceny jsou orientační podle mých stránek služeb, zkontrolováno 23. 11. 2026. U některých oborů je minimum Full SEO vyšší. Tabulka nehodnotí práci jiných dodavatelů.')) e('table note with the check date');
+if (!main.includes('Ceny jsou orientační podle mých stránek služeb, zkontrolováno 20. 12. 2026. U některých oborů je minimum Full SEO vyšší. Tabulka nehodnotí práci jiných dodavatelů.')) e('table note with the check date');
 if ((main.match(/<blockquote/g) || []).length !== 1 || !main.includes('Jednorázová úprava a průběžné SEO nejsou soupeři. Liší se tím, jak dlouho trvá práce, kterou web potřebuje.')) e('one quote');
 // ld
 let ld = []; for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { const g = JSON.parse(m[1]); ld = ld.concat(g['@graph'] || [g]); }

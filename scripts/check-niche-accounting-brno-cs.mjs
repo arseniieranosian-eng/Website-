@@ -83,8 +83,8 @@ if (!/Odborná konzultace: Informace o potřebách klientů účetních kancelá
 {
   const mainRaw = (rawRead('dist/seo-pro-ucetni-kancelare-brno/index.html', 'utf8').match(/<main[\s\S]*?<\/main>/) || [''])[0];
   const hero2 = mainRaw.slice(0, mainRaw.indexOf('</section>'));
-  if (!/<p class="muted small hero-price">Konzultace od 2\u00a0000\u00a0Kč, Full SEO pro účetní kanceláře od 15\u00a0000\u00a0Kč měsíčně\. Ostatní kroky vybíráte až po auditu\.<\/p>/.test(hero2)) e('hero price line');
-  if (/od 2 000 Kč|od 15 000 Kč/.test(txt((main.match(/<div class="summary-box">[\s\S]*?<\/div>/) || [''])[0]))) e('prices must not stay in the lead');
+  if (!/<p class="muted small hero-price">Konzultace od 3\u00a0000\u00a0Kč, Full SEO pro účetní kanceláře od 15\u00a0000\u00a0Kč měsíčně\. Ostatní kroky vybíráte až po auditu\.<\/p>/.test(hero2)) e('hero price line');
+  if (/od 3 000 Kč|od 15 000 Kč/.test(txt((main.match(/<div class="summary-box">[\s\S]*?<\/div>/) || [''])[0]))) e('prices must not stay in the lead');
   const hRaw = rawRead('dist/seo-pro-ucetni-kancelare-brno/index.html', 'utf8'); // the raw page (fs-clean drops the contents block)
   const toc = (hRaw.match(/<nav class="toc[\s\S]*?<\/nav>/) || [''])[0];
   const items = [...toc.matchAll(/<li><a href="#/g)].length;

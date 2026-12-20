@@ -62,9 +62,9 @@ if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i)
 // wording and amounts
 if (/4[–-]8 weeks|months 3[–-]6|significant|certified|\bEU\b|rating|tax return|deadline for|according to the law|by law/i.test(body.replace(/I do not promise a deadline/g, ''))) e('forbidden wording');
 const eur = [...body.matchAll(/€\s?[\d,]+/g)].map((m) => m[0].replace(/\s/g, ''));
-if (eur.some((x) => !['€610', '€2,050', '€80', '€120', '€1,020'].includes(x))) e(`EUR amounts: ${eur}`);
+if (eur.some((x) => !['€610', '€2,050', '€80', '€120', '€200', '€1,020'].includes(x))) e(`EUR amounts: ${eur}`);
 const czk = [...body.matchAll(/(?<![\d.])[\d,]+ CZK/g)].map((m) => m[0]);
-if (czk.some((x) => !['2,000 CZK', '3,000 CZK', '50,000 CZK', '25,000 CZK', '15,000 CZK'].includes(x))) e(`CZK amounts: ${czk}`);
+if (czk.some((x) => !['3,000 CZK', '5,000 CZK', '50,000 CZK', '25,000 CZK', '15,000 CZK'].includes(x))) e(`CZK amounts: ${czk}`);
 // links: English pages only, no articles, no Brno / other industries
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
 const okLinks = ['https://isvik.cz/', '/en/about/', '/en/free-audit/', '/en/consulting/', '/en/3-month-start/', '/en/full-seo/', '/en/maps/', '/en/contact/'];

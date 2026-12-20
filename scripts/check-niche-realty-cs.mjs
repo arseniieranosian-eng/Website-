@@ -113,7 +113,7 @@ if (/Jaké mám zkušenosti s weby nemovitostí/.test(mainTxt)) e('the experienc
 const ex = (main.match(/Jak vypadá můj rozbor webu realitní kanceláře\?<\/h2>[\s\S]*?<\/section>/) || [''])[0];
 const exW = txt(ex).split(' ').length;
 if (exW < 150 || exW > 190) e(`rozbor block: ${exW} words (150-190)`);
-if (!txt(ex).includes('ne výsledek') || !txt(ex).includes('není dokončená') || !txt(ex).endsWith('Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 3 000 Kč.')) e('rozbor block: caveats and the closing line');
+if (!txt(ex).includes('ne výsledek') || !txt(ex).includes('není dokončená') || !txt(ex).endsWith('Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 5 000 Kč.')) e('rozbor block: caveats and the closing line');
 if ((mainTxt.match(/k 3\. 12\. 2026: volno/g) || []).length !== 2 || /10\. 11\. 2026/.test(mainTxt)) e('status "k 3. 12. 2026: volno" in the cooperation block and in FAQ 6 only; no 10. 11. 2026');
 const arts = (main.match(/<h2[^>]*>Další články<\/h2>[\s\S]*?<\/section>/) || [''])[0];
 const artHrefs = [...arts.matchAll(/<a class="card card--link post-card" href="([^"]+)"/g)].map((m) => m[1]);

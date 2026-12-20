@@ -28,7 +28,7 @@ const checks = [...main.matchAll(/<ul class="checks">([\s\S]*?)<\/ul>/g)];
 if (checks.length !== 1 || (checks[0][1].match(/<li>/g) || []).length !== 3) e('3 checks');
 const tables = [...main.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => [...m[0].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((x) => inl(x[1])).join(' | ')));
 const t1 = ['Topic | Where it is covered', 'Keywords | SEO consultation', 'Competitors | SEO consultation, 3-month SEO start', 'Maps and local SEO | Maps (Google Maps + Mapy.com)', 'AI visibility | SEO + GEO/AEO', 'Speed, Core Web Vitals, mobile | Not checked in the free audit'];
-const t2 = ['Parameter | Free audit | SEO consultation', 'Price | Free | 2,000 CZK (approx. €80) per hour, or 3,000 CZK (approx. €120) with a website audit', 'Scope | Technical errors | Audit plus a 12-month plan', 'Output | Short presentation within 24 hours | Presentation within 2 working days or a short written summary'];
+const t2 = ['Parameter | Free audit | SEO consultation', 'Price | Free | 3,000 CZK (approx. €120) per hour, or 5,000 CZK (approx. €200) with a website audit', 'Scope | Technical errors | Audit plus a 12-month plan', 'Output | Short presentation within 24 hours | Presentation within 2 working days or a short written summary'];
 if (tables.length !== 2 || JSON.stringify(tables[0]) !== JSON.stringify(t1) || JSON.stringify(tables[1]) !== JSON.stringify(t2)) e(`tables: ${JSON.stringify(tables)}`);
 const cons = txt((readFileSync('dist/en/consulting/index.html', 'utf8').match(/<main[\s\S]*?<\/main>/) || [''])[0]);
 // 17.12.2026: /en/consulting/ has the new prices; this audit page keeps the old wording (t2 above) until the author updates it

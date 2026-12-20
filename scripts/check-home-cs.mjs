@@ -55,7 +55,7 @@ if (/SEO \+ GEO/.test(main)) e('the form must not offer "SEO + GEO/AEO"');
 const sv = (main.match(/Jaké služby nabízím\?[\s\S]*?<\/section>/) || [''])[0];
 const meta = [...sv.matchAll(/<span class="meta">([^<]*)<\/span>/g)].map((m) => norm(m[1]));
 if ([...sv.matchAll(/<a class="card card--link service-card"/g)].length !== 6 || /Kam dál/.test(main) || /<script|carousel|swiper/i.test(sv)) e('services: six link cards expected, no "Kam dál?" block');
-if (JSON.stringify(meta) !== JSON.stringify(['Zdarma, do 24 hodin', 'Od 2 000 Kč (1 hodina nebo bez časového limitu)', '50 000 Kč, 3 měsíce', 'Od 15 000 Kč měsíčně, 12 měsíců', 'Od 4 měsíců', 'Součást každé služby'])) e(`service meta: ${JSON.stringify(meta)}`);
+if (JSON.stringify(meta) !== JSON.stringify(['Zdarma, do 24 hodin', 'Od 3 000 Kč (1 hodina nebo bez časového limitu)', '50 000 Kč, 3 měsíce', 'Od 15 000 Kč měsíčně, 12 měsíců', 'Od 4 měsíců', 'Součást každé služby'])) e(`service meta: ${JSON.stringify(meta)}`);
 if (/Kč/.test(txt((sv.match(/\/mapy\/[\s\S]*?<\/a>/) || [''])[0]))) e('maps: no price on the card');
 // Results: four cases with their single formulas
 const FORMULAS = ['Poptávky z formuláře ×8 (červen proti květnu)', 'Poptávky z formuláře ×24 (+2300 %): jaro (březen–květen) → léto (červen–srpen) 2026, jedno okno, ne meziročně. Od nízké základny', '1 200 → 10 500 návštěv za měsíc, +775 %, červenec 2024 → červenec 2025', '+55 % organické návštěvnosti, březen → září 2025 (7 měsíců), relativní data od nízké základny nového webu', 'Poptávky tři měsíce po sobě +65–70 % měsíčně, B2B poptávky ×3 (+200 %), březen–září 2026'];
@@ -78,7 +78,7 @@ if (!(order('Jaké výsledky už mají moji klienti?') < order(Q)) || order(Q) <
 if ([...main.matchAll(/<blockquote class="pullquote">/g)].length !== 1) e('exactly one pull quote expected');
 if ([...main.matchAll(/<cite><a href="\/o-mne\/">Arsenii Eranosian<\/a><span>SEO a GEO\/AEO specialista<\/span><\/cite>/g)].length !== 1) e('quote author must be signed and link to /o-mne/');
 // FAQ
-const FAQ = [['Jak probíhá bezplatný audit?', 'Pošlete adresu webu'], ['Kolik stojí SEO služby?', 'Audit je zdarma. Konzultace stojí od 2 000 Kč, SEO start 50 000 Kč za 3 měsíce a Full SEO od 15 000 Kč měsíčně.'], ['Za jak dlouho přijdou první výsledky?', 'Čas ani výsledek nelze zaručit, protože záleží na stavu webu'], ['Pracujete i mimo Prahu?', 'Ano. Pracuji převážně na dálku'], ['Čím se liší SEO a GEO/AEO?', 'SEO míří na pozice v Googlu a Seznamu'], ['Co když nevím, kterou službu potřebuji?', 'Začněte bezplatným auditem nebo konzultací']];
+const FAQ = [['Jak probíhá bezplatný audit?', 'Pošlete adresu webu'], ['Kolik stojí SEO služby?', 'Audit je zdarma. Konzultace stojí od 3 000 Kč, SEO start 50 000 Kč za 3 měsíce a Full SEO od 15 000 Kč měsíčně.'], ['Za jak dlouho přijdou první výsledky?', 'Čas ani výsledek nelze zaručit, protože záleží na stavu webu'], ['Pracujete i mimo Prahu?', 'Ano. Pracuji převážně na dálku'], ['Čím se liší SEO a GEO/AEO?', 'SEO míří na pozice v Googlu a Seznamu'], ['Co když nevím, kterou službu potřebuji?', 'Začněte bezplatným auditem nebo konzultací']];
 for (const [q, a] of FAQ) if (!mainTxt.includes(q) || !mainTxt.includes(a)) e(`FAQ: ${q}`);
 // About, CTA, date
 if (!mainTxt.includes('Pracuji osobně, česky, anglicky, rusky a ukrajinsky.')) e('about answer');

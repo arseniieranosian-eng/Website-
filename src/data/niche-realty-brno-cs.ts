@@ -83,7 +83,7 @@ const raw = {
   expLink: 'Rozbor webu malé realitní kanceláře (příklad z Prahy)',
   exSlides: CASE_RAZBOR_CS.slides,
   exCaption: CASE_RAZBOR_CS.slidesCaption,
-  exClosing: 'Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 3 000 Kč.',
+  exClosing: 'Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 5 000 Kč.',
 
   coopTitle: 'Jak spolupracuji s realitními kancelářemi a kolik to stojí?',
   coopAnswer: priceAnswerCs('realty'),

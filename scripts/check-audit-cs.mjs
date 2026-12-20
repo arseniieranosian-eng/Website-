@@ -54,7 +54,7 @@ const EXPECT = [
   ['Viditelnost v AI', 'SEO a GEO/AEO'],
   ['Rychlost, Core Web Vitals, mobilní verze', 'v bezplatném auditu je nekontroluji'],
   ['Parametr', 'Bezplatný audit', 'SEO konzultace'],
-  ['Cena', 'zdarma', '2 000 Kč za 1 hodinu nebo 3 000 Kč za audit bez časového limitu'],
+  ['Cena', 'zdarma', '3 000 Kč za 1 hodinu nebo 5 000 Kč za audit bez časového limitu'],
   ['Co řeší', 'technické chyby, indexace, duplicity', 'audit, plán na 12 měsíců'],
   ['Výstup', 'krátká prezentace do 24 hodin', 'u varianty s auditem prezentace do 2 pracovních dnů, u hodinové konzultace krátké písemné shrnutí'],
 ];
@@ -112,7 +112,7 @@ if (hasVideo) {
 }
 // One source: the case line equals the shared one, the consultation prices come from the consultation page
 if (!mainTxt.includes('Překladatelská agentura se třemi pobočkami')) e('case line from the shared source');
-// 17.12.2026: /konzultace/ has its own prices now (3 000 / 5 000 Kč); the audit page still shows the old ones until the author updates it
+// 20.12.2026: the audit page follows the shared price list (3 000 / 5 000 Kč) like /konzultace/
 if (!readFileSync('dist/konzultace/index.html', 'utf8').includes('3 000 Kč') ) e('consultation price source');
 // The old page text is gone
 if (/Technické SEO|Mapy a lokální SEO<\/strong>|ChatGPT/.test(main)) e('old five-direction block must be gone');

@@ -63,9 +63,9 @@ if (JSON.stringify([...h.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => txt(
 const hRaw = rawRead('dist/ru/seo-dlya-perevodcheskih-agentstv-brno/index.html', 'utf8');
 const tocN = ((hRaw.match(/<nav[^>]*class="[^"]*toc[^"]*"[\s\S]*?<\/nav>/) || [''])[0].match(/<li/g) || []).length;
 if (tocN < 4 || tocN > 6) e(`contents: 4-6 items, got ${tocN}`);
-if (!/class="muted small hero-price">Консультация от 2\u00a0000\u00a0Kč, Full SEO для переводческих агентств от 15\u00a0000\u00a0Kč в месяц\. Остальные шаги выбираете после аудита\./.test(hRaw)) e('hero price line');
+if (!/class="muted small hero-price">Консультация от 3\u00a0000\u00a0Kč, Full SEO для переводческих агентств от 15\u00a0000\u00a0Kč в месяц\. Остальные шаги выбираете после аудита\./.test(hRaw)) e('hero price line');
 // parity of the facts with the Czech page
-const par = [['65–70 %', '65–70 %'], ['март–сентябрь 2026', 'březen–září 2026'], ['16.10.2026', '16. 10. 2026'], ['24.10.2026', '24. 10. 2026'], ['24 часов', '24 hodin'], ['2 000 Kč', '2 000 Kč'], ['50 000 Kč', '50 000 Kč'], ['15 000 Kč', '15 000 Kč'], ['топ-5', 'top 5'], ['июнь 2026', 'červen 2026'], ['девятиминутное', '9minutovém']];
+const par = [['65–70 %', '65–70 %'], ['март–сентябрь 2026', 'březen–září 2026'], ['16.10.2026', '16. 10. 2026'], ['24.10.2026', '24. 10. 2026'], ['24 часов', '24 hodin'], ['3 000 Kč', '3 000 Kč'], ['50 000 Kč', '50 000 Kč'], ['15 000 Kč', '15 000 Kč'], ['топ-5', 'top 5'], ['июнь 2026', 'červen 2026'], ['девятиминутное', '9minutovém']];
 for (const [r, c] of par) if (!mainTxt.includes(r.replace('июнь', 'июне').replace('девятиминутное', 'девятиминутное')) && !mainTxt.includes(r) || !mainC.includes(c)) e(`parity: "${r}" (ru) and "${c}" (cs)`);
 if (!mainTxt.includes('Статус для ниши переводческих агентств на 24.10.2026: свободно.') || !mainC.includes('Stav pro obor překladatelských agentur k 24. 10. 2026: volno.')) e('capacity status: dated and "free" on both pages');
 // the video facade: neutral poster, no company names, one link to the Czech article, no VideoObject

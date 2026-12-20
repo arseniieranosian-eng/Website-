@@ -72,7 +72,7 @@ if (JSON.stringify([...h.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => txt(
 const hRaw = rawRead('dist/seo-pro-prekladatelske-agentury-pardubice/index.html', 'utf8');
 const tocN = ((hRaw.match(/<nav[^>]*class="[^"]*toc[^"]*"[\s\S]*?<\/nav>/) || [''])[0].match(/<li/g) || []).length;
 if (tocN < 5 || tocN > 6) e(`contents: 5-6 items, got ${tocN}`);
-if (!/class="muted small hero-price">Konzultace od 2\u00a0000\u00a0Kč, Full SEO pro překladatelské agentury od 15\u00a0000\u00a0Kč měsíčně/.test(hRaw)) e('hero price line');
+if (!/class="muted small hero-price">Konzultace od 3\u00a0000\u00a0Kč, Full SEO pro překladatelské agentury od 15\u00a0000\u00a0Kč měsíčně/.test(hRaw)) e('hero price line');
 // Case: approved formula only
 if (!mainTxt.includes('rostly poptávky tři měsíce po sobě o 65–70 % měsíc po měsíci (březen–září 2026)')) e('case formula (no city line without confirmed data)');
 if (/ChatGPT/.test(mainTxt) || (/AI Overview/.test(mainTxt) && !mainTxt.includes('Snímek obrazovky z 16. 10. 2026.'))) e('AI Overview only with the dated screenshot, no ChatGPT claim');

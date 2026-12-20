@@ -23,7 +23,7 @@ if (!/Author: <a href="\/en\/about\/">Arsenii Eranosian<\/a> · Published: <time
 const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]);
 if (w(lead) !== 54 || !lead.startsWith('I work on SEO and GEO/AEO for translation agencies in Prague:') || !lead.endsWith('with no call and no obligation.')) e(`intro ${w(lead)}`);
 if (!/On this page/.test(main)) e('table of contents');
-if (!/<p class="muted small hero-price">A consultation costs from 2,000 CZK \(approx\. €80\), Full SEO from 15,000 CZK per month \(approx\. €610\)\. You choose the other steps after the audit\.<\/p>/.test(main)) e('hero price line');
+if (!/<p class="muted small hero-price">A consultation costs from 3,000 CZK \(approx\. €120\), Full SEO from 15,000 CZK per month \(approx\. €610\)\. You choose the other steps after the audit\.<\/p>/.test(main)) e('hero price line');
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
 const want = ['Is this page for you?', 'How does it work in practice? A case study', 'What do I do for a translation agency?', 'How do I work with translation agencies?', 'What do clients say?', 'Frequently asked questions', 'Related articles', 'Find out whether your website has technical errors'];
 if (h2.join('|') !== want.join('|')) e(`H2: ${h2}`);
@@ -62,7 +62,7 @@ if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i)
 const body = txt(main);
 if (/4[–-]8 weeks|months 3[–-]6|significant|certified|sworn|\bEU\b|rating/i.test(body)) e('forbidden wording');
 const eur = [...body.matchAll(/€\s?[\d,]+/g)].map((m) => m[0].replace(/\s/g, ''));
-if (eur.some((x) => !['€610', '€2,050', '€80', '€120', '€1,020'].includes(x))) e(`EUR amounts: ${eur}`);
+if (eur.some((x) => !['€610', '€2,050', '€80', '€120', '€200', '€1,020'].includes(x))) e(`EUR amounts: ${eur}`);
 if ((main.match(/href="\/en\/free-audit\/\?niche=translation-agencies"/g) || []).length !== 3 || /href="\/en\/free-audit\/"/.test(main)) e('the three audit buttons must carry ?niche=translation-agencies');
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
 const related = (main.match(/<h2[^>]*>Related articles<\/h2>[\s\S]*?<\/section>/) || [''])[0];

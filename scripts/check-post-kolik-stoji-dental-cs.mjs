@@ -29,7 +29,7 @@ if (!/Publikováno: <time datetime="2026-12-04">4\. 12\. 2026<\/time>/.test(h) |
 if (!/Autor: <a href="\/o-mne\/">Arsenii Eranosian<\/a>/.test(main)) e('byline author link');
 // prices and forbidden content
 const mt = txt(main);
-for (const p of ['2 000 Kč', '3 000 Kč', '50 000 Kč', '24 000 Kč', '288 000 Kč']) if (!mt.includes(p)) e(`price ${p}`);
+for (const p of ['3 000 Kč', '5 000 Kč', '50 000 Kč', '24 000 Kč', '288 000 Kč']) if (!mt.includes(p)) e(`price ${p}`);
 for (const f of ['15 000', '18 000', '30 000', 'DPH', 'za výsledek', 'platba za výsledek', 'ZnamyLekar', 'Znamy', 'Heureka', 'garantuji', 'zaručuji, že', 'AggregateRating', 'předělán', 'vývoj', 'Dentist', 'MedicalBusiness']) if (mt.includes(f)) e(`forbidden: ${f}`);
 if (!mt.includes('Zdroj: stránky Konzultace, SEO Start a Full SEO na tomto webu, stav k 4. 12. 2026.')) e('source line K4');
 if ((main.match(/<blockquote/g) || []).length !== 1 || !mt.includes('Cena roste s tím, kolik stránek a profilů je potřeba udržet v pořádku.')) e('one quote');
@@ -49,8 +49,8 @@ const toc = [...main.matchAll(/<li><a href="#([^"]+)">/g)].map((m) => m[1]);
 if (JSON.stringify(toc) !== JSON.stringify(['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'kalkulacka', 'faq', 'dalsi-clanky'])) e('contents: ' + toc);
 // calculator
 const mainN = main.replace(/\u00a0|&nbsp;/g, ' ');
-if (!/data-consulting="3000"[^>]*data-start="50000"[^>]*data-fullmonth="24000"[^>]*data-fullyear="288000"/.test(mainN) || !/<label for="calc-order">Průměrný zisk ordinace z jednoho nového pacienta \(Kč\)<\/label>/.test(mainN) || !/inputmode="numeric"[^>]*autocomplete="off"[^>]*placeholder="např\. 5 000"/.test(mainN) || /id="calc-margin"/.test(mainN) || (mainN.match(/<input[^>]*value=/g) || []).length || /<button/.test(mainN.match(/data-calc[\s\S]*?<\/noscript>/)[0])) e('calculator markup: constants, one label, placeholder, no margin field, no default, no button');
-for (const r of ['Konzultace s auditem a plánem (3 000 Kč) — pacientů:', 'SEO Start (50 000 Kč) — pacientů:', 'Full SEO za měsíc (od 24 000 Kč) — pacientů:', 'Full SEO na 12 měsíců (od 24 000 Kč × 12 = 288 000 Kč) — pacientů:', 'Zadejte zisk v Kč, např. 5 000', 'Ziskem se myslí příjem z léčby po odečtení nákladů na ni, před daněmi.']) if (!txt(mainN).includes(r)) e('calculator text: ' + r);
+if (!/data-consulting="5000"[^>]*data-start="50000"[^>]*data-fullmonth="24000"[^>]*data-fullyear="288000"/.test(mainN) || !/<label for="calc-order">Průměrný zisk ordinace z jednoho nového pacienta \(Kč\)<\/label>/.test(mainN) || !/inputmode="numeric"[^>]*autocomplete="off"[^>]*placeholder="např\. 5 000"/.test(mainN) || /id="calc-margin"/.test(mainN) || (mainN.match(/<input[^>]*value=/g) || []).length || /<button/.test(mainN.match(/data-calc[\s\S]*?<\/noscript>/)[0])) e('calculator markup: constants, one label, placeholder, no margin field, no default, no button');
+for (const r of ['Konzultace s auditem a plánem (5 000 Kč) — pacientů:', 'SEO Start (50 000 Kč) — pacientů:', 'Full SEO za měsíc (od 24 000 Kč) — pacientů:', 'Full SEO na 12 měsíců (od 24 000 Kč × 12 = 288 000 Kč) — pacientů:', 'Zadejte zisk v Kč, např. 5 000', 'Ziskem se myslí příjem z léčby po odečtení nákladů na ni, před daněmi.']) if (!txt(mainN).includes(r)) e('calculator text: ' + r);
 if (!/aria-live="polite"/.test(main) || !/<noscript>[\s\S]*Kalkulačka potřebuje JavaScript\. Postup: cenu vydělte svým průměrným ziskem z jednoho nového pacienta\.[\s\S]*<\/noscript>/.test(main)) e('aria-live and noscript');
 const js = (h.match(/<script>\(function \(\) \{\s*var box = document\.querySelector\('\[data-calc\]'\)[\s\S]*?<\/script>/) || h.match(/<script[^>]*>[^<]*data-calc-order[\s\S]*?<\/script>/) || [''])[0];
 if (!js || /localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|gtag|dataLayer/.test(js)) e('calculator script: present, no storage / network / analytics');

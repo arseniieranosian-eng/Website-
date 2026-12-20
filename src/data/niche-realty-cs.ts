@@ -141,7 +141,7 @@ const raw = {
     link: { page: 'caseRazbor' as const, text: 'Co jsem navrhl pro web malé realitní kanceláře v Praze?' },
     slides: CASE_RAZBOR_CS.slides,
     caption: CASE_RAZBOR_CS.slidesCaption,
-    closing: 'Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 3 000 Kč.',
+    closing: 'Bezplatný audit se týká technických chyb. Rozbor s plánem na 12 měsíců dostanete na konzultaci za 5 000 Kč.',
   },
 
   experience: null as null | typeof NICHE_REALTY_EXPERIENCE, // merged into the audit example block (03.12.2026); NICHE_REALTY_EXPERIENCE stays above as the source of the sentence

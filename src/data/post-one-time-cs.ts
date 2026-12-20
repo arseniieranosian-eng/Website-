@@ -1,6 +1,6 @@
 // Czech content of the blog article /blog/jednorazove-seo-nebo-prubezne/ (brief of 23.11.2026, comparative series, article 1): an informational comparison of WAYS OF WORKING (one-time work vs continuous), not of companies.
 // Only the author's own formats + "do it yourself" are compared; no contractor, agency, freelancer or service is named; no outside prices; no figures about the market; no promise of a position, enquiries or a term.
-// Prices checked on 23.11.2026 against the author's pages /konzultace/ (2 000 Kč per hour, 3 000 Kč with the audit and consultation without a time limit; "Konzultace ... práci neprovádím"), /start-3-mesice/ (50 000 Kč, 25 000 + 25 000 po dohodě,
+// Prices rechecked on 20.12.2026 against the author's pages /konzultace/ (3 000 Kč per hour, 5 000 Kč with the audit and consultation without a time limit; "Konzultace ... práci neprovádím"), /start-3-mesice/ (50 000 Kč, 25 000 + 25 000 po dohodě,
 // work "na webu i na mapách", weekly reports) and /full-seo/ (od 15 000 Kč měsíčně, podle rozsahu práce a oboru). Texts are verbatim from the brief. The body links only to two articles (rule F: no links to the service pages);
 // ONE button to /konzultace/ at the end ([?-2]). The comparative wording is to be shown to a lawyer before the series is published ([?-3]). Dates are set by hand ([?-4]).
 import { walk } from '../lib/cs-typo';
@@ -44,15 +44,15 @@ const raw = {
   ],
 
   priceTitle: 'Kolik která varianta orientačně stojí?',
-  priceAnswer: `Orientační ceny uvádím podle svých stránek služeb k 23. 11. 2026: konzultace 2 000${K} za hodinu, s auditem webu 3 000${K}, SEO start na tři měsíce 50 000${K} a Full SEO na rok od 15 000${K} měsíčně. Konečná cena závisí na oboru a rozsahu webu.`,
+  priceAnswer: `Orientační ceny uvádím podle svých stránek služeb k 20. 12. 2026: konzultace 3 000${K} za hodinu, s auditem webu 5 000${K}, SEO start na tři měsíce 50 000${K} a Full SEO na rok od 15 000${K} měsíčně. Konečná cena závisí na oboru a rozsahu webu.`,
   tableHead: ['Varianta', 'Pro koho je vhodná', 'Orientační cena', 'Výhody', 'Omezení'],
   tableRows: [
     ['Úpravy vlastními silami', 'Kdo má čas a základní znalosti webu', 'Bez nákladů na službu, počítá se váš čas', 'Plná kontrola nad změnami', 'Chybí druhý pohled a práce zabere čas'],
-    ['Konzultace nebo audit', 'Kdo potřebuje odpovědi nebo přehled stavu webu', `2 000${K} za hodinu; 3 000${K} s auditem webu`, 'Rychlé, jasný výstup, bez dlouhé spolupráce', 'Úpravy za vás neprovádím, takže se tím neprovedou'],
+    ['Konzultace nebo audit', 'Kdo potřebuje odpovědi nebo přehled stavu webu', `3 000${K} za hodinu; 5 000${K} s auditem webu`, 'Rychlé, jasný výstup, bez dlouhé spolupráce', 'Úpravy za vás neprovádím, takže se tím neprovedou'],
     ['SEO start (3 měsíce)', 'Kdo chce začít se základem webu a profilů', `50 000${K} (25 000${K} na začátku, 25 000${K} po dohodě)`, 'Práce na webu i na mapách, týdenní reporty', 'Tři měsíce nemusí stačit na všechny úpravy; výsledek se nezaručuje'],
     ['Full SEO (rok)', 'Kdo potřebuje systematickou práci po delší dobu', `Od 15 000${K} měsíčně, podle oboru a rozsahu webu`, 'Práce na webu po celý rok', 'Delší závazek a vyšší měsíční náklad; výsledek se nezaručuje'],
   ],
-  tableNote: 'Ceny jsou orientační podle mých stránek služeb, zkontrolováno 23. 11. 2026. U některých oborů je minimum Full SEO vyšší. Tabulka nehodnotí práci jiných dodavatelů.',
+  tableNote: 'Ceny jsou orientační podle mých stránek služeb, zkontrolováno 20. 12. 2026. U některých oborů je minimum Full SEO vyšší. Tabulka nehodnotí práci jiných dodavatelů.',
   quote: 'Jednorázová úprava a průběžné SEO nejsou soupeři. Liší se tím, jak dlouho trvá práce, kterou web potřebuje.',
 
   decideTitle: 'Jak se mezi variantami rozhodnout?',

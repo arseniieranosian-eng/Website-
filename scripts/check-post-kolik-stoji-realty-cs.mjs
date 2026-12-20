@@ -28,7 +28,7 @@ if (!/Publikováno: <time datetime="2026-12-03">3\. 12\. 2026<\/time>/.test(h) |
 if (!/Autor: <a href="\/o-mne\/">Arsenii Eranosian<\/a>/.test(main)) e('byline author link');
 // prices and forbidden content
 const mt = txt(main);
-for (const p of ['2 000 Kč', '3 000 Kč', '50 000 Kč', '25 000 Kč', '24 000 Kč']) if (!mt.includes(p)) e(`price ${p}`);
+for (const p of ['3 000 Kč', '5 000 Kč', '50 000 Kč', '25 000 Kč', '24 000 Kč']) if (!mt.includes(p)) e(`price ${p}`);
 for (const f of ['15 000', '18 000', '20 000', '30 000', 'DPH', 'za výsledek', 'platba za výsledek', 'Heureka', 'Sreality', 'Bezrealitky', 'Reality.cz', 'garantuji', 'zaručuji, že', 'Katariina', 'AggregateRating']) if (mt.includes(f)) e(`forbidden: ${f}`);
 if (!mt.includes('Zdroj: stránky Konzultace, SEO Start a Full SEO na tomto webu, stav k 3. 12. 2026.')) e('source line K4');
 if ((main.match(/<blockquote/g) || []).length !== 1 || !mt.includes('Cena Full SEO závisí na tom, kolik stránek je potřeba udržet v pořádku.')) e('one quote');
@@ -48,7 +48,7 @@ const toc = [...main.matchAll(/<li><a href="#([^"]+)">/g)].map((m) => m[1]);
 if (JSON.stringify(toc) !== JSON.stringify(['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'provize', 'faq', 'dalsi-clanky'])) e('contents: ' + toc);
 // calculator
 const mainN = main.replace(/\u00a0|&nbsp;/g, ' ');
-if (!/data-consulting="3000"[^>]*data-start="50000"[^>]*data-full="288000"/.test(mainN) || !/<label for="calc-commission">Vaše průměrná provize za jeden obchod \(Kč\)<\/label>/.test(mainN) || !/inputmode="numeric"[^>]*autocomplete="off"[^>]*placeholder="např\. 100 000"/.test(mainN) || /<input[^>]*value=/.test(mainN.match(/<div class="field">[\s\S]*?<\/div>/)[0]) || /<button/.test(mainN.match(/data-calc[\s\S]*?<\/noscript>/)[0])) e('calculator markup: constants, label, placeholder, no default, no button');
+if (!/data-consulting="5000"[^>]*data-start="50000"[^>]*data-full="288000"/.test(mainN) || !/<label for="calc-commission">Vaše průměrná provize za jeden obchod \(Kč\)<\/label>/.test(mainN) || !/inputmode="numeric"[^>]*autocomplete="off"[^>]*placeholder="např\. 100 000"/.test(mainN) || /<input[^>]*value=/.test(mainN.match(/<div class="field">[\s\S]*?<\/div>/)[0]) || /<button/.test(mainN.match(/data-calc[\s\S]*?<\/noscript>/)[0])) e('calculator markup: constants, label, placeholder, no default, no button');
 if (!/aria-live="polite"/.test(main) || !/<noscript>[\s\S]*Kalkulačka potřebuje JavaScript\. Postup: vydělte cenu svou průměrnou provizí\.[\s\S]*<\/noscript>/.test(main)) e('aria-live and noscript');
 const js = (h.match(/<script>\(function \(\) \{\s*var box = document\.querySelector\('\[data-calc\]'\)[\s\S]*?<\/script>/) || h.match(/<script[^>]*>[^<]*data-calc-input[\s\S]*?<\/script>/) || [''])[0];
 if (!js || /localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|gtag|dataLayer/.test(js)) e('calculator script: present, no storage / network / analytics');

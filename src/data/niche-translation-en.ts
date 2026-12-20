@@ -17,7 +17,7 @@ export const NICHE_TRANSLATION_EN = {
   updatedLabel: 'Updated',
 
   lead: 'I work on SEO and GEO/AEO for translation agencies in Prague: pages for language pairs and services, B2B pages and correct language versions of the site. You can work with me in English. I start with a free audit of technical errors: a short presentation within 24 hours, with no call and no obligation.',
-  priceLine: 'A consultation costs from 2,000 CZK (approx. €80), Full SEO from 15,000 CZK per month (approx. €610). You choose the other steps after the audit.',
+  priceLine: 'A consultation costs from 3,000 CZK (approx. €120), Full SEO from 15,000 CZK per month (approx. €610). You choose the other steps after the audit.',
   heroAudit: 'Get a free audit',
 
   forTitle: 'Is this page for you?',
@@ -54,12 +54,12 @@ export const NICHE_TRANSLATION_EN = {
   auditCta: 'Get a free audit',
 
   priceTitle: 'How much does it cost?',
-  priceAnswer: 'A consultation costs 2,000 CZK per hour (approx. €80), or 3,000 CZK (approx. €120) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050). Full SEO starts at 15,000 CZK per month (approx. €610). The audit is free. I am not a VAT payer, so the prices are final. EUR amounts are approximate, at the CNB rate of 27 November 2026 (24.435 CZK per EUR).',
+  priceAnswer: 'A consultation costs 3,000 CZK per hour (approx. €120), or 5,000 CZK (approx. €200) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050). Full SEO starts at 15,000 CZK per month (approx. €610). The audit is free. I am not a VAT payer, so the prices are final. EUR amounts are approximate, at the CNB rate of 27 November 2026 (24.435 CZK per EUR).',
 
   formatsTitle: 'Which formats of cooperation are there?',
   formatsAnswer: 'Choose a format by how much work you need. Maps (Google and Mapy.com) are also available as a separate service and are priced separately.',
   formats: [
-    { page: 'consulting' as const, label: 'Consulting', price: 'from 2,000 CZK (approx. €80)', what: '1 hour or no time limit' },
+    { page: 'consulting' as const, label: 'Consulting', price: 'from 3,000 CZK (approx. €120)', what: '1 hour or no time limit' },
     { page: 'start' as const, label: '3-month start', price: '50,000 CZK (approx. €2,050)', what: '3 months: audit, fixes, keywords, optimisation of the main pages' },
     { page: 'fullSeo' as const, label: 'Full SEO for a year', price: 'from 15,000 CZK per month (approx. €610)', what: '12 months' },
     { page: 'maps' as const, label: 'Maps (Google + Mapy.com)', price: 'priced separately', what: 'from 4 months' },
@@ -76,7 +76,7 @@ export const NICHE_TRANSLATION_EN = {
   moreLead: 'Articles on language versions and on why an agency website gets no enquiries.',
   moreMore: 'Read the article',
   faq: [
-    { q: 'How much does SEO for a translation agency cost?', a: 'A consultation costs 2,000 CZK per hour (approx. €80), or 3,000 CZK (approx. €120) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050) and Full SEO starts at 15,000 CZK per month (approx. €610). The audit of technical errors is free.' },
+    { q: 'How much does SEO for a translation agency cost?', a: 'A consultation costs 3,000 CZK per hour (approx. €120), or 5,000 CZK (approx. €200) with a website audit and a 12-month plan. The 3-month start costs 50,000 CZK (approx. €2,050) and Full SEO starts at 15,000 CZK per month (approx. €610). The audit of technical errors is free.' },
     { q: 'How long does SEO for a translation agency take?', a: 'Neither the time nor the result can be guaranteed, because they depend on your website, the competition and the scope of the changes. First comes the free audit, then we agree on a plan. I do not promise a deadline, and I do not state one on this page.' },
     { q: 'How is SEO different from advertising for a translation agency?', a: 'Advertising is paid for the period of a campaign, while SEO needs continuous work on the website and its content. Neither one can be guaranteed. The free audit is the first step in either case, and after it you decide whether to order a consultation, the 3-month start or Full SEO for a year.' },
     { q: 'Does an agency need a separate page for every language pair?', a: 'Not always. A separate page makes sense where there is demand for the pair and the agency has something concrete to say about it, such as the fields it covers. Where there is nothing specific to add, a page for the pair would only repeat other pages, so it is better to skip it.' },

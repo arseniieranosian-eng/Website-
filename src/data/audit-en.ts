@@ -84,7 +84,7 @@ export const AUDIT_EN = {
   compareTable: {
     head: ['Parameter', 'Free audit', 'SEO consultation'],
     rows: [
-      ['Price', 'Free', '2,000 CZK (approx. €80) per hour, or 3,000 CZK (approx. €120) with a website audit'],
+      ['Price', 'Free', '3,000 CZK (approx. €120) per hour, or 5,000 CZK (approx. €200) with a website audit'],
       ['Scope', 'Technical errors', 'Audit plus a 12-month plan'],
       ['Output', 'Short presentation within 24 hours', 'Presentation within 2 working days or a short written summary'],
     ],

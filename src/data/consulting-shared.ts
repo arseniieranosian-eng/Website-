@@ -2,9 +2,9 @@
 export const fmtCzk = (n: number) => `${n.toLocaleString('en-US')} CZK`; // English pages
 export const fmtKc = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Kč`;
 
-export const PRICES = { questions: 2000, audit: 3000 } as const;
-// The four consultation pages (cs brief of 17.12.2026; en / ru / uk moved on 17.12.2026): the rest of the site still reads PRICES until the author updates it.
-export const PRICES_CONSULTING = { questions: 3000, audit: 5000 } as const;
+// 20.12.2026: one price list for the whole site (before it the four consultation pages read PRICES_CONSULTING = 3 000 / 5 000 while the rest of the site still showed 2 000 / 3 000: the author asked for no contradictions).
+export const PRICES = { questions: 3000, audit: 5000 } as const;
+export const PRICES_CONSULTING = PRICES;
 export const QUESTIONS_HOURS = 1;
 export const MIN_PRICE = Math.min(...Object.values(PRICES));
 
