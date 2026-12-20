@@ -15,18 +15,20 @@ if (h1 !== 'Co jsem zjistil ve výsledcích Googlu a Seznamu pro „stomatologie
 if (desc.length !== 128 || !desc.startsWith('K 15. 11. 2026 jsem na Googlu a Seznamu prošel po 30 výsledcích')) e(`description ${desc.length}`);
 if (!h.includes('<link rel="canonical" href="https://seo-eranosian.com/blog/slabe-seo-konkurence-zubni-ordinace/">')) e('canonical');
 if ((h.match(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]+"/g) || []).map((x) => x.match(/hreflang="([^"]+)"/)[1]).sort().join(',') !== 'cs,ru,x-default') e('hreflang: cs,ru,x-default (RU translation 19.12.2026)');
-if (!/Aktualizováno: <time datetime="2026-11-15">15\. 11\. 2026<\/time>/.test(h)) e('dates: 4. 11. 2026 / 15. 11. 2026');
+// 20.12.2026: the linkable-asset part (findings, method details, 4 charts, how to quote) was merged into this article; the last edit date is set by hand
+if (!/Aktualizováno: <time datetime="2026-12-20">20\. 12\. 2026<\/time>/.test(h)) e('dates: 20. 12. 2026');
+if (!main.includes('Aktualizace 20. 12. 2026: doplnil jsem souhrn, klíčová zjištění, metodiku, čtyři grafy a pokyny k citování.')) e('update line 20.12.2026');
 if (!main.includes('Aktualizace 15. 11. 2026: původní pozorování z 31. 10. 2026 (14 webů) jsem nahradil širším vzorkem z Googlu a Seznamu.')) e('update line');
 const lead = inl((main.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1]).split(' ').length;
-if (lead !== 56) e(`summary ${lead}`);
+if (lead !== 64) e(`summary ${lead}`);
 const answers = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => inl(m[1]).split(' ').length);
-if (answers.join() !== '51,44,49,50,46,43') e(`direct answers: ${answers}`);
+if (answers.join() !== '28,51,44,49,50,23,46,43,20') e(`direct answers: ${answers}`);
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-if (h2.slice(0, 7).some((x) => !x.endsWith('?') && x !== 'Časté otázky') || h2.length !== 8) e(`H2: ${h2}`);
+if (h2.slice(0, -1).some((x) => !x.endsWith('?') && x !== 'Časté otázky') || h2.length !== 11) e(`H2: ${h2}`);
 const faq = [...main.matchAll(/<h3>((?:(?!<h3>)[\s\S])*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [inl(m[1]), inl(m[2])]);
 if (faq.length !== 4 || faq.map(([, a]) => a.split(' ').length).join() !== '38,50,44,55') e('FAQ 4 questions: 38/50/44/55');
 const steps = [...main.matchAll(/<ol class="steps">([\s\S]*?)<\/ol>/g)];
-if (steps.length !== 1 || (steps[0][1].match(/<li>/g) || []).length !== 4) e('numbered list with 4 steps');
+if (steps.length !== 2 || (steps[0][1].match(/<li>/g) || []).length !== 5 || (steps[1][1].match(/<li>/g) || []).length !== 4) e('two numbered lists: 5 method steps (accordion) + 4 check steps');
 const tables = [...main.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
 if (tables.length !== 1) e('one table');
 else {
@@ -47,11 +49,11 @@ if (types.some((t) => /Quotation|HowTo|Review|Rating|VideoObject|Product|Offer|L
 const fp = ld.find((x) => x['@type'] === 'FAQPage');
 if (!fp || JSON.stringify(fp.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])) !== JSON.stringify(faq)) e('FAQPage must equal the visible FAQ');
 const bp = ld.find((x) => x['@type'] === 'BlogPosting');
-if (!bp || bp.inLanguage !== 'cs-CZ' || bp.headline !== h1 || bp.datePublished !== '2026-11-04' || bp.dateModified !== '2026-11-15' || bp.description !== desc) e('BlogPosting');
+if (!bp || bp.inLanguage !== 'cs-CZ' || bp.headline !== h1 || bp.datePublished !== '2026-11-04' || bp.dateModified !== '2026-12-20' || bp.description !== desc) e('BlogPosting');
 const wp = ld.find((x) => x['@type'] === 'WebPage');
-if (!wp || wp.name !== 'Stomatologie v Praze: co jsem zjistil' || wp.dateModified !== '2026-11-15') e('WebPage');
+if (!wp || wp.name !== 'Stomatologie v Praze: co jsem zjistil' || wp.dateModified !== '2026-12-20') e('WebPage');
 const links = [...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((l) => !l.startsWith('#'));
-const okLinks = ['/o-mne/', 'https://developers.google.com/search/docs/appearance/ranking-systems-guide', 'https://developers.google.com/search/docs/crawling-indexing/url-structure', 'https://developers.google.com/search/docs/appearance/ai-features', '/kontakt/', '/seo-pro-zubni-ordinace-praha/', '/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/faq-na-webu-zubni-ordinace/', '/blog/stomatologie-v-mapach-co-jsem-zjistil/', '/blog/stomatologie-v-brne-co-jsem-zjistil/'];
+const okLinks = ['/o-mne/', 'mailto:arseniieranosian@gmail.com', 'https://developers.google.com/search/docs/appearance/ranking-systems-guide', 'https://developers.google.com/search/docs/crawling-indexing/url-structure', 'https://developers.google.com/search/docs/appearance/ai-features', '/kontakt/', '/seo-pro-zubni-ordinace-praha/', '/blog/jak-ziskat-pacienty-pro-zubni-ordinaci/', '/blog/faq-na-webu-zubni-ordinace/', '/blog/stomatologie-v-mapach-co-jsem-zjistil/', '/blog/stomatologie-v-brne-co-jsem-zjistil/'];
 if (links.some((l) => !okLinks.includes(l)) || okLinks.some((l) => !links.includes(l)) || (main.match(/class="btn btn--primary/g) || []).length !== 1 || /<form/.test(main)) e(`links / one button: ${links}`);
 const body = txt(main);
 const UPD = /Aktualizace 15\. 11\. 2026: původní pozorování z 31\. 10\. 2026 \(14 webů\) jsem nahradil širším vzorkem z Googlu a Seznamu\./;
@@ -60,6 +62,13 @@ if (/Zoner|Dentist|Dentalni|Zdravotnictví|Znamylekar|ZnamyLekar|Doktor|Heureka|
 if (/14 webů|31\. 10\. 2026/.test(body.replace(UPD, ''))) e('old numbers outside the update line');
 if (/[Ѐ-ӿ]/.test(body.replace('(rozhraní v ruštině)', ''))) e('Cyrillic in the Czech text');
 for (const k of ['aktualizováno 10. 12. 2025', 'aktualizováno 21. 10. 2026']) if (!body.includes(k)) e(`source / date: ${k}`);
-if (!body.includes('Jsem SEO specialista, proto může být moje hodnocení zaujaté.') || !body.includes('Našli jste chybu? Napište mi.') || body.indexOf('Jsem SEO specialista') > body.indexOf('Chcete, aby byl web vaší zubní ordinace')) e('K5 before CTA, K7');
+if (!body.includes('Autor studie nabízí SEO služby pro zubní ordinace. Studie je popisná a nehodnotí kvalitu jednotlivých webů.') || !body.includes('Našli jste chybu? Napište mi.') || body.indexOf('Autor studie nabízí SEO služby') > body.indexOf('Chcete, aby byl web vaší zubní ordinace')) e('K5 before CTA, K7');
+const body0 = txt(main);
+// 20.12.2026: the merged linkable-asset part: 7 findings with numbers, 3 bar charts + 1 SVG diagram with alt texts, the call for editors (exact) with the mailto, the disclosure of the brief
+const fin = [...(main.match(/<ol class="serp-findings">([\s\S]*?)<\/ol>/) || [, ''])[1].matchAll(/<li>/g)].length;
+if (fin !== 7 || !body0.includes('V obou vyhledávačích se objevilo jen 8 domén ze 46 různých (17 %).') || !body0.includes('Katalogy tvořily 12 z 30 výsledků na Seznamu (40 %) a 2 z 30 na Googlu (7 %).')) e('7 findings');
+if ((main.match(/<div class="serp-chart__rows" role="img" aria-label="[^"]{20,}"/g) || []).length !== 3 || !/<svg class="serp-venn"[^>]*role="img"[\s\S]*?<title id="venn-title">[^<]+<\/title>\s*<desc id="venn-desc">[^<]{20,}<\/desc>/.test(main)) e('3 bar charts + SVG diagram with alt texts');
+if (!/Data z této studie můžete citovat s odkazem na tuto stránku\. Pro komentář nebo doplňující data kontaktujte autora na <a href="mailto:arseniieranosian@gmail\.com">arseniieranosian@gmail\.com<\/a>\./.test(main.replace(/\u00a0/g, ' '))) e('call for editors + mailto');
+if (!/<details class="serp-details">/.test(main) || !body0.includes('Měřeno skriptem') || !body0.includes('Posouzeno ručně') || !body0.includes('Bez katalogů')) e('method details');
 if (errs.length) { console.error('✗ check-post-weak-seo-dental-cs:\n  - ' + errs.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-post-weak-seo-dental-cs: ok (answers ${answers})`);

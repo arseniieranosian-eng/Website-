@@ -38,7 +38,6 @@ export const PAGE_ART: Partial<Record<PageKey, Entry>> = {
   postCncObrabeni: article('article'),
   postDentalProfile: article('article'),
   postDentalMapsObs: article('article'),
-  postDentalSerp: article('article'),
   postOneTime: article('article'),
   postDentalWebMaps: article('article'),
   postProfileMgmt: article('article'),

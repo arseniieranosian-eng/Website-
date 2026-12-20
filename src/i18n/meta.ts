@@ -551,14 +551,6 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
     en: { name: 'One-time or ongoing SEO?', title: 'One-time or ongoing SEO?', description: 'One-time or ongoing SEO?', h1: 'One-time website fix or ongoing SEO: how do they differ?' },
     ru: { name: 'Разовое или постоянное SEO?', title: 'Разовое или постоянное SEO?', description: 'Разовое или постоянное SEO?', h1: 'Разовая правка сайта или постоянное SEO: в чём разница?' },
   },
-  postDentalSerp: {
-    cs: {
-      name: 'Stomatologie v Praze: datový audit výsledků vyhledávání',
-      title: 'Stomatologie v Praze: SERP audit 2026 | Eranosian',
-      description: 'Datový audit 56 URL na 46 doménách: Google.cz a Seznam.cz pro „stomatologie v Praze“, listopad 2026. Čísla, metodika a grafy.',
-      h1: 'Stomatologie v Praze: jak vypadají výsledky vyhledávání na Google.cz a Seznam.cz — datový audit listopad 2026',
-    },
-  },
   postDentalMapsObs: {
     cs: {
       name: 'Co jsem zjistil v kartách Google Maps a Mapy.com pro „stomatologie v Praze“',

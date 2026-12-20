@@ -8,13 +8,14 @@ import RelatedPosts from '../components/RelatedPosts.astro';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
-import { lastModified } from '../lib/lastmod';
+import { SITE } from '../data/site';
 import { postWeakSeoDentalSchemas } from '../lib/schema-post-weak-seo-dental';
-import { POST_WEAK_SEO_DENTAL_CS as C, POST_WEAK_SEO_DENTAL_PUBLISHED } from '../data/post-weak-seo-dental-cs';
+import { POST_WEAK_SEO_DENTAL_CS as C, POST_WEAK_SEO_DENTAL_PUBLISHED, POST_WEAK_SEO_DENTAL_MODIFIED } from '../data/post-weak-seo-dental-cs';
 
 const lang = C.lang;
 const site = Astro.site!;
-const MOD = [lastModified(['src/views/PostWeakSeoDentalCsPage.astro', 'src/data/post-weak-seo-dental-cs.ts'], '2026-11-15'), POST_WEAK_SEO_DENTAL_PUBLISHED].sort().pop()!;
+const MOD = POST_WEAK_SEO_DENTAL_MODIFIED; // set by hand (20.12.2026: the linkable-asset part was merged in)
+const bars = [C.charts.catalogs, C.charts.schema, C.charts.missing];
 const [y, mo, d] = MOD.split('-').map(Number);
 const modText = `${d}. ${mo}. ${y}`;
 const t = (k: Parameters<typeof path>[0]) => path(k, lang);
@@ -29,6 +30,7 @@ const cite = new URL(path('postWeakSeoDental', lang), site).href;
       <img class="post-cover" src={C.cover.src} width={C.cover.width} height={C.cover.height} alt={C.cover.alt} decoding="async" fetchpriority="high" />
       <h1>{META.postWeakSeoDental.cs.h1}</h1>
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.updatedLabel}: <time datetime={MOD}>{modText}</time> · {C.readLabel}: {minutes} {C.readUnit}</p>
+      <p class="small muted">{C.updateNote2}</p>
       <p class="small muted">{C.updateNote}</p>
       <p class="lead">{C.summary}</p>
     </div>
@@ -36,26 +38,39 @@ const cite = new URL(path('postWeakSeoDental', lang), site).href;
 
   <section class="section section--tight">
     <div class="container narrow">
-      <h2>{C.methodTitle}</h2>
-      <p class="answer">{C.methodAnswer}</p>
+      <h2>{C.findingsTitle}</h2>
+      <p class="answer">{C.findingsAnswer}</p>
+      <ol class="serp-findings">{C.findings.map((f) => <li>{f}</li>)}</ol>
     </div>
   </section>
 
   <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.methodTitle}</h2>
+      <p class="answer">{C.methodAnswer}</p>
+      <dl class="serp-method">{C.methodItems.map((m) => <><dt>{m.label}</dt><dd>{m.text}</dd></>)}</dl>
+      <details class="serp-details">
+        <summary>{C.methodMore}</summary>
+        <ol class="steps">{C.methodSteps.map((s) => <li><span>{s}</span></li>)}</ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container narrow">
       <h2>{C.aroundTitle}</h2>
       <p class="answer">{C.aroundAnswer}</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--grey">
     <div class="container narrow">
       <h2>{C.originTitle}</h2>
       <p class="answer">{C.originAnswer}</p>
     </div>
   </section>
 
-  <section class="section section--grey">
+  <section class="section">
     <div class="container narrow">
       <h2>{C.findTitle}</h2>
       <p class="answer">{C.findAnswer}</p>
@@ -86,6 +101,44 @@ const cite = new URL(path('postWeakSeoDental', lang), site).href;
     </div>
   </section>
 
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.chartsTitle}</h2>
+      <p class="answer">{C.chartsAnswer}</p>
+      {bars.map((c) => (
+        <figure class="serp-chart">
+          <h3 class="serp-chart__title">{c.title}</h3>
+          <div class="serp-chart__rows" role="img" aria-label={c.alt}>
+            {c.rows.map((r) => (
+              <div class="serp-chart__row" aria-hidden="true">
+                <span class="serp-chart__label">{r.label}</span>
+                <span class="serp-chart__track"><span class="serp-chart__bar" style={`width: ${r.value}%`}></span></span>
+                <span class="serp-chart__value">{r.value} {C.charts.unit}{'note' in r && r.note ? ` (${r.note})` : ''}</span>
+              </div>
+            ))}
+          </div>
+          <figcaption class="small muted">{c.caption}</figcaption>
+        </figure>
+      ))}
+      <figure class="serp-chart">
+        <h3 class="serp-chart__title">{C.charts.overlap.title}</h3>
+        <svg class="serp-venn" viewBox="0 0 480 240" role="img" aria-labelledby="venn-title venn-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="venn-title">{C.charts.overlap.title}</title>
+          <desc id="venn-desc">{C.charts.overlap.alt}</desc>
+          <circle class="serp-venn__a" cx="190" cy="120" r="100" />
+          <circle class="serp-venn__b" cx="290" cy="120" r="100" />
+          <text class="serp-venn__t" x="140" y="115" text-anchor="middle">Google.cz</text>
+          <text class="serp-venn__s" x="140" y="136" text-anchor="middle">{C.charts.overlap.left}</text>
+          <text class="serp-venn__t" x="340" y="115" text-anchor="middle">Seznam.cz</text>
+          <text class="serp-venn__s" x="340" y="136" text-anchor="middle">{C.charts.overlap.right}</text>
+          <text class="serp-venn__n" x="240" y="122" text-anchor="middle">8</text>
+          <text class="serp-venn__s" x="240" y="142" text-anchor="middle">{C.charts.overlap.both}</text>
+        </svg>
+        <figcaption class="small muted">{C.charts.overlap.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container narrow">
       <h2>{C.notTitle}</h2>
@@ -112,6 +165,14 @@ const cite = new URL(path('postWeakSeoDental', lang), site).href;
   </section>
 
   <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.citeTitle}</h2>
+      <p class="answer">{C.citeAnswer} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{C.citeEnd}</p>
+      <p class="small muted"><strong>{C.citeFormatLabel}</strong> {C.citeFormat}</p>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container narrow">
       <p class="muted">{C.disclosure}</p>
       <p class="muted">{C.mistake.before} <a href={t('contact')}>{C.mistake.link}</a></p>

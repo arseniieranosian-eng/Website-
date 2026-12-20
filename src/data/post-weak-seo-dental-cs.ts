@@ -10,6 +10,8 @@ import { walk } from '../lib/cs-typo';
 
 // First publication of this address; do NOT bump it when the page is edited.
 export const POST_WEAK_SEO_DENTAL_PUBLISHED = '2026-11-04';
+// Set by hand (the day of the last substantive edit), not from git.
+export const POST_WEAK_SEO_DENTAL_MODIFIED = '2026-12-20';
 
 const raw = {
   lang: 'cs' as const,
@@ -20,8 +22,73 @@ const raw = {
   readUnit: 'min',
   cover: { src: '/images/blog/slabe-seo-konkurence-zubni-ordinace.webp', width: 1200, height: 630, alt: 'Ilustrace: dvakrát 30 výsledků vyhledávání pro „stomatologie v Praze“, z nich 25 webů ordinací na Googlu a 17 na Seznamu' },
 
-  summary: 'K 15. 11. 2026 jsem na Googlu a na Seznamu prošel po 30 výsledcích dotazu „stomatologie v Praze“. Z katalogů pocházely na Googlu 2 výsledky, na Seznamu 12. Stránku s FAQ mělo 7 z 24 webů ordinací na Googlu a 3 z 17 na Seznamu. Je to můj pozorovací vzorek, ne průzkum trhu, a nevysvětluje pozice.',
+  summary: 'K 15. 11. 2026 jsem prošel po 30 výsledcích Google.cz a Seznam.cz pro dotaz „stomatologie v Praze“, dohromady 56 URL na 46 doménách. V obou vyhledávačích se objevilo jen 8 domén z 46 (17 %). Katalogy tvořily 40 % výsledků na Seznamu a 7 % na Googlu. Z webů ordinací, klinik a institucí mělo 64 % značení JSON-LD, ale jen 5 % značku FAQPage.',
+  updateNote2: 'Aktualizace 20. 12. 2026: doplnil jsem souhrn, klíčová zjištění, metodiku, čtyři grafy a pokyny k citování.',
   updateNote: 'Aktualizace 15. 11. 2026: původní pozorování z 31. 10. 2026 (14 webů) jsem nahradil širším vzorkem z Googlu a Seznamu.',
+
+  // linkable-asset part (brief of 20.12.2026, merged into this article): key findings, method details, charts, how to quote. Technical shares (H1, JSON-LD, FAQPage, canonical, description) are the author's figures
+  // from the brief of 20.12.2026 (not re-checked here); the others are the numbers of this article. Nothing here names a site or evaluates one.
+  findingsTitle: 'Jaká jsou hlavní zjištění?',
+  findingsAnswer: 'Sedm tvrzení z jednoho vzorku, každé lze citovat samostatně. Vzorek tvoří 56 URL na 46 doménách a platí jen pro dotaz „stomatologie v Praze“ z 15. 11. 2026.',
+  findings: [
+    'V obou vyhledávačích se objevilo jen 8 domén ze 46 různých (17 %).',
+    'Katalogy tvořily 12 z 30 výsledků na Seznamu (40 %) a 2 z 30 na Googlu (7 %).',
+    'Weby ordinací a klinik byly 25 z 30 výsledků na Googlu (83 %) a 17 z 30 na Seznamu (57 %).',
+    '13 % webů ordinací a klinik nemá na stránce značku H1.',
+    '64 % webů ordinací, klinik a institucí má strukturovaná data JSON-LD, značku FAQPage jen 5 %.',
+    '17 % webů nemá kanonickou adresu (canonical) a 14 % nemá meta description.',
+    'Jasnou krátkou odpověď na stránce služby neměl žádný z 10 sledovaných výsledků, částečně ji mělo 3.',
+  ],
+  methodItems: [
+    { label: 'Vzorek', text: '56 URL na 46 doménách: prvních 30 organických výsledků Google.cz a prvních 30 výsledků Seznam.cz po odstranění opakujících se adres. Společných domén je 8.' },
+    { label: 'Měřeno skriptem', text: 'Z kódu stránky: značka H1, strukturovaná data (JSON-LD), kanonická adresa, meta description. Značení přidané až skriptem v prohlížeči mohlo zůstat nepovšimnuto.' },
+    { label: 'Posouzeno ručně', text: 'Původ výsledku (web ordinace, katalog, instituce), stránka s FAQ, blog a krátká odpověď na stránce služby.' },
+    { label: 'Bez katalogů', text: 'Katalogy mají jinou stavbu stránek než weby ordinací, proto se ukazatele o stavbě webu (H1, JSON-LD, canonical, meta description) počítají z webů ordinací, klinik a institucí, bez katalogů. Podíl katalogů ve výsledcích uvádím zvlášť.' },
+  ],
+  methodMore: 'Podrobnější postup (rozbalit)',
+  methodSteps: [
+    'Zadání dotazu na Google.cz a Seznam.cz, uložení prvních 30 organických výsledků z každého vyhledávače.',
+    'Zařazení každého výsledku: web ordinace nebo kliniky, katalog, instituce (například nemocnice nebo pojišťovna).',
+    'Sloučení opakujících se adres a sečtení domén; porovnání domén mezi Googlem a Seznamem.',
+    'Kontrola zdrojového kódu každé stránky: H1, JSON-LD, kanonická adresa, meta description.',
+    'Ruční kontrola stránek ordinací: FAQ, blog a krátká odpověď na stránce služby.',
+  ],
+  chartsTitle: 'Jak vypadají data v grafech?',
+  chartsAnswer: 'Čtyři grafy ze stejného vzorku, každý s textovým popisem. Kromě grafu složení výsledků výše ukazují katalogy, strukturovaná data, chybějící prvky a překryv domén.',
+  charts: {
+    catalogs: {
+      title: 'Podíl katalogů ve 30 výsledcích',
+      alt: 'Sloupcový graf: katalogy tvořily 7 % výsledků na Googlu (2 z 30) a 40 % na Seznamu (12 z 30).',
+      rows: [{ label: 'Google.cz', value: 7, note: '2 z 30' }, { label: 'Seznam.cz', value: 40, note: '12 z 30' }],
+      caption: 'Podíl katalogů mezi 30 výsledky pro „stomatologie v Praze“, 15. 11. 2026.',
+    },
+    schema: {
+      title: 'Strukturovaná data na webech',
+      alt: 'Sloupcový graf: JSON-LD má 64 % webů ordinací, klinik a institucí, značku FAQPage 5 %, JSON-LD nemá 36 %.',
+      rows: [{ label: 'Má JSON-LD', value: 64 }, { label: 'Má značku FAQPage', value: 5 }, { label: 'Nemá JSON-LD', value: 36 }],
+      caption: 'Podíl webů ordinací, klinik a institucí (bez katalogů) podle strukturovaných dat. Značka FAQPage je jedním z typů strukturovaných dat.',
+    },
+    missing: {
+      title: 'Co na stránkách chybělo',
+      alt: 'Sloupcový graf: bez H1 je 13 % webů, bez kanonické adresy 17 %, bez meta description 14 %.',
+      rows: [{ label: 'Bez značky H1', value: 13 }, { label: 'Bez canonical', value: 17 }, { label: 'Bez meta description', value: 14 }],
+      caption: 'Podíl webů, na kterých daný prvek chybí (weby ordinací, klinik a institucí, bez katalogů).',
+    },
+    overlap: {
+      title: 'Překryv domén Google.cz a Seznam.cz',
+      alt: 'Diagram dvou překrývajících se kruhů: Google.cz a Seznam.cz, 8 domén je v obou, dohromady 46 různých domén, 38 domén je jen v jednom z nich.',
+      left: 'jen Google.cz',
+      right: 'jen Seznam.cz',
+      both: 'v obou',
+      caption: '46 různých domén dohromady; 8 (17 %) se objevilo v obou vyhledávačích, zbylých 38 jen v jednom z nich.',
+    },
+    unit: '%',
+  },
+  citeTitle: 'Jak data z tohoto pozorování citovat?',
+  citeAnswer: 'Data z této studie můžete citovat s odkazem na tuto stránku. Pro komentář nebo doplňující data kontaktujte autora na',
+  citeEnd: '.',
+  citeFormatLabel: 'Návrh citace:',
+  citeFormat: 'Eranosian, A. Stomatologie v Praze: výsledky vyhledávání na Google.cz a Seznam.cz, datový audit, listopad 2026. seo-eranosian.com, 2026.',
 
   methodTitle: 'Jak jsem dotaz „stomatologie v Praze“ zkoumal?',
   methodAnswer: 'Zadal jsem dotaz „stomatologie v Praze“ na notebooku s polohou Praha dne 15. 11. 2026. Na Googlu (rozhraní v ruštině) i na Seznamu jsem prošel 30 organických výsledků. Je to můj pozorovací vzorek, ne průzkum trhu. Výsledky se mění podle osoby, polohy a času, takže někdo jiný může vidět jiné pořadí.',
@@ -77,7 +144,7 @@ const raw = {
   ],
 
   faqAiSource: { href: 'https://developers.google.com/search/docs/appearance/ai-features' },
-  disclosure: 'Jsem SEO specialista, proto může být moje hodnocení zaujaté.',
+  disclosure: 'Autor studie nabízí SEO služby pro zubní ordinace. Studie je popisná a nehodnotí kvalitu jednotlivých webů.',
   mistake: { before: 'Našli jste chybu?', link: 'Napište mi.' },
   endTitle: 'Chcete, aby byl web vaší zubní ordinace srozumitelný pro Google i AI?',
   endText: 'Podívejte se na stránku SEO pro zubní ordinace.',
