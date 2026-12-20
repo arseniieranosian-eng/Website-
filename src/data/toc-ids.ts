@@ -48,6 +48,7 @@ export const TOC_IDS: Record<string, string[]> = {
   '/blog/slabe-seo-konkurence-prekladatelske-agentury/': ['vysledky', 'weby', 'nedostatky', 'konkurence', 'doporuceni', 'faq'],
   '/blog/slabe-seo-konkurence-realitni-kancelare/': ['praha', 'brno', 'hodnoceni', 'proc-vpredu', 'ai-prehledy', 'kontrola', 'faq'],
   '/blog/slabe-seo-konkurence-ucetni-kancelare/': ['vysledky', 'plyne', 'kontrola', 'proc-vpredu', 'faq'],
+  '/blog/stomatologie-v-praze-serp-audit/': ['zjisteni', 'metodika', 'grafy', 'limity', 'citace', 'dalsi-clanky'],
   '/blog/stomatologie-v-mapach-co-jsem-zjistil/': ['zpusob', 'slozeni', 'nalezy', 'razeni', 'nevyplyva', 'kontrola', 'faq', 'dalsi-clanky'],
   '/blog/web-ucetni-kancelare-mapy-a-katalogy/': ['rozdil', 'web', 'mapy', 'katalog', 'cena', 'spravne', 'nevyplyva', 'faq', 'dalsi-clanky'],
   '/blog/jednorazove-nastaveni-profilu-nebo-sprava-map/': ['rozdil', 'jednorazove', 'prubezne', 'napoveda', 'cena', 'spravne', 'nevyplyva', 'faq', 'dalsi-clanky'],

@@ -1028,3 +1028,30 @@ html.kr-open { overflow: hidden; }
 .channel-picker__next { margin-top: 4px; }
 .channel-picker__next p { margin: 0 0 10px; font-weight: 700; }
 .channel-picker__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Linkable-asset page "Stomatologie v Praze: datový audit" (brief of 20.12.2026): own classes. Bars are HTML/CSS (aria-label on the group), the overlap diagram is an inline SVG with <title> / <desc>. */
+.serp-findings { margin: 0 0 8px; padding-left: 1.4em; display: grid; gap: 10px; }
+.serp-findings li { padding-left: 4px; }
+.serp-method { display: grid; gap: 6px 16px; margin: 16px 0; }
+.serp-method dt { font-weight: 700; color: var(--navy); }
+.serp-method dd { margin: 0 0 8px; }
+@media (min-width: 720px) { .serp-method { grid-template-columns: 11em 1fr; } .serp-method dd { margin: 0; } }
+.serp-details { margin-top: 8px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; background: var(--white); }
+.serp-details summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+.serp-details summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.serp-details .steps { margin-top: 12px; }
+.serp-chart { margin: 0 0 28px; }
+.serp-chart__title { margin: 0 0 10px; font-size: 1.05rem; }
+.serp-chart__rows { display: grid; gap: 8px; }
+.serp-chart__row { display: grid; grid-template-columns: minmax(6.5em, 30%) 1fr minmax(4.5em, auto); gap: 10px; align-items: center; }
+.serp-chart__label { font-weight: 600; overflow-wrap: anywhere; }
+.serp-chart__track { height: 22px; background: #e6ebf7; border-radius: 6px; overflow: hidden; }
+.serp-chart__bar { display: block; height: 100%; background: var(--blue); border-radius: 6px; }
+.serp-chart__value { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.95em; }
+@media (max-width: 480px) { .serp-chart__row { grid-template-columns: 1fr auto; } .serp-chart__label { grid-column: 1 / -1; } .serp-chart__track { grid-column: 1; } }
+.serp-venn { display: block; width: 100%; max-width: 480px; height: auto; }
+.serp-venn__a { fill: var(--blue); fill-opacity: 0.28; stroke: var(--blue); stroke-width: 2; }
+.serp-venn__b { fill: var(--orange); fill-opacity: 0.28; stroke: var(--orange); stroke-width: 2; }
+.serp-venn__t { font: 700 15px Inter, system-ui, sans-serif; fill: var(--navy); }
+.serp-venn__s { font: 500 12px Inter, system-ui, sans-serif; fill: var(--text-muted); }
+.serp-venn__n { font: 800 30px Inter, system-ui, sans-serif; fill: var(--navy); }

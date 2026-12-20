@@ -27,6 +27,7 @@ import { POST_REDESIGN_PLAN_CS, POST_REDESIGN_PLAN_PUBLISHED } from './post-rede
 import { POST_CNC_CS, POST_CNC_PUBLISHED } from './post-cnc-obrabeni-cs';
 import { POST_PROFILE_CS, POST_PROFILE_PUBLISHED } from './post-dental-profile-cs';
 import { POST_MAPS_OBS_CS, POST_MAPS_OBS_PUBLISHED } from './post-dental-maps-obs-cs';
+import { POST_DENTAL_SERP_CS, POST_DENTAL_SERP_PUBLISHED } from './post-dental-serp-cs';
 import { POST_MAPS_OBS_RU, POST_MAPS_OBS_RU_PUBLISHED } from './post-dental-maps-obs-ru';
 import { POST_ONETIME_CS, POST_ONETIME_PUBLISHED } from './post-one-time-cs';
 import { POST_WEBMAPS_CS, POST_WEBMAPS_PUBLISHED } from './post-dental-web-maps-cs';
@@ -103,6 +104,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postProfileMgmt', lang: 'cs', date: POST_PROFMGMT_PUBLISHED, title: META.postProfileMgmt.cs.h1, description: META.postProfileMgmt.cs.description, image: POST_PROFMGMT_CS.cover },
   { key: 'postOneTime', lang: 'cs', date: POST_ONETIME_PUBLISHED, title: META.postOneTime.cs.h1, description: META.postOneTime.cs.description, image: POST_ONETIME_CS.cover },
   { key: 'postDentalMapsObs', lang: 'cs', date: POST_MAPS_OBS_PUBLISHED, title: META.postDentalMapsObs.cs.h1, description: META.postDentalMapsObs.cs.description, image: POST_MAPS_OBS_CS.cover },
+  { key: 'postDentalSerp', lang: 'cs', date: POST_DENTAL_SERP_PUBLISHED, title: META.postDentalSerp.cs.h1, description: META.postDentalSerp.cs.description, image: POST_DENTAL_SERP_CS.cover },
   { key: 'postDentalMapsObs', lang: 'ru', date: POST_MAPS_OBS_RU_PUBLISHED, title: META.postDentalMapsObs.ru.h1, description: META.postDentalMapsObs.ru.description, image: POST_MAPS_OBS_RU.cover },
   { key: 'postDentalProfile', lang: 'cs', date: POST_PROFILE_PUBLISHED, title: META.postDentalProfile.cs.h1, description: META.postDentalProfile.cs.description, image: POST_PROFILE_CS.cover },
   { key: 'postCncObrabeni', lang: 'cs', date: POST_CNC_PUBLISHED, title: META.postCncObrabeni.cs.h1, description: META.postCncObrabeni.cs.description, image: POST_CNC_CS.cover },
@@ -159,7 +161,7 @@ export const RESEARCH_BLOCK = {
   id: 'vyzkumy',
   title: 'Výzkumy',
   lead: 'Články s mým vlastním pozorováním výsledků vyhledávání a map: s daty, tabulkami a grafy. Je to můj pozorovací vzorek, ne průzkum trhu.',
-  keys: ['postDentalMapsObs', 'postCncObrabeni', 'postTiskOnline', 'postElectronicsObs', 'postWeakSeoDental', 'postDentalBrnoObs'] as PageKey[],
+  keys: ['postDentalSerp', 'postDentalMapsObs', 'postCncObrabeni', 'postTiskOnline', 'postElectronicsObs', 'postWeakSeoDental', 'postDentalBrnoObs'] as PageKey[],
 };
 export const researchPosts = (lang: Lang) => (lang === 'cs' ? dedicatedPosts(lang).filter((p) => RESEARCH_BLOCK.keys.includes(p.key)) : []);
 
@@ -225,7 +227,7 @@ export const BLOG_GROUPS: BlogGroup[] = [
     id: 'dental',
     title: { cs: 'Zubní ordinace', en: 'Dental practices', ru: 'Стоматологии' },
     lead: { cs: 'Pozorování webů zubních ordinací ve výsledcích vyhledávání.', en: 'Observations of dental practice websites in search results.', ru: 'Наблюдения за сайтами стоматологий в поисковой выдаче.' },
-    keys: ['postKolikStojiDental', 'postDentalWebMaps', 'postDentalMapsObs', 'postDentalProfile', 'postWeakSeoDental', 'postDentalBrnoObs', 'postFaqDental', 'postDentalChannels'],
+    keys: ['postDentalSerp', 'postKolikStojiDental', 'postDentalWebMaps', 'postDentalMapsObs', 'postDentalProfile', 'postWeakSeoDental', 'postDentalBrnoObs', 'postFaqDental', 'postDentalChannels'],
   },
   {
     id: 'gaming',
