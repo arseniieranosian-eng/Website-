@@ -56,7 +56,7 @@ for (const f of FORM) if (!mainTxt.includes(f)) e(`formula missing: ${f}`);
 const pct = (mainTxt.match(/[+\-]?\d[\d ]*%/g) ?? []).map((x) => x.replace(/\s/g, ''));
 if (pct.some((x) => !['+775%', '+2300%', '+55%', '+60%'].includes(x))) e(`unexpected percentages: ${[...new Set(pct)].join(', ')}`);
 // Answer-first
-for (const [hd, ans] of [['Jak přistupuji k SEO?', 'Nezačínám seznamem klíčových slov'], ['Jaké mám zkušenosti?', 'Pracuji v SEO od roku 2024'], ['Co jsem řešil v konzultacích?', 'Vedle dlouhodobých projektů'], ['S jakými trhy a jazyky pracuji?', 'Pracoval jsem na projektech'], ['Jaké nástroje používám?', 'Pracuji s Ahrefs'], ['Kde si mě ověříte?', 'Mé zkušenosti si ověříte']]) {
+for (const [hd, ans] of [['Jak přistupuji k SEO?', 'Nezačínám seznamem klíčových slov'], ['Jaké mám zkušenosti?', 'Pracuji v SEO od konce roku 2023'], ['Co jsem řešil v konzultacích?', 'Vedle dlouhodobých projektů'], ['S jakými trhy a jazyky pracuji?', 'Pracoval jsem na projektech'], ['Jaké nástroje používám?', 'Pracuji s Ahrefs'], ['Kde si mě ověříte?', 'Mé zkušenosti si ověříte']]) {
   if (!new RegExp(`${hd.replace(/[?.]/g, '\\$&')}</h2>\\s*<p class="answer">${ans}`).test(h)) e(`answer-first: ${hd}`);
 }
 // Chronology: four entries, newest first

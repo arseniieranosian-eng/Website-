@@ -1,7 +1,7 @@
 // Czech content of /o-mne/ (brief of 20.10.2026), clients anonymous (translation agency, print shop, education platform,
 // real-estate agency). Figures only from the accepted case pages; NOT used: +777 %, "3 roky", "55–60 %", "+775 % za tři roky",
 // "+65–70 % měsíčně", "B2B ×3", client names. Open points are marked in the README / report, not invented here: the
-// experience wording ("od roku 2024"), the markets, the Indian internship figure (+60 %, relative data), the tools list.
+// experience wording ("od konce roku 2023"), the markets, the Indian internship figure (+60 %, relative data), the tools list.
 import { walk } from '../lib/cs-typo';
 import { SEASON_FORMULA_CS, TYPO_FORMULA_CS, EDU_FORMULA_CS } from './case-summary';
 
@@ -30,7 +30,7 @@ const raw = {
   },
 
   expTitle: 'Jaké mám zkušenosti?',
-  expAnswer: 'Pracuji v SEO od roku 2024 na projektech ve čtyřech zemích. U každého projektu uvádím roli, období a doložený výsledek; názvy klientů nezveřejňuji.',
+  expAnswer: 'Pracuji v SEO od konce roku 2023 na projektech ve čtyřech zemích. U každého projektu uvádím roli, období a doložený výsledek; názvy klientů nezveřejňuji.',
   exp: [
     { head: 'Překladatelská agentura (Česko) · SEO specialista na kontrakt · březen – září 2026', text: `${SEASON_FORMULA_CS}; lokální stránky podle měst, FAQ a blog jako horní část trychtýře.`, links: [{ text: 'První 4 měsíce', page: 'caseKb' as const }, { text: 'Nízká sezóna', page: 'caseSeason' as const }, { text: 'Půl roku práce', page: 'caseHalf' as const }], linksLead: 'Případové studie: ' },
     { head: 'Tiskárna (ruskojazyčný trh) · SEO specialista na volné noze · léto 2024 – léto 2025', text: `${TYPO_FORMULA_CS}; technický základ, architektura klíčových slov, 20+ vstupních stránek na WordPressu.`, links: [{ text: 'Případová studie', page: 'caseTypo' as const }], linksLead: '' },
