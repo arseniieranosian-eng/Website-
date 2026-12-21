@@ -46,6 +46,7 @@ export const PAGE_ART: Partial<Record<PageKey, Entry>> = {
   postLangVersionsEn: article('article'),
   postNoEnquiriesEn: article('article'),
   postAccNoEnquiriesEn: article('article'),
+  postDentalSerpEn: article('article'),
   postAccServicePageEn: article('article'),
   postWeakSeoRealty: article('article'),
   postFaqDental: article('article'),

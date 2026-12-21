@@ -1,0 +1,55 @@
+---
+// "Quick self-check for your clinic's website" (EN dental SERP article, brief of 21.12.2026): 7 checkboxes -> a list of the open points. Inline script: no network, no storage,
+// no analytics; nothing the visitor ticks is stored or sent. Without JS only the <noscript> line is shown. Texts come from data/post-dental-serp-en.ts.
+interface Item { text: string; hint: string }
+interface Props { title: string; intro: string; items: Item[]; show: string; restart: string; all: string; most: string; few: string; disclaimer: string; noscript: string }
+const p = Astro.props as Props;
+const CFG = JSON.stringify({ hints: p.items.map((i) => i.hint), all: p.all, most: p.most, few: p.few });
+---
+<div class="selfcheck" data-selfcheck data-config={CFG} hidden>
+  <h3 class="selfcheck__title" id="selfcheck-title">{p.title}</h3>
+  <p class="selfcheck__intro">{p.intro}</p>
+  <form class="selfcheck__form" aria-labelledby="selfcheck-title" onsubmit="return false">
+    <fieldset class="selfcheck__set">
+      <legend class="selfcheck__legend">{p.title}</legend>
+      {p.items.map((i, n) => (
+        <label class="selfcheck__item"><input type="checkbox" name={`sc${n + 1}`} value={n} /><span>{i.text}</span></label>
+      ))}
+    </fieldset>
+    <div class="selfcheck__btns">
+      <button type="button" class="btn btn--primary" data-sc-show>{p.show}</button>
+      <button type="button" class="btn btn--secondary" data-sc-restart>{p.restart}</button>
+    </div>
+  </form>
+  <div class="selfcheck__out" aria-live="polite" data-sc-out></div>
+  <p class="small muted">{p.disclaimer}</p>
+</div>
+<noscript><p class="muted">{p.noscript}</p></noscript>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-selfcheck]');
+  if (!root) return;
+  var cfg = JSON.parse(root.dataset.config);
+  var boxes = root.querySelectorAll('input[type=checkbox]'), out = root.querySelector('[data-sc-out]');
+  function clear() { while (out.firstChild) out.removeChild(out.firstChild); }
+  function showResult() {
+    var open = [], i;
+    for (i = 0; i < boxes.length; i++) if (!boxes[i].checked) open.push(i);
+    clear();
+    var p = document.createElement('p'); p.className = 'selfcheck__verdict';
+    p.textContent = open.length === 0 ? cfg.all : (open.length <= 3 ? cfg.most : cfg.few);
+    out.appendChild(p);
+    if (open.length) {
+      var ul = document.createElement('ul'); ul.className = 'selfcheck__list';
+      open.forEach(function (n) { var li = document.createElement('li'); li.textContent = cfg.hints[n]; ul.appendChild(li); });
+      out.appendChild(ul);
+    }
+  }
+  root.querySelector('[data-sc-show]').addEventListener('click', showResult);
+  root.querySelector('[data-sc-restart]').addEventListener('click', function () {
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    clear(); boxes[0].focus();
+  });
+  root.hidden = false;
+})();
+</script>

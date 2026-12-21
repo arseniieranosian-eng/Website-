@@ -499,6 +499,14 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'Why does an accounting firm website in Prague get no enquiries?',
     },
   },
+  postDentalSerpEn: {
+    en: {
+      name: 'Dentistry in Prague: Google.cz and Seznam.cz audit',
+      title: 'Dentistry in Prague: Google.cz and Seznam.cz audit',
+      description: 'On 15 Nov 2026 I checked 30 Google and 30 Seznam results for “stomatologie v Praze” and counted what clinic websites contain.',
+      h1: 'How dental clinics in Prague appear on Google.cz and Seznam.cz: a data audit, November 2026',
+    },
+  },
   postAccServicePageEn: {
     en: {
       name: 'How should an accounting firm in Prague write a service page?',

@@ -72,6 +72,7 @@ import { POST_NOENQUIRIES_EN, POST_NOENQUIRIES_EN_PUBLISHED } from './post-no-en
 import { POST_ACC_NOENQ_EN, POST_ACC_NOENQ_EN_PUBLISHED } from './post-acc-no-enquiries-en';
 import { POST_SEO_NEBO_REKLAMA_CS, POST_SEO_NEBO_REKLAMA_DRAFT, POST_SEO_NEBO_REKLAMA_PUBLISHED } from './post-seo-nebo-reklama-cs';
 import { POST_SKOLKO_STOIT_FITNESS_RU, POST_SKOLKO_STOIT_FITNESS_PUBLISHED } from './post-skolko-stoit-fitness-ru';
+import { POST_DENTAL_SERP_EN, POST_DENTAL_SERP_EN_PUBLISHED } from './post-dental-serp-en';
 import { POST_ACC_SERVICE_EN, POST_ACC_SERVICE_EN_PUBLISHED } from './post-acc-service-en';
 
 export interface DedicatedPost { draft?: boolean; key: PageKey; lang: Lang; date: string; title: string; description: string; image?: { src: string; width: number; height: number; alt: string } }
@@ -146,6 +147,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postPairs', lang: 'cs', date: POST_PAIRS_PUBLISHED, title: META.postPairs.cs.h1, description: META.postPairs.cs.description, image: POST_PAIRS_CS.cover },
   { key: 'postLangVersionsEn', lang: 'en', date: POST_LANGVERSIONS_EN_PUBLISHED, title: META.postLangVersionsEn.en.h1, description: META.postLangVersionsEn.en.description, image: POST_LANGVERSIONS_EN.cover },
   { key: 'postAccNoEnquiriesEn', lang: 'en', date: POST_ACC_NOENQ_EN_PUBLISHED, title: META.postAccNoEnquiriesEn.en.h1, description: META.postAccNoEnquiriesEn.en.description, image: POST_ACC_NOENQ_EN.cover },
+  { key: 'postDentalSerpEn', lang: 'en', date: POST_DENTAL_SERP_EN_PUBLISHED, title: META.postDentalSerpEn.en.h1, description: META.postDentalSerpEn.en.description, image: POST_DENTAL_SERP_EN.cover },
   { key: 'postAccServicePageEn', lang: 'en', date: POST_ACC_SERVICE_EN_PUBLISHED, title: META.postAccServicePageEn.en.h1, description: META.postAccServicePageEn.en.description, image: POST_ACC_SERVICE_EN.cover },
   { key: 'postNoEnquiriesEn', lang: 'en', date: POST_NOENQUIRIES_EN_PUBLISHED, title: META.postNoEnquiriesEn.en.h1, description: META.postNoEnquiriesEn.en.description, image: POST_NOENQUIRIES_EN.cover },
   { key: 'postB2b', lang: 'cs', date: POST_B2B_PUBLISHED, title: META.postB2b.cs.h1, description: META.postB2b.cs.description, image: POST_B2B_CS.cover },
@@ -225,7 +227,7 @@ export const BLOG_GROUPS: BlogGroup[] = [
     id: 'dental',
     title: { cs: 'Zubní ordinace', en: 'Dental practices', ru: 'Стоматологии' },
     lead: { cs: 'Pozorování webů zubních ordinací ve výsledcích vyhledávání.', en: 'Observations of dental practice websites in search results.', ru: 'Наблюдения за сайтами стоматологий в поисковой выдаче.' },
-    keys: ['postKolikStojiDental', 'postDentalWebMaps', 'postDentalMapsObs', 'postDentalProfile', 'postWeakSeoDental', 'postDentalBrnoObs', 'postFaqDental', 'postDentalChannels'],
+    keys: ['postKolikStojiDental', 'postDentalWebMaps', 'postDentalMapsObs', 'postDentalProfile', 'postWeakSeoDental', 'postDentalBrnoObs', 'postFaqDental', 'postDentalChannels', 'postDentalSerpEn'],
   },
   {
     id: 'gaming',
