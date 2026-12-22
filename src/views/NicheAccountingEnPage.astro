@@ -25,6 +25,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Qu
   <section class="page-hero">
     <div class="container narrow">
       <h1>{m.h1}</h1>
+      <figure class="hero-photo"><img src="/images/niche-accounting-hero.webp" width="736" height="414" alt="An accountant working with a calculator, reports and coins" fetchpriority="high" decoding="async" /></figure>
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.publishedLabel}: <time datetime={PUB}>{fmt(PUB)}</time> · {C.updatedLabel}: <time datetime={MOD}>{fmt(MOD)}</time></p>
       {C.reviewer && <p class="small muted">{C.reviewer.before}{' '}<a href={C.reviewer.href} target="_blank" rel="noopener">{C.reviewer.name}</a>{C.reviewer.after}</p>}
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
