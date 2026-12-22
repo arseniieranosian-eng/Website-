@@ -1,5 +1,5 @@
 // Czech content of the commercial page /seo-pro-soukrome-kliniky-praha/ (brief of 22.12.2026, task B): SEO and GEO/AEO for private multi-department clinics in Prague. A page modelled on /seo-pro-zubni-ordinace-praha/.
-// cs only, no hreflang pair. No SERP research, calculator or articles for this niche yet (later); the "Další články" block shows the dental articles (the closest topic, [?4]).
+// cs only, no hreflang pair. No SERP research, calculator or articles for this niche yet (later); the "Další články" block is removed until the author asks for it (22.12.2026).
 // Defaults of the open questions: [?1] Full SEO "od 15 000 Kč měsíčně" (general minimum, NOT in the Title); [?2] the dates are placeholders (set by hand); [?3] / [?6] the "volno" line is shown only after the
 // author fills CLINICS_CAPACITY below (no placeholder text is ever rendered); [?4] related cards = dental articles; [?5] file names follow the project convention (data/page-*-cs.ts, views/Page*CsPage.astro).
 // Author's rules kept: no guarantee wording, no "nejlepší", no "doporučujeme / doporučíme", no clinic or competitor names, no medical statements (text about treatment is approved by the clinic's doctor).
@@ -82,8 +82,6 @@ const raw = {
     { q: 'Řešíte i profily na katalozích a agregátorech?', a: 'Profily na katalozích, agregátorech a mapových portálech řeším v rámci mapové optimalizace. Pokud klinika používá objednávkový systém nebo portál třetí strany, zkontroluji jeho provázání s webem a konzistenci údajů. Samotný profil na portálu třetí strany ale přímo nespravuji; to je na straně kliniky.' },
   ],
 
-  moreTitle: 'Další články',
-  moreAll: 'Všechny články',
   endTitle: 'Chcete vědět, jaké technické chyby má web vaší kliniky?',
   endCta: 'Chci bezplatný audit',
   endConsulting: 'Domluvit konzultaci',

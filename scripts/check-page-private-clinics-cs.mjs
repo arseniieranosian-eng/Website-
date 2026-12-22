@@ -31,11 +31,11 @@ const faq = [...faqBlock.matchAll(/<h3>([^<]*)<\/h3><p>([\s\S]*?)<\/p>/g)].map((
 if (faq.length !== 6) e(`6 FAQ expected, found ${faq.length}`);
 faq.forEach(([, a], i) => { const n = wc(a); if (n < 40 || n > 60) e(`FAQ ${i + 1} has ${n} words (40-60)`); });
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-for (const need of ['Co pro soukromou kliniku s více odděleními konkrétně dělám?', 'Jak probíhá spolupráce?', 'Kolik to stojí?', 'Pro koho SEO dává smysl a pro koho ne?', 'Má web vaší kliniky strukturu pro každé oddělení?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má web vaší kliniky?']) if (!h2.includes(need)) e(`H2 missing: ${need}`);
+for (const need of ['Co pro soukromou kliniku s více odděleními konkrétně dělám?', 'Jak probíhá spolupráce?', 'Kolik to stojí?', 'Pro koho SEO dává smysl a pro koho ne?', 'Má web vaší kliniky strukturu pro každé oddělení?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má web vaší kliniky?']) if (!h2.includes(need)) e(`H2 missing: ${need}`);
 const body = txt(main);
 for (const w of [/zaručíme|zaručujeme|zaručuj/i, /nejlepší/i, /doporučujeme|doporučíme/i, /Canadian Medical|\bEUC\b|Medicover|Penta|Nemocnice Na Homolce|Mediterra|Poliklinika/i, /\[\?|\{[a-zA-Z]+\||\[datum\]|\[volno/]) if (w.test(body)) e(`forbidden: ${w}`);
 for (const s of ['od 3 000 Kč za hodinu', '5 000 Kč s auditem', '50 000 Kč za 3 měsíce', 'od 30 000 Kč měsíčně', 'Roční písemná smlouva', 'Minimální délka 4 měsíce', 'Ceny jsou orientační a stanovují se individuálně.', 'Proč od 30 000 Kč měsíčně?', 'Rychlý orientační přehled, ne audit vašeho webu.', 'Pro zobrazení testu zapněte JavaScript, nebo projděte kroky výše.']) if (!body.includes(s)) e(`missing text: ${s}`);
-for (const href of ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/blog/']) if (!main.includes(`href="${href}"`)) e(`link ${href}`);
+for (const href of ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/']) if (!main.includes(`href="${href}"`)) e(`link ${href}`);
 // interactive
 const cc = (main.match(/data-clinic-check[\s\S]*?<\/script>/) || [''])[0];
 const boxes = cc.match(/<input type="checkbox"/g) || [];
@@ -57,6 +57,7 @@ if (!offers.some((o) => o.price === 30000) || !offers.some((o) => o.price === 30
 if (ld.some((n) => ['AggregateRating', 'Review', 'Dentist', 'MedicalBusiness', 'Product'].includes(n['@type']))) e('forbidden JSON-LD type');
 const fq = ld.find((n) => n['@type'] === 'FAQPage');
 if (!fq || fq.mainEntity.length !== 6 || fq.mainEntity.some((q, i) => q.acceptedAnswer.text.replace(/\u00a0/g, ' ') !== faq[i]?.[1])) e('FAQPage = the visible FAQ');
+if (h2.includes('Další články')) e('the "Další články" block is removed until the author asks for it');
 // footer link (Czech pages)
 const home = readFileSync('dist/index.html', 'utf8');
 if (!home.includes(`href="${URL_PATH}"`)) e('footer link on the Czech home page');
