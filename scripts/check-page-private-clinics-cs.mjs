@@ -32,7 +32,7 @@ const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1])
 for (const need of ['Co pro soukromou kliniku s více odděleními konkrétně dělám?', 'Jak probíhá spolupráce?', 'Kolik to stojí?', 'Pro koho SEO dává smysl a pro koho ne?', 'Má web vaší kliniky strukturu pro každé oddělení?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má web vaší kliniky?']) if (!h2.includes(need)) e(`H2 missing: ${need}`);
 const body = txt(main);
 for (const w of [/zaručíme|zaručujeme|zaručuj/i, /nejlepší/i, /doporučujeme|doporučíme/i, /Canadian Medical|\bEUC\b|Medicover|Penta|Nemocnice Na Homolce|Mediterra|Poliklinika/i, /\[\?|\{[a-zA-Z]+\||\[datum\]|\[volno/]) if (w.test(body)) e(`forbidden: ${w}`);
-for (const s of ['Od 3 000 Kč za hodinu', '5 000 Kč', '50 000 Kč celkem', 'Od 15 000 Kč měsíčně, roční smlouva', 'Samostatná služba, minimum 4 měsíce', 'Ceny jsou orientační a stanovují se individuálně.', 'Proč od 15 000 Kč měsíčně?', 'Rychlý orientační přehled, ne audit vašeho webu.', 'Pro zobrazení testu zapněte JavaScript, nebo projděte kroky výše.']) if (!body.includes(s)) e(`missing text: ${s}`);
+for (const s of ['Od 3 000 Kč za hodinu', '5 000 Kč', '50 000 Kč celkem', 'Od 30 000 Kč měsíčně, roční smlouva', 'Samostatná služba, minimum 4 měsíce', 'Ceny jsou orientační a stanovují se individuálně.', 'Proč od 30 000 Kč měsíčně?', 'Rychlý orientační přehled, ne audit vašeho webu.', 'Pro zobrazení testu zapněte JavaScript, nebo projděte kroky výše.']) if (!body.includes(s)) e(`missing text: ${s}`);
 for (const href of ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/blog/']) if (!main.includes(`href="${href}"`)) e(`link ${href}`);
 // interactive
 const cc = (main.match(/data-clinic-check[\s\S]*?<\/script>/) || [''])[0];
@@ -51,7 +51,7 @@ for (const t of ['Person', 'WebSite', 'WebPage', 'BreadcrumbList', 'FAQPage', 'P
 const sv = ld.find((n) => n['@type'] === 'Service');
 const offers = [].concat(sv?.offers ?? []);
 if (!offers.length || !offers.every((o) => o.priceCurrency === 'CZK')) e('Service has CZK Offers');
-if (!offers.some((o) => o.price === 15000) || !offers.some((o) => o.price === 3000) || !offers.some((o) => o.price === 50000)) e('Offers 3000 / 50000 / 15000');
+if (!offers.some((o) => o.price === 30000) || !offers.some((o) => o.price === 3000) || !offers.some((o) => o.price === 50000)) e('Offers 3000 / 50000 / 30000');
 if (ld.some((n) => ['AggregateRating', 'Review', 'Dentist', 'MedicalBusiness', 'Product'].includes(n['@type']))) e('forbidden JSON-LD type');
 const fq = ld.find((n) => n['@type'] === 'FAQPage');
 if (!fq || fq.mainEntity.length !== 6 || fq.mainEntity.some((q, i) => q.acceptedAnswer.text.replace(/\u00a0/g, ' ') !== faq[i]?.[1])) e('FAQPage = the visible FAQ');

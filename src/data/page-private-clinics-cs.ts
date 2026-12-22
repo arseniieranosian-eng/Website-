@@ -13,7 +13,7 @@ export const PAGE_CLINICS_PUBLISHED = '2026-12-22'; // placeholder [?2]
 export const PAGE_CLINICS_MODIFIED = '2026-12-22'; // placeholder [?2]
 // [?3] / [?6]: the author sets both by hand, e.g. { date: '5. 1. 2027', status: 'volno' }. While null, the "K [datum] obor soukromé kliniky: [stav]" line is not rendered anywhere.
 export const CLINICS_CAPACITY: null | { date: string; status: 'volno' | 'obsazeno' } = null;
-export const CLINICS_FULL_SEO_FROM = 15000; // [?1] general minimum of Full SEO (the page text and the Offer)
+export const CLINICS_FULL_SEO_FROM = 30000; // [?1] general minimum of Full SEO (the page text and the Offer)
 
 const nb = (s: string) => s.replace(/ /g, '\u00a0');
 const kc = (n: number) => nb(fmtKc(n));
