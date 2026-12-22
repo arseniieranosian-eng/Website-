@@ -1085,4 +1085,4 @@ html.kr-open { overflow: hidden; }
 
 /* Photo under the H1 of a niche hero (private clinics page, 22.12.2026): compact 16:9 picture above the byline. */
 .hero-photo { margin: 18px 0 14px; max-width: 560px; }
-.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 736 / 414; object-fit: cover; border-radius: 14px; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 533 / 300; object-fit: cover; border-radius: 14px; }

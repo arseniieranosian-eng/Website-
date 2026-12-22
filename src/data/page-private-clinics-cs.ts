@@ -24,7 +24,7 @@ const raw = {
   authorName: 'Arsenii Eranosian',
   updatedLabel: 'Aktualizováno',
   lead: 'Dělám SEO, GEO a AEO pro soukromé kliniky s více odděleními v Praze: technický základ webu, stránky služeb pro každé oddělení, profily lékařů a FAQ. Pracuji bez slibů výsledku a bez dlouhodobého závazku předem.',
-  heroPhotoAlt: 'Recepce soukromé kliniky se čekárnou',
+  heroPhotoAlt: 'Ordinace soukromé kliniky s vyšetřovacím lůžkem',
   heroAudit: 'Chci bezplatný audit',
   heroConsulting: 'Domluvit konzultaci',
 
