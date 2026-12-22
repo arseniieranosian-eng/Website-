@@ -25,6 +25,7 @@ const parts = (s: string) => s.split(/(\{[a-zA-Z]+\|[^}]+\})/).filter(Boolean).m
   <section class="page-hero">
     <div class="container narrow">
       <h1>{META.nicheClinics.cs.h1}</h1>
+      <figure class="hero-photo"><img src="/images/niche-clinics-reception.webp" width="736" height="414" alt={C.heroPhotoAlt} fetchpriority="high" decoding="async" /></figure>
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
       <div class="btn-row">
