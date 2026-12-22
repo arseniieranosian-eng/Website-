@@ -32,6 +32,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
   <section class="page-hero">
     <div class="container narrow">
       <h1>{META[pageKey][lang].h1}</h1>
+      <figure class="hero-photo"><img src="/images/niche-translation-hero.webp" width="735" height="413" alt={lang === 'ru' ? 'Клавиша Translate и флаги разных стран на клавиатуре' : 'Klávesa Translate a vlajky různých zemí na klávesnici'} fetchpriority="high" decoding="async" /></figure>
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
       {C.reviewer && <p class="small muted">{C.reviewer.before}{' '}<a href={C.reviewer.href} target="_blank" rel="noopener">{C.reviewer.name}</a>{C.reviewer.after}</p>}
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
