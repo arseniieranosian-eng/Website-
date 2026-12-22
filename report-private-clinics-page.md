@@ -23,7 +23,7 @@ URL: `/seo-pro-soukrome-kliniky-praha/`, только cs, без hreflang. Кл�
 - Структура и компоненты те же: `page-hero` с bylin'ом и `summary-box`, две кнопки в hero, секции `section` / `section--grey`, `.answer` под H2, `price-why`, `faq-open`, `RelatedPosts`, тёмный `cta-band`.
 - Тексты H2, ответы, FAQ и подсказки интерактива — как в ТЗ (слова считаются: ответы под H2 — 46 / 46 / 43, FAQ — 48 / 42 / 42 / 40 / 44 / 43, всё в 40–60).
 - Добавлены 4 абзаца под первым ответом («Stránky služeb / Stránky lékařů / FAQ, ceník a objednávání / Mapy»), два списка «hodí se / nehodí se» под ответом «Pro koho…», ссылки в ответе «Jak probíhá spolupráce?» на аудит, консультацию, Start, Full SEO.
-- Цены берутся из общих источников (`PRICES`, `START_PRICE`): 3 000 / 5 000 Kč, 50 000 Kč, Full SEO от 15 000 Kč, карты — отдельно, минимум 4 месяца.
+- Блок «Kolik to stojí?» — те же четыре карточки с картинками (`FormatCards`), что на других нишах: консультация, SEO start на 3 месяца, Full SEO от 30 000 Kč, карты; ниже «Proč od 30 000 Kč měsíčně?».
 - Byline: «Autor: Arsenii Eranosian · Aktualizováno: 22. 12. 2026» + «Publikováno» вставляет layout из `datePublished`.
 - Оглавление (якорные ссылки на H2) строится автоматически, как на других нишевых страницах (6 пунктов); `toc-ids.ts` не менялся (он нужен только статьям).
 - Ссылка в footer: выпадающий список «SEO pro» → «Medicína: Soukromé kliniky» → «Praha» (на английской, русской и украинской версиях её нет).

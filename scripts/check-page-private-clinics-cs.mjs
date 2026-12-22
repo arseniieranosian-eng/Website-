@@ -22,8 +22,10 @@ if (!html.includes('<html lang="cs')) e('html lang cs');
 if (/rel="alternate"[^>]*hreflang/.test(html)) e('no hreflang pair is allowed');
 if (!html.includes(`<link rel="canonical" href="https://seo-eranosian.com${URL_PATH}"`)) e('canonical');
 const answers = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => txt(m[1]));
-answers.forEach((a, i) => { const n = wc(a); if (n < 40 || n > 60) e(`answer ${i + 1} has ${n} words (40-60)`); });
-if (answers.length !== 3) e(`3 answers under H2 expected, found ${answers.length}`);
+const intro = 'Začnete bezplatným auditem technických chyb';
+answers.forEach((a, i) => { if (a.startsWith(intro)) return; const n = wc(a); if (n < 40 || n > 60) e(`answer ${i + 1} has ${n} words (40-60)`); });
+if (answers.filter((a) => !a.startsWith(intro)).length !== 3) e(`3 answers under H2 expected, found ${answers.length}`);
+if (!/format-card/.test(main) || (main.match(/class="card format-card"/g) || []).length !== 4 || (main.match(/class="svc-card-photo/g) || []).length < 3) e('4 format cards with the service pictures (as on the other niche pages)');
 const faqBlock = (main.match(/<div class="faq-open">([\s\S]*?)<\/div>\s*<\/div>\s*<\/section>/) || [, ''])[1];
 const faq = [...faqBlock.matchAll(/<h3>([^<]*)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [txt(m[1]), txt(m[2])]);
 if (faq.length !== 6) e(`6 FAQ expected, found ${faq.length}`);
@@ -32,7 +34,7 @@ const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1])
 for (const need of ['Co pro soukromou kliniku s více odděleními konkrétně dělám?', 'Jak probíhá spolupráce?', 'Kolik to stojí?', 'Pro koho SEO dává smysl a pro koho ne?', 'Má web vaší kliniky strukturu pro každé oddělení?', 'Časté otázky', 'Další články', 'Chcete vědět, jaké technické chyby má web vaší kliniky?']) if (!h2.includes(need)) e(`H2 missing: ${need}`);
 const body = txt(main);
 for (const w of [/zaručíme|zaručujeme|zaručuj/i, /nejlepší/i, /doporučujeme|doporučíme/i, /Canadian Medical|\bEUC\b|Medicover|Penta|Nemocnice Na Homolce|Mediterra|Poliklinika/i, /\[\?|\{[a-zA-Z]+\||\[datum\]|\[volno/]) if (w.test(body)) e(`forbidden: ${w}`);
-for (const s of ['Od 3 000 Kč za hodinu', '5 000 Kč', '50 000 Kč celkem', 'Od 30 000 Kč měsíčně, roční smlouva', 'Samostatná služba, minimum 4 měsíce', 'Ceny jsou orientační a stanovují se individuálně.', 'Proč od 30 000 Kč měsíčně?', 'Rychlý orientační přehled, ne audit vašeho webu.', 'Pro zobrazení testu zapněte JavaScript, nebo projděte kroky výše.']) if (!body.includes(s)) e(`missing text: ${s}`);
+for (const s of ['od 3 000 Kč za hodinu', '5 000 Kč s auditem', '50 000 Kč za 3 měsíce', 'od 30 000 Kč měsíčně', 'Roční písemná smlouva', 'Minimální délka 4 měsíce', 'Ceny jsou orientační a stanovují se individuálně.', 'Proč od 30 000 Kč měsíčně?', 'Rychlý orientační přehled, ne audit vašeho webu.', 'Pro zobrazení testu zapněte JavaScript, nebo projděte kroky výše.']) if (!body.includes(s)) e(`missing text: ${s}`);
 for (const href of ['/audit-zdarma/', '/konzultace/', '/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/', '/blog/']) if (!main.includes(`href="${href}"`)) e(`link ${href}`);
 // interactive
 const cc = (main.match(/data-clinic-check[\s\S]*?<\/script>/) || [''])[0];

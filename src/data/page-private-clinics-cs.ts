@@ -7,7 +7,6 @@
 // are NOT checked in the free audit), because the brief's wording (links, loading speed, mobile display) would contradict /audit-zdarma/.
 import { walk } from '../lib/cs-typo';
 import { PRICES, fmtKc } from './consulting-shared';
-import { START_PRICE } from './start-shared';
 
 export const PAGE_CLINICS_PUBLISHED = '2026-12-22'; // placeholder [?2]
 export const PAGE_CLINICS_MODIFIED = '2026-12-22'; // placeholder [?2]
@@ -42,12 +41,6 @@ const raw = {
 
   priceTitle: 'Kolik to stojí?',
   priceNote: 'Ceny jsou orientační a stanovují se individuálně.',
-  prices: [
-    { title: 'SEO konzultace', text: `Od ${kc(PRICES.questions)} za hodinu, nebo ${kc(PRICES.audit)} s auditem webu a plánem na 12 měsíců.`, page: 'consulting' as const, link: 'Více o konzultaci' },
-    { title: 'SEO start na 3 měsíce', text: `${kc(START_PRICE)} celkem.`, page: 'start' as const, link: 'Více o SEO Startu' },
-    { title: 'Full SEO na rok', text: `Od ${kc(CLINICS_FULL_SEO_FROM)} měsíčně, roční smlouva.`, page: 'fullSeo' as const, link: 'Více o Full SEO' },
-    { title: 'Mapy (Google + Mapy.com)', text: 'Samostatná služba, minimum 4 měsíce.', page: 'maps' as const, link: 'Více o mapách' },
-  ],
   priceCta: 'Chci bezplatný audit',
   whyTitle: `Proč od ${nb(String(CLINICS_FULL_SEO_FROM).replace(/\B(?=(\d{3})+(?!\d))/g, ' '))} Kč měsíčně?`,
   whyText: 'Cena Full SEO závisí na rozsahu práce. U kliniky s více odděleními ji nejvíc určuje počet oddělení, služeb a lékařů, které je třeba popsat, a počet profilů na mapách. Čím víc oddělení, tím víc stránek a tím víc práce. Pevné hranice neuvádím, přesný rozsah poznám až po bezplatném auditu technických chyb. Roční smlouvu uzavírám teprve po něm.',
