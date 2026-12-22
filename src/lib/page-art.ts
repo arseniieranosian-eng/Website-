@@ -18,7 +18,7 @@ export const PAGE_ART: Partial<Record<PageKey, Entry>> = {
   caseEdu: { kinds: ['skip', 'audit'] }, // 'skip' = nothing: the first block carries the author's picture (22.11.2026) instead of the drawing 'case:edu'; the audit picture stays under the 3rd heading
   caseSeason: { kinds: ['case:season', 'audit'] },
   caseTypo: { kinds: ['case:typo', 'audit'] },
-  nicheClinics: { kinds: ['article', 'audit'] },
+  nicheClinics: { kinds: ['article'] },
   nicheFitness: { kinds: ['niche:fitness', 'audit'] },
   nicheElectronics: { kinds: ['niche:electronics', 'audit'] },
   nicheGaming: { kinds: ['niche:gaming', 'audit'] },
