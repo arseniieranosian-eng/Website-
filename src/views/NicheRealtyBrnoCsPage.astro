@@ -24,6 +24,7 @@ const t = (k: Parameters<typeof path>[0]) => path(k, lang);
   <section class="page-hero">
     <div class="container narrow">
       <h1>{META.nicheRealtyBrno.cs.h1}</h1>
+      <figure class="hero-photo"><img src="/images/niche-realty-hero.webp" width="720" height="405" alt="Makléř předává klíče od domu, model domu a smlouva na stole" fetchpriority="high" decoding="async" /></figure>
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
       <p>{C.proof} <a href={t('caseHalf')}>{C.proofLink}</a>.</p>
       {C.reviewer && <p class="small muted">{C.reviewer.before}{' '}<a href={C.reviewer.href} target="_blank" rel="noopener">{C.reviewer.name}</a>{C.reviewer.after}</p>}

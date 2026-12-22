@@ -17,8 +17,8 @@ import { PRICE_DISCLAIMER } from '../data/consulting-shared';
 import DoArt from './DoArt.astro';
 import { nicheTranslationSchemas } from '../lib/schema-niche-translation';
 
-interface Props { C: any; V: any; pageKey: PageKey; files: string[]; modifiedFallback: string }
-const { C, V, pageKey, files, modifiedFallback } = Astro.props;
+interface Props { C: any; V: any; pageKey: PageKey; files: string[]; modifiedFallback: string; heroPhoto?: { src: string; width: number; height: number; alt: string } }
+const { C, V, pageKey, files, modifiedFallback, heroPhoto } = Astro.props;
 const lang = C.lang;
 const site = Astro.site!;
 const MOD = lastModified([...files, 'src/components/NicheLanding.astro', 'src/data/blog-posts.ts', 'src/data/niche-shared.ts', 'src/data/case-summary.ts'], modifiedFallback);
@@ -33,6 +33,7 @@ const tc = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0
   <section class="page-hero">
     <div class="container narrow">
       <h1>{META[pageKey][lang].h1}</h1>
+      {heroPhoto && <figure class="hero-photo"><img src={heroPhoto.src} width={heroPhoto.width} height={heroPhoto.height} alt={heroPhoto.alt} fetchpriority="high" decoding="async" /></figure>}
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a> · {C.updatedLabel}: <time datetime={MOD}>{modText}</time></p>
       {C.reviewer && <p class="small muted">{C.reviewer.before}{' '}<a href={C.reviewer.href} target="_blank" rel="noopener">{C.reviewer.name}</a>{C.reviewer.after}</p>}
       <div class="summary-box"><p class="lead">{C.lead}</p></div>
