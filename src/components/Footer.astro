@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const ui = t(lang);
 // K7 (brief of 03.11.2026, P2.1): a line for reporting a mistake, in every language, a mailto link to the site's contact address.
 const MISTAKE = { cs: ['Našli jste chybu? ', 'Napište mi.'], en: ['Found a mistake? ', 'Write to me.'], ru: ['Нашли ошибку? ', 'Напишите мне.'], uk: ['Знайшли помилку? ', 'Напишіть мені.'] }[lang];
-const PAGES: PageKey[] = ['home', 'audit', 'geo', 'cases', 'about', 'reviews', 'faq', 'contact', ...(lang === 'cs' || lang === 'en' ? (['blog'] as PageKey[]) : [])];
+const PAGES: PageKey[] = ['home', 'audit', 'geo', 'cases', 'about', 'reviews', 'faq', ...(lang === 'cs' ? (['publications'] as PageKey[]) : []), 'contact', ...(lang === 'cs' || lang === 'en' ? (['blog'] as PageKey[]) : [])];
 const year = new Date().getFullYear();
 // Niche links ("SEO pro" / "SEO для" / "SEO for"): moved here from the header menu on 05.12.2026 (a drop-down in the footer, plain <details>, no JS). Only the groups and pages that exist in the current language.
 const pick = (o: any, ru: string) => (lang === 'ru' ? o[ru + 'Ru'] ?? o[ru] : lang === 'en' ? o[ru + 'En'] ?? o[ru] : o[ru]) as string;

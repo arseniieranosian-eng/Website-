@@ -1,0 +1,31 @@
+---
+// Page "Odborné publikace" (cs only, brief of 22.12.2026): three cards that link to the author's articles on external sites. Content: data/page-publications-cs.ts.
+// No hreflang pair, no interactive, no CTA block (the brief has none).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Flag from '../components/Flag.astro';
+import { META } from '../i18n/meta';
+import { pageProps } from '../lib/page';
+import { pagePublicationsSchemas } from '../lib/schema-page-publications';
+import { PAGE_PUBLICATIONS_CS as C, PUBLICATIONS_MODIFIED as MOD } from '../data/page-publications-cs';
+const m = META.publications.cs;
+---
+<Base {...pageProps('publications', 'cs')} schema={pagePublicationsSchemas(Astro.site!, C.items, { modified: MOD })}>
+  <PageHero h1={m.h1} lead={C.lead} />
+  <section class="section">
+    <div class="container">
+      <h2>{C.listTitle}</h2>
+      <div class="publications-grid">
+        {C.items.map((p) => (
+          <a class="publication-card" href={p.url} target="_blank" rel="noopener">
+            <img class="publication-card__image" src={p.image} width="960" height="540" alt={p.imageAlt} loading="lazy" decoding="async" />
+            <span class="publication-card__meta">{p.site} · <time datetime={p.dateIso}>{p.dateText}</time></span>
+            <h3 class="publication-card__title" lang={p.lang}>{p.title}</h3>
+            {p.lang === 'ru' && <span class="publication-card__badge"><Flag lang="ru" /> {C.badgeRu}</span>}
+            <span class="publication-card__desc">{p.desc}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

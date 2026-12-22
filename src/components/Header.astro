@@ -16,7 +16,7 @@ const ui = t(lang);
 // The blog is in the menu of the Czech, Russian and English versions (the Russian section is open since 24.10.2026; the English one since 28.11.2026, when its first two articles appeared).
 // 05.12.2026: the GEO/AEO page is no longer in the header menu (it stays in the footer, Footer.astro PAGES)
 // 05.12.2026: About / Reviews / FAQ are one drop-down ("Kdo jsem" / "Кто я" / "Who I am" / "Хто я") placed after the cases.
-const WHO: PageKey[] = ['about', 'reviews', 'faq'];
+const WHO: PageKey[] = (['about', 'reviews', 'faq', 'publications'] as PageKey[]).filter((k) => langsFor(k).includes(lang)); // 'publications' is cs only (22.12.2026), last in the list
 const whoLabel = lang === 'cs' ? 'Kdo jsem' : lang === 'ru' ? 'Кто я' : lang === 'en' ? 'Who I am' : 'Хто я';
 const inWho = WHO.includes(pageKey as PageKey);
 const NAV: PageKey[] = ['cases', 'contact', ...(lang === 'cs' || lang === 'ru' || lang === 'en' ? (['blog'] as PageKey[]) : [])];

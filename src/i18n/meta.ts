@@ -1005,6 +1005,14 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'SEO и GEO/AEO для стоматологий в Праге: заявки из Google и ИИ',
     },
   },
+  publications: {
+    cs: {
+      name: 'Odborné publikace',
+      title: 'Odborné publikace – Arsenii Eranosian',
+      description: 'Články a výzkumy o SEO, GEO/AEO a lokalizaci webů, které jsem publikoval na externích odborných webech.',
+      h1: 'Odborné publikace',
+    },
+  },
   nicheClinics: {
     cs: {
       name: 'SEO pro soukromé kliniky Praha',
