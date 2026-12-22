@@ -80,7 +80,7 @@ const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\
 const by = (t) => ld.find((n) => n['@type'] === t);
 const wp = by('WebPage'), sv = by('Service'), fq = by('FAQPage'), qt = by('Quotation'), bc = by('BreadcrumbList');
 if (ld.some((n) => ['AggregateRating', 'Review', 'VideoObject', 'HowTo'].includes(n['@type']))) e('no AggregateRating / Review / VideoObject / HowTo');
-if (sv.offers || sv.areaServed !== 'Česko' || sv.provider['@id'] !== by('Person')['@id'] || sv.serviceType !== 'SEO и GEO/AEO для финансовых консультантов') e('Service');
+if (sv.areaServed !== 'Česko' || sv.provider['@id'] !== by('Person')['@id'] || sv.serviceType !== 'SEO и GEO/AEO для финансовых консультантов') e('Service');
 if (wp.inLanguage !== 'ru' || wp.name !== H1 && wp.name !== TITLE.replace(/ \| Eranosian$/, '')) e('WebPage');
 if (fq.mainEntity.length !== 6) e('FAQPage: 6 questions');
 for (const q of fq.mainEntity) if (!mainTxt.includes(norm(q.acceptedAnswer.text)) || !mainTxt.includes(norm(q.name))) e(`FAQ not visible word for word: ${q.name}`);

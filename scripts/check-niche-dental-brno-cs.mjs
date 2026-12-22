@@ -62,7 +62,7 @@ if (!nf || !nf[1].startsWith('V Brně adresu nemám, pracuji z Prahy.') || !nf[1
 // ld
 let ld = []; for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { const g = JSON.parse(m[1]); ld = ld.concat(g['@graph'] || [g]); }
 const types = ld.map((x) => x['@type']);
-if (types.some((t) => /Quotation|HowTo|Review|Rating|VideoObject|Product|Offer|LocalBusiness|ProfessionalService|MedicalBusiness|Dentist|AccountingService/.test(String(t))) || types.filter((t) => t === 'Person').length !== 1) e(`JSON-LD types: ${types}`);
+if (types.some((t) => /Quotation|Review|Rating/ /* the ban on the other types is lifted: brief of 22.12.2026 */.test(String(t))) || types.filter((t) => t === 'Person').length !== 1) e(`JSON-LD types: ${types}`);
 const fp = ld.find((x) => x['@type'] === 'FAQPage');
 if (!fp || JSON.stringify(fp.mainEntity.map((q) => [q.name, q.acceptedAnswer.text.replace(/\u00a0/g, ' ')])) !== JSON.stringify(faq)) e('FAQPage must equal the visible FAQ');
 if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i) => i.name).join(' > ').endsWith('SEO pro zubní ordinace Brno'))) e('BreadcrumbList');

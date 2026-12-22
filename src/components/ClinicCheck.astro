@@ -1,0 +1,55 @@
+---
+// Interactive "Má web vaší kliniky strukturu pro každé oddělení?" (brief of 22.12.2026): 6 checkboxes -> a result with the open points. Inline script: no network, no storage, no analytics, nothing is sent.
+// Without JS only the <noscript> line is shown. Own classes .clinic-check*; no CTA button inside the block; no "good / bad" wording.
+interface Item { text: string; hint: string }
+interface Props { title: string; intro: string; items: Item[]; show: string; restart: string; all: string; most: string; few: string; disclaimer: string; noscript: string }
+const p = Astro.props as Props;
+const CFG = JSON.stringify({ hints: p.items.map((i) => i.hint), all: p.all, most: p.most, few: p.few });
+---
+<div class="clinic-check" data-clinic-check data-config={CFG} hidden>
+  <p class="clinic-check__intro" id="clinic-check-intro">{p.intro}</p>
+  <form class="clinic-check__form" aria-describedby="clinic-check-intro" onsubmit="return false">
+    <fieldset class="clinic-check__set">
+      <legend class="clinic-check__legend">{p.title}</legend>
+      {p.items.map((i, n) => (
+        <label class="clinic-check__item"><input type="checkbox" name={`cc${n + 1}`} value={n} /><span>{i.text}</span></label>
+      ))}
+    </fieldset>
+    <div class="clinic-check__btns">
+      <button type="button" class="btn btn--primary" data-cc-show>{p.show}</button>
+      <button type="button" class="btn btn--secondary" data-cc-restart>{p.restart}</button>
+    </div>
+  </form>
+  <div class="clinic-check__out" aria-live="polite" data-cc-out></div>
+  <p class="small muted">{p.disclaimer}</p>
+</div>
+<noscript><p class="muted">{p.noscript}</p></noscript>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-clinic-check]');
+  if (!root) return;
+  var cfg = JSON.parse(root.dataset.config);
+  var boxes = root.querySelectorAll('input[type=checkbox]'), out = root.querySelector('[data-cc-out]');
+  function clear() { while (out.firstChild) out.removeChild(out.firstChild); }
+  function showResult() {
+    var open = [], i;
+    for (i = 0; i < boxes.length; i++) if (!boxes[i].checked) open.push(i);
+    var ticked = boxes.length - open.length;
+    clear();
+    var p = document.createElement('p'); p.className = 'clinic-check__verdict';
+    p.textContent = ticked === boxes.length ? cfg.all : (ticked >= 3 ? cfg.most : cfg.few);
+    out.appendChild(p);
+    if (open.length) {
+      var ul = document.createElement('ul'); ul.className = 'clinic-check__list';
+      open.forEach(function (n) { var li = document.createElement('li'); li.textContent = cfg.hints[n]; ul.appendChild(li); });
+      out.appendChild(ul);
+    }
+  }
+  root.querySelector('[data-cc-show]').addEventListener('click', showResult);
+  root.querySelector('[data-cc-restart]').addEventListener('click', function () {
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    clear(); boxes[0].focus();
+  });
+  root.hidden = false;
+})();
+</script>

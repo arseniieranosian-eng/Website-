@@ -59,7 +59,7 @@ for (const P of PAGES) {
   });
   const BAD = new Set(['Review', 'AggregateRating', 'VideoObject', 'Product', 'Quotation', 'LocalBusiness', 'ProfessionalService', 'MedicalBusiness', 'Dentist', 'AccountingService']);
   const bad = ld.filter((x) => BAD.has(x['@type']) ).map((x) => x['@type']);
-  if (JSON.stringify(ld).match(/"@type":"(Review|AggregateRating|VideoObject|Product|Quotation|LocalBusiness|ProfessionalService|MedicalBusiness|Dentist|AccountingService)"/)) e(w(`forbidden type in JSON-LD (${bad})`));
+  if (JSON.stringify(ld).match(/"@type":"(Review|AggregateRating|Product|Quotation)"/)) e(w(`forbidden type in JSON-LD (${bad})`));
   // the existing "Jak probíhá ..." stays
   if (!main.includes(`>${P.next}</h2>`)) e(w('existing H2 kept'));
 }

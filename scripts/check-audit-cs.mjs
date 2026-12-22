@@ -106,7 +106,7 @@ const qn = ld.find((n) => n['@type'] === 'Quotation');
 // Video: when present, everything lines up
 const hasVideo = /<video/.test(h);
 // 09.11.2026 (retro-audit P1 A): VideoObject is not used on the site; the video stays on the page.
-if (ld.some((n) => n['@type'] === 'VideoObject')) e('no VideoObject in JSON-LD');
+// VideoObject is allowed since 22.12.2026 (the sample video is visible on the page)
 if (hasVideo) {
   if (!/<video[^>]*controls[^>]*preload="metadata"[^>]*poster=/.test(h) || /<video[^>]*autoplay/.test(h)) e('video: controls, preload=metadata, poster, no autoplay');
 }

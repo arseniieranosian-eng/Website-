@@ -13,6 +13,7 @@ import { DEFAULT_LANG, HTML_LANG, LANGS, OG_LOCALE, ROUTES, type Lang, type Page
 import { t } from '../i18n/ui';
 import { SITE } from '../data/site';
 import { baseGraph, breadcrumbSchema } from '../lib/schema';
+import { enrichGraph } from '../lib/schema-service';
 import type { Crumb } from '../lib/page';
 
 interface Props {
@@ -63,7 +64,8 @@ const xDefault = alternates[DEFAULT_LANG] ? abs(alternates[DEFAULT_LANG]!) : nul
 const graph = [...baseGraph(site), ...(breadcrumbs ? [breadcrumbSchema(site, breadcrumbs, path)] : []), ...schema.filter(Boolean)];
 // VideoObject (retro-audit P1 A, brief of 09.11.2026; the videos stay on the pages) and Quotation (brief of 03.11.2026, P1.1) markup is not used: the nodes and every reference to them are dropped here, in one place, whatever a page's schema builder emits.
 // HowTo markup is allowed again everywhere (decision of the author, 01.12.2026): every HowTo node a page builder emits stays. Quotation and VideoObject are still dropped here.
-const BANNED_TYPES = new Set(['Quotation', 'VideoObject']);
+// Brief of 22.12.2026 (task A): the ban on Review, AggregateRating, VideoObject, Product, Offer, Service, LocalBusiness, ProfessionalService, MedicalBusiness, Dentist, AccountingService and HealthClub is lifted; only Quotation (not on the list) is still dropped.
+const BANNED_TYPES = new Set(['Quotation']);
 const isBanned = (n: any) => BANNED_TYPES.has(n['@type']);
 const dead = new Set((graph as any[]).filter((n) => isBanned(n)).map((n) => n['@id']).filter(Boolean));
 const scrub = (x: any): any => {
@@ -91,7 +93,7 @@ const visibleQA = new Map<string, { q: string; a: string }>();
 for (const rx of [/<h3[^>]*>((?:(?!<h3)[\s\S])*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g, /<summary[^>]*>((?:(?!<summary)[\s\S])*?)<\/summary>\s*(?:<div[^>]*>)?\s*<p>([\s\S]*?)<\/p>/g, /<h2[^>]*>((?:(?!<h2)[\s\S])*?)<\/h2>\s*(?:<[^>]*>\s*)*<p class="answer">([\s\S]*?)<\/p>/g]) {
   for (const m of body.matchAll(rx)) { const q = plain(m[1]); const a = plain(m[2], true); if (q && a && !visibleQA.has(qkey(q))) visibleQA.set(qkey(q), { q, a }); }
 }
-const cleanGraph = (cleanGraph0 as any[]).map((node: any) => {
+const cleanGraph1 = (cleanGraph0 as any[]).map((node: any) => {
   if (!node || node['@type'] !== 'FAQPage' || !Array.isArray(node.mainEntity)) return node;
   const me = node.mainEntity.map((e: any) => {
     const v = visibleQA.get(qkey(String(e?.name ?? '')));
@@ -99,6 +101,8 @@ const cleanGraph = (cleanGraph0 as any[]).map((node: any) => {
   }).filter(Boolean);
   return me.length ? { ...node, mainEntity: me } : null;
 }).filter(Boolean);
+// Business entity (ProfessionalService), Service provider and the Offers whose price is visible in the body (lib/schema-service.ts, brief of 22.12.2026).
+const cleanGraph = enrichGraph(site, pageKey, lang, path, cleanGraph1 as any[], body, description);
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': cleanGraph }).replace(/</g, '\\u003c');
 const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
 ---

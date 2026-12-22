@@ -18,7 +18,7 @@ for (const [p, monthly, lang] of PAGES) {
   const tn = (title.match(/(\d[\d\s,]*\d)\s*(?:Kč|CZK)/) || [, ''])[1].replace(/[\s,]/g, '');
   if (Number(tn) !== monthly) e(`Title price ${tn} differs from the card price ${monthly}`);
   if ((main.match(/<div class="grid grid-2 format-cards">/g) || []).length !== 1) e('exactly one format-cards block');
-  if (/application\/ld\+json[^>]*>[^<]*"(?:Offer|Product)"/.test(h)) e('no Offer / Product markup');
+  if (/application\/ld\+json[^>]*>[^<]*"(?:Product)"/.test(h)) e('no Product markup');
 }
 if (errors.length) { console.error('✗ check-format-cards:\n  - ' + errors.join('\n  - ')); process.exit(1); }
 console.log(`✓ check-format-cards: ok (${PAGES.length} pages)`);

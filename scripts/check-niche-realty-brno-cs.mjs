@@ -48,9 +48,9 @@ const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/scr
 const nodes = ld.flatMap((x) => x['@graph'] || [x]);
 const faq = nodes.find((n) => n['@type'] === 'FAQPage');
 if (vis.length !== 4 || !faq || JSON.stringify(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text].map(txt))) !== JSON.stringify(vis)) e('FAQ must be 4 questions and equal to the JSON-LD');
-if (/Review|AggregateRating|HowTo|VideoObject|Offer|Quotation|LocalBusiness|PostalAddress/.test(JSON.stringify(nodes.filter((n) => ['WebPage', 'Service', 'FAQPage'].includes(n['@type']))))) e('forbidden schema types');
+if (/Review|AggregateRating|Quotation|PostalAddress/.test(JSON.stringify(nodes.filter((n) => ['WebPage', 'Service', 'FAQPage'].includes(n['@type']))))) e('forbidden schema types');
 const svc = nodes.find((n) => n['@type'] === 'Service');
-if (!svc || svc.areaServed !== 'Brno' || svc.offers) e('Service: areaServed Brno, no offers');
+if (!svc || svc.areaServed !== 'Brno' ) e('Service: areaServed Brno, no offers');
 const wp = nodes.find((n) => n['@type'] === 'WebPage');
 if (!wp || wp.name !== H1 || wp.inLanguage !== 'cs') e('WebPage name = H1, inLanguage cs');
 // summary block ("Stručně"): the approved text, framed, right under the H1 and before the first H2

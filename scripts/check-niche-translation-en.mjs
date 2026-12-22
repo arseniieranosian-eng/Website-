@@ -54,7 +54,7 @@ if (faq.length !== 9 || faq.map(([, a]) => w(a)).join() !== '48,49,54,54,52,49,5
 if (!main.includes('I am an SEO specialist, so my assessment may be biased.') || !/href="\/en\/free-audit\/\?niche=translation-agencies" data-cta="final">Get a free audit<\/a>[\s\S]*href="\/en\/contact\/">Write to me<\/a>/.test(main)) e('K5 + final CTA buttons');
 let ld = []; for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { const g = JSON.parse(m[1]); ld = ld.concat(g['@graph'] || [g]); }
 const types = ld.map((x) => x['@type']);
-if (types.some((t) => /VideoObject|HowTo|Review|Rating|Product|Offer|Quotation|LocalBusiness|ProfessionalService|MedicalBusiness|Dentist|AccountingService|Service/.test(String(t))) || !types.includes('WebPage') || types.filter((t) => t === 'Person').length !== 1) e(`JSON-LD types: ${types}`);
+if (types.some((t) => /Quotation|Review|Rating/ /* the ban on the other types is lifted: brief of 22.12.2026 */.test(String(t))) || !types.includes('WebPage') || types.filter((t) => t === 'Person').length !== 1) e(`JSON-LD types: ${types}`);
 if (!ld.some((x) => x['@type'] === 'WebPage' && x.inLanguage === 'en')) e('WebPage inLanguage en');
 const fp = ld.find((x) => x['@type'] === 'FAQPage');
 if (!fp || JSON.stringify(fp.mainEntity.map((x) => [x.name, x.acceptedAnswer.text])) !== JSON.stringify(faq.map(([q, a]) => [q, a.replace(/\s*\((?:≈|approx\.?)\s*€[^)]*\)/g, '')]))) e('FAQPage must equal the visible FAQ (9)');

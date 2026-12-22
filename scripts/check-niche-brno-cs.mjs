@@ -96,7 +96,7 @@ const by = (t) => ld.find((n) => n['@type'] === t);
 const wp = ld.find((n) => n['@type'] === 'WebPage' && n['@id'] === `${BASE}${URL_PATH}#webpage`);
 const sv = ld.find((n) => n['@type'] === 'Service' && n['@id'] === `${BASE}${URL_PATH}#service`);
 if (!wp || wp.name !== TITLE || wp.description !== DESC || wp.about['@id'] !== sv?.['@id'] || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
-if (!sv || sv.areaServed !== 'Brno' || sv.audience?.audienceType !== 'překladatelské agentury' || sv.offers) e('Service: Praha, audience, no offers');
+if (!sv || sv.areaServed !== 'Brno' || sv.audience?.audienceType !== 'překladatelské agentury' ) e('Service: Praha, audience, no offers');
 const how = by('HowTo');
 const coop = (main.match(/Jak spolupracuji s překladatelskými agenturami\?[\s\S]*?<\/section>/) || [''])[0];
 const vis = [...coop.matchAll(/<ol class="steps">([\s\S]*?)<\/ol>/g)].map((m) => [...m[1].matchAll(/<li><span>([\s\S]*?)<\/span><\/li>/g)].map((x) => txt(x[1])));

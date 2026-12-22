@@ -58,7 +58,7 @@ if ([...other.matchAll(/<a class="card card--link" href="([^"]+)"/g)].map((m) =>
 // ld
 let ld = []; for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { const g = JSON.parse(m[1]); ld = ld.concat(g['@graph'] || [g]); }
 const types = ld.map((x) => x['@type']);
-if (types.some((t) => /VideoObject|HowTo|Review|Rating|Product|Offer|Quotation|LocalBusiness|ProfessionalService|MedicalBusiness|Dentist|AccountingService/.test(String(t))) || /"price"|Offer/.test(JSON.stringify(ld))) e(`forbidden JSON-LD: ${types}`);
+if (types.some((t) => /Quotation|Review|Rating/ /* the ban on the other types is lifted: brief of 22.12.2026 */.test(String(t)))) e(`forbidden JSON-LD: ${types}`);
 const fp = ld.find((x) => x['@type'] === 'FAQPage');
 if (!fp || JSON.stringify(fp.mainEntity.map((x) => [x.name, x.acceptedAnswer.text])) !== JSON.stringify(faq.map(([q, a]) => [q, a.replace(/\s*\((?:≈|approx\.?)\s*€[^)]*\)/g, '')]))) e('FAQPage must equal the visible FAQ (6), euro estimates in brackets removed from the JSON-LD by the site rule');
 if (!ld.some((x) => x['@type'] === 'BreadcrumbList' && x.itemListElement.map((i) => i.name).join(' > ') === 'Home > 3-month start')) e('BreadcrumbList');

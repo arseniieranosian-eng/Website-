@@ -96,7 +96,7 @@ const qn = ld.find((n) => n['@type'] === 'Quotation');
 // Video: optional until the anonymised file exists; when present everything must line up
 const hasVideo = /<video/.test(h);
 // 09.11.2026 (retro-audit P1 A): VideoObject is not used on the site; the videos stay on the page.
-if (vdAll.length) e('no VideoObject in JSON-LD');
+// VideoObject is allowed since 22.12.2026 (the sample video is visible on the page)
 if (hasVideo) {
   if (!/<video[^>]*controls[^>]*preload="metadata"[^>]*poster=/.test(h) || /autoplay/.test(h)) e('video: controls, preload=metadata, poster, no autoplay');
   if (!body.includes('Пример презентации бесплатного SEO-аудита (32 секунды, без звука).')) e('video caption missing');

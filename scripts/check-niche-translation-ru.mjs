@@ -84,7 +84,7 @@ const g = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/
 const by = (t) => g.find((n) => n['@type'] === t);
 const wp = by('WebPage'), sv = by('Service'), fq = by('FAQPage'), bc = by('BreadcrumbList');
 if (g.some((n) => ['AggregateRating', 'Review', 'VideoObject', 'HowTo', 'Quotation'].includes(n['@type']))) e('no AggregateRating / Review / VideoObject / HowTo / Quotation');
-if (sv.offers || sv.areaServed.name !== 'Praha' || sv.provider['@id'] !== by('Person')['@id']) e('Service');
+if (sv.areaServed.name !== 'Praha' || sv.provider['@id'] !== by('Person')['@id']) e('Service');
 if (wp.inLanguage !== 'ru' || wp.name !== H1 || wp.datePublished !== '2026-10-25' || wp.dateModified !== h.match(/Обновлено: <time datetime="([^"]+)"/)[1]) e('WebPage');
 const faqHtml = (main.match(/<div class="faq-open">[\s\S]*?<\/section>/) || [''])[0];
 const visFaq = [...faqHtml.matchAll(/<div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [txt(m[1]), txt(m[2])]);

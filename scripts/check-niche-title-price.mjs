@@ -49,7 +49,7 @@ for (const [page, want, len] of P) {
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     const wp = (JSON.parse(m[1])['@graph'] || []).find((n) => n['@type'] === 'WebPage');
     if (wp && /^(SEO|Translation|Accounting)/.test(wp.name) && !/ od | from /.test(wp.name) && wp.name.length < 60 && !wp.name.includes(' v ') && !wp.name.includes('GEO/AEO')) e(w(`WebPage name "${wp.name}" repeats the old Title`));
-    if (/"@type":"(Offer|Product|AggregateRating|Review)"/.test(m[1]) && !/Review/.test(page)) e(w('no Offer / Product / rating for the price'));
+    if (/"@type":"(Product|AggregateRating|Review)"/.test(m[1]) && !/Review/.test(page)) e(w('no Offer / Product / rating for the price'));
   }
   rows.push(`${page} | ${title} (${title.length}) | ${price} | Description ${desc.length} (+12 = ${desc.length + 12})`);
 }

@@ -65,7 +65,7 @@ const g = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/
 const by = (t) => g.find((n) => n['@type'] === t);
 const wp = by('WebPage'), sv = by('Service'), fq = by('FAQPage'), bc = by('BreadcrumbList');
 if (g.some((n) => ['AggregateRating', 'Review', 'VideoObject', 'HowTo', 'Quotation'].includes(n['@type']))) e('no AggregateRating / Review / VideoObject / HowTo / Quotation');
-if (sv.offers || sv.areaServed.name !== 'Česko' || sv.provider['@id'] !== by('Person')['@id'] || sv.serviceType !== 'SEO a GEO/AEO pro tiskárny a polygrafické firmy') e('Service');
+if (sv.areaServed.name !== 'Česko' || sv.provider['@id'] !== by('Person')['@id'] || sv.serviceType !== 'SEO a GEO/AEO pro tiskárny a polygrafické firmy') e('Service');
 if (wp.inLanguage !== 'cs' || wp.name !== H1 || wp.datePublished !== '2026-10-25' || wp.mainEntity['@id'] !== `${BASE}${URL_PATH}#service`) e('WebPage');
 const mod = h.match(/Aktualizováno: <time datetime="([^"]+)"/)[1];
 if (wp.dateModified !== mod) e('dateModified = visible date');

@@ -73,9 +73,9 @@ const faq = nodes.find((n) => n['@type'] === 'FAQPage');
 if (vis.length !== (ZL ? 6 : 5) || !faq || JSON.stringify(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text].map(txt))) !== JSON.stringify(vis)) e('FAQ must be 5 questions (6 with the ZnamyLekar.cz block) and equal to the JSON-LD');
 const types = nodes.map((n) => n['@type']);
 for (const need of ['Person', 'WebPage', 'Service', 'BreadcrumbList', 'FAQPage']) if (!types.includes(need)) e(`JSON-LD: ${need} missing`);
-if (/"(Review|AggregateRating|HowTo|VideoObject|Product|Offer|Quotation|LocalBusiness|MedicalBusiness|Dentist)"/.test(JSON.stringify(nodes))) e('forbidden schema types');
+if (/"(Review|AggregateRating|Quotation)"/.test(JSON.stringify(nodes))) e('forbidden schema types');
 const svc = nodes.find((n) => n['@type'] === 'Service');
-if (!svc || svc.areaServed !== 'Praha' || svc.offers || svc.provider?.['@id'] !== `${BASE}/#arsenii`) e('Service: provider Person, areaServed Praha, no offers');
+if (!svc || svc.areaServed !== 'Praha'  || svc.provider?.['@id'] !== `${BASE}/#arsenii`) e('Service: provider Person, areaServed Praha, no offers');
 const wp = nodes.find((n) => n['@type'] === 'WebPage' && n.url === BASE + URL_PATH);
 if (!wp || wp.name !== H1) e('WebPage name = H1');
 // content rules

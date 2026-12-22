@@ -69,7 +69,7 @@ const by = (t) => ld.filter((n) => n['@type'] === t);
 const wp = by('WebPage').find((n) => n['@id'] === `${BASE}${URL_PATH}#webpage`);
 const sv = by('Service').find((n) => n['@id'] === `${BASE}${URL_PATH}#service`);
 if (!wp || wp.inLanguage !== 'ru' || wp.author['@id'] !== `${BASE}/#arsenii` || !wp.datePublished) e('WebPage');
-if (!sv || sv.areaServed !== 'Praha' || sv.offers) e('Service: Praha, no Offer');
+if (!sv || sv.areaServed !== 'Praha' ) e('Service: Praha, no Offer');
 const fq = by('FAQPage')[0];
 const visFaq = [...main.matchAll(/<div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>/g)].map((m) => [txt(m[1]), txt(m[2])]);
 if (!fq || fq.mainEntity.length !== 6 || fq.mainEntity.some((q, i) => norm(q.name) !== visFaq[i]?.[0] || norm(q.acceptedAnswer.text) !== visFaq[i]?.[1])) e('FAQPage = the visible 6 questions');

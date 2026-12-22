@@ -1,27 +1,24 @@
-// No Quotation, HowTo, ProfessionalService or LocalBusiness (and its subtypes) in the JSON-LD of any built page (brief of 03.11.2026, P1.1).
-// The author's quote is shown as visible text only; the business entity is the Person.
+// JSON-LD types on every built page. Brief of 22.12.2026 (task A): the ban on Review, AggregateRating, VideoObject, Product, Offer, Service, LocalBusiness, ProfessionalService, MedicalBusiness,
+// Dentist, AccountingService, HealthClub and the HowTo limit is lifted: markup is allowed wherever the page shows what it describes (data = visible text, no invented ratings or reviews).
+// What stays checked: Quotation is still not used; every JSON-LD block parses; AggregateRating / Review need a visible rating on the page (there is none on the site, so they must not appear).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : n.endsWith('.html') ? [p] : []; });
-const BAD = new Set(['Quotation', 'ProfessionalService', 'LocalBusiness', 'MedicalBusiness', 'Dentist', 'Product']);
-// Exception (brief of 01.12.2026, decision of the author): the HowTo of the block "Jak si objednat ..." on exactly three Czech pages, @id ending #jak-objednat; anywhere else HowTo stays forbidden.
-const ORDER_PAGES = new Set(['/start-3-mesice/', '/full-seo/', '/lokalni-seo-mapy/']);
+const BAD = new Set(['Quotation', 'AggregateRating', 'Review']);
 const errors = [];
-const orderSeen = new Set();
+let pages = 0;
 for (const f of walk('dist')) {
   const h = readFileSync(f, 'utf8');
+  const page = f.replace(/^dist/, '').replace(/index\.html$/, '');
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let j; try { j = JSON.parse(m[1]); } catch { errors.push(`${page}: JSON-LD does not parse`); continue; }
+    pages++;
     const bad = new Set();
-    const page = f.replace(/^dist/, '').replace(/index\.html$/, '');
-    const visit = (v, inOrder = false) => { if (Array.isArray(v)) v.forEach((x) => visit(x, inOrder)); else if (v && typeof v === 'object') { const t = v['@type'];
-      const own = t === 'HowTo' && ORDER_PAGES.has(page) && v['@id'] === `https://seo-eranosian.com${page}#jak-objednat`;
-      if (own) { orderSeen.add(page); inOrder = true; }
-      if (own || (inOrder && t === 'HowToStep')) { Object.values(v).forEach((x) => visit(x, true)); return; } for (const x of Array.isArray(t) ? t : [t]) if (BAD.has(x)) bad.add(x); Object.values(v).forEach((x) => visit(x, inOrder)); } };
-    visit(JSON.parse(m[1]));
-    if (bad.size) errors.push(`${f.replace(/^dist/, '').replace(/index\.html$/, '')}: ${[...bad].join(', ')}`);
+    const visit = (v) => { if (Array.isArray(v)) v.forEach(visit); else if (v && typeof v === 'object') { for (const x of [].concat(v['@type'] ?? [])) if (BAD.has(x)) bad.add(x); Object.values(v).forEach(visit); } };
+    visit(j);
+    if (bad.size) errors.push(`${page}: ${[...bad].join(', ')}`);
   }
 }
-for (const pg of ORDER_PAGES) if (!orderSeen.has(pg)) errors.push(`${pg}: the HowTo #jak-objednat is missing`);
 if (errors.length) { console.error('✗ check-jsonld-types:\n  - ' + errors.join('\n  - ')); process.exit(1); }
-console.log('✓ check-jsonld-types: no Quotation / HowTo (except #jak-objednat on 3 pages) / ProfessionalService / LocalBusiness anywhere');
+console.log(`✓ check-jsonld-types: ${pages} JSON-LD blocks parse; no Quotation / AggregateRating / Review (other types allowed since 22.12.2026)`);

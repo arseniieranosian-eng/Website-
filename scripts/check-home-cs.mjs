@@ -90,7 +90,7 @@ const by = (t) => ld.find((n) => n['@type'] === t);
 const wp = by('WebPage'), fq = by('FAQPage'), pro = null;
 const qn = ld.filter((n) => n['@type'] === 'Quotation');
 // P1.1 (brief of 03.11.2026): Quotation markup is no longer used on the site. if (qn.length !== 1 || qn[0]['@id'] !== `${BASE}/#quote-1` || qn[0].text !== Q || qn[0].inLanguage !== 'cs' || qn[0].isPartOf['@id'] !== wp['@id'] || qn[0].creator['@id'] !== by('Person')['@id']) e('Quotation node (#quote-1) must repeat the quote word for word');
-if (ld.some((n) => ['AggregateRating', 'Review', 'BreadcrumbList', 'Service', 'Offer'].includes(n['@type']))) e('home markup: no ratings / reviews / breadcrumb / services');
+if (ld.some((n) => ['AggregateRating', 'Review', 'BreadcrumbList'].includes(n['@type']))) e('home markup: no ratings / reviews / breadcrumb / services');
 if (/SearchAction/.test(JSON.stringify(ld))) e('no SearchAction');
 if (norm(wp.name) !== title || norm(wp.description) !== desc || wp.inLanguage !== 'cs') e('WebPage name / description / inLanguage');
 if (wp['@id'] !== `${BASE}/#webpage` || wp.isPartOf['@id'] !== by('WebSite')['@id'] || wp.about['@id'] !== by('Person')['@id']) e('WebPage ids / isPartOf / about (the business is the Person: no ProfessionalService)');

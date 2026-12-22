@@ -1005,6 +1005,14 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'SEO и GEO/AEO для стоматологий в Праге: заявки из Google и ИИ',
     },
   },
+  nicheClinics: {
+    cs: {
+      name: 'SEO pro soukromé kliniky Praha',
+      title: 'SEO pro soukromé kliniky Praha: web, mapy a AI',
+      description: 'Dělám SEO a GEO/AEO pro soukromé kliniky v Praze: struktura webu pro více oddělení, stránky služeb, FAQ. Bezplatný audit.',
+      h1: 'SEO a GEO/AEO pro soukromé kliniky v Praze: poptávky z Googlu a AI',
+    },
+  },
   nicheDentalBrno: {
     cs: {
       name: 'SEO pro zubní ordinace Brno',

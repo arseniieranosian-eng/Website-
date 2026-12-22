@@ -30,7 +30,8 @@ for (const [page, price] of Object.entries(T)) {
   // every "N Kč měsíčně / в месяц" on the page is this niche's price (map-package prices are a different service)
   for (const m of t.matchAll(/(\d[\d ]*\d) Kč (?:měsíčně|в месяц)/g)) if (m[1] + ' Kč' !== want && m[1] !== '1 800') errors.push(`${page}: monthly price ${m[1]} Kč differs from ${want}`);
   if (!t.includes(`${ru ? 'начинается от' : 'začíná na'} ${want}`)) errors.push(`${page}: price block must state ${want}`);
-  if (/"(offers|price|priceRange)"/.test(h)) errors.push(`${page}: offers / price / priceRange in JSON-LD`);
+  // since 22.12.2026 the JSON-LD may carry Offers whose price is visible on the page (scripts/check-jsonld-offers.mjs checks that); no priceRange.
+  if (/"priceRange"/.test(h)) errors.push(`${page}: priceRange in JSON-LD`);
 }
 if (errors.length) { console.error('✗ check-niche-prices:\n  - ' + errors.join('\n  - ')); process.exit(1); }
 console.log('✓ check-niche-prices: one Full SEO price per niche in the summary, the price block and the page');

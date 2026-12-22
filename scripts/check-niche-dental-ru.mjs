@@ -68,8 +68,8 @@ const faq = [...main.matchAll(/<div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div
 const fp = ld.find((x) => x['@type'] === 'FAQPage');
 if (!fp || faq.length !== 6 || JSON.stringify(fp.mainEntity.map((x) => [x.name, norm(x.acceptedAnswer.text)])) !== JSON.stringify(faq.map(([q, a]) => [q, norm(a)]))) e(`FAQPage must equal the visible FAQ (6, got ${faq.length})`);
 const sv = ld.find((x) => x['@type'] === 'Service');
-if (!sv || sv.offers) e('Service missing or has an Offer');
-if (ld.some((x) => ['Offer', 'Product', 'Review', 'AggregateRating', 'LocalBusiness', 'ProfessionalService'].includes(x['@type']))) e('forbidden JSON-LD type');
+if (!sv ) e('Service missing or has an Offer');
+if (ld.some((x) => ['Review', 'AggregateRating'].includes(x['@type']))) e('forbidden JSON-LD type');
 if (!ld.some((x) => x['@type'] === 'WebPage' && x.inLanguage === 'ru')) e('WebPage inLanguage ru');
 // the Czech page is linked from the language switcher, the menu knows the Russian page
 if (!readFileSync('dist/ru/index.html', 'utf8').includes(URL_PATH)) e('Russian page is not linked from the Russian home page menu');
