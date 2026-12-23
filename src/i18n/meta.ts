@@ -1005,6 +1005,14 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'SEO и GEO/AEO для стоматологий в Праге: заявки из Google и ИИ',
     },
   },
+  blogPrivateClinicsSerp: {
+    cs: {
+      name: 'Soukromá klinika v Praze: Google a Seznam',
+      title: 'Soukromá klinika Praha: Google a Seznam se liší',
+      description: 'U dotazu „soukromá klinika Praha“ se na Googlu a Seznamu shoduje jen 12 z 40 webů. Přehled výsledků a toho, co na nich je.',
+      h1: 'Soukromá klinika v Praze: Google a Seznam sdílejí jen 12 z 40 webů',
+    },
+  },
   publications: {
     cs: {
       name: 'Odborné publikace',

@@ -3,6 +3,7 @@
 // the Czech article). Ids that already existed on the sections (e.g. #kanaly ... #zacit of the real-estate article) are kept as they were. Ids are short, ASCII, semantic words, not the heading text.
 // Adding an H2 to an article without adding its id here fails the build (layouts/Base.astro and scripts/check-toc.mjs).
 export const TOC_IDS: Record<string, string[]> = {
+  '/blog/soukroma-klinika-praha-google-seznam/': ['weby', 'kdo', 'nad', 'titulky', 'blog', 'plyne', 'metoda', 'faq', 'dalsi-clanky'],
   '/blog/audit-konzultace-nebo-start/': ['prvni-krok', 'audit', 'konzultace', 'start', 'full-seo', 'povinnost', 'navaznost', 'zeptat-se', 'faq'],
   '/blog/co-je-seo-audit/': ['definice', 'slozeni', 'typy', 'zdarma', 'nenajde', 'vysledek', 'kdy-staci', 'kvalita', 'faq'],
   '/blog/duplicitni-obsah/': ['definice', 'priciny', 'dopad', 'poznani', 'reseni', 'nevadi', 'indexace', 'faq'],
