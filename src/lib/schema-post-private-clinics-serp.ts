@@ -18,7 +18,7 @@ export function postPrivateClinicsSerpSchemas(site: URL, C: typeof POST_PRIVATE_
       '@type': 'BlogPosting', '@id': `${url}#article`, headline: m.h1, inLanguage: 'cs', author: { '@id': id.person }, publisher: { '@id': id.person },
       ...(POST_PRIVATE_CLINICS_SERP_PUBLISHED ? { datePublished: POST_PRIVATE_CLINICS_SERP_PUBLISHED } : {}),
       ...(modified ? { dateModified: modified } : {}),
-      mainEntityOfPage: { '@id': `${url}#webpage` }
+      mainEntityOfPage: { '@id': `${url}#webpage` }, image: abs(C.cover.src)
     },
     { '@type': 'FAQPage', mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   ];

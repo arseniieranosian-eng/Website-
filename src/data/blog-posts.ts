@@ -33,7 +33,7 @@ import { POST_WEBMAPS_CS, POST_WEBMAPS_PUBLISHED } from './post-dental-web-maps-
 import { POST_PROFMGMT_CS, POST_PROFMGMT_PUBLISHED } from './post-profile-mgmt-cs';
 import { POST_DENTAL_BRNO_CS, POST_DENTAL_BRNO_PUBLISHED } from './post-dental-brno-obs-cs';
 import { DRAFT_READY } from '../i18n/routes';
-import { POST_PRIVATE_CLINICS_SERP_DRAFT, POST_PRIVATE_CLINICS_SERP_PUBLISHED } from './post-private-clinics-serp-cs';
+import { POST_PRIVATE_CLINICS_SERP_CS, POST_PRIVATE_CLINICS_SERP_DRAFT, POST_PRIVATE_CLINICS_SERP_PUBLISHED } from './post-private-clinics-serp-cs';
 import { POST_ACCWEBMAPS_CS, POST_ACCWEBMAPS_PUBLISHED } from './post-acc-web-maps-cs';
 import { POST_WEAK_SEO_DENTAL_CS, POST_WEAK_SEO_DENTAL_PUBLISHED } from './post-weak-seo-dental-cs';
 import { POST_WEAK_SEO_DENTAL_RU, POST_WEAK_SEO_DENTAL_RU_PUBLISHED } from './post-weak-seo-dental-ru';
@@ -122,7 +122,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postElectronicsObs', lang: 'cs', date: POST_ELECTRONICS_OBS_PUBLISHED, title: META.postElectronicsObs.cs.h1, description: META.postElectronicsObs.cs.description, image: POST_ELECTRONICS_OBS_CS.cover },
   { key: 'postTiskOnline', lang: 'cs', date: POST_TISK_ONLINE_PUBLISHED, title: META.postTiskOnline.cs.h1, description: META.postTiskOnline.cs.description, image: POST_TISK_ONLINE_CS.cover },
   // Research on "soukromá klinika Praha" (brief of 23.12.2026): hidden from the list and the cards while the author's draft flag is true; the date is set by the author (empty until then).
-  { key: 'blogPrivateClinicsSerp', lang: 'cs', date: POST_PRIVATE_CLINICS_SERP_PUBLISHED, draft: POST_PRIVATE_CLINICS_SERP_DRAFT, title: META.blogPrivateClinicsSerp.cs.h1, description: META.blogPrivateClinicsSerp.cs.description },
+  { key: 'blogPrivateClinicsSerp', lang: 'cs', date: POST_PRIVATE_CLINICS_SERP_PUBLISHED, draft: POST_PRIVATE_CLINICS_SERP_DRAFT, title: META.blogPrivateClinicsSerp.cs.h1, description: META.blogPrivateClinicsSerp.cs.description, image: POST_PRIVATE_CLINICS_SERP_CS.cover },
   { key: 'postDentalChannels', lang: 'cs', date: POST_DENTAL_CHANNELS_PUBLISHED, title: META.postDentalChannels.cs.h1, description: META.postDentalChannels.cs.description, image: POST_DENTAL_CHANNELS_CS.cover },
   { key: 'postWeakSeoGaming', lang: 'cs', date: POST_WEAK_SEO_GAMING_PUBLISHED, title: META.postWeakSeoGaming.cs.h1, description: META.postWeakSeoGaming.cs.description, image: POST_WEAK_SEO_GAMING_CS.cover },
   { key: 'postWebSocialGaming', lang: 'cs', date: POST_WEB_SOCIAL_GAMING_PUBLISHED, title: META.postWebSocialGaming.cs.h1, description: META.postWebSocialGaming.cs.description, image: POST_WEB_SOCIAL_GAMING_CS.cover },
@@ -165,7 +165,7 @@ export const RESEARCH_BLOCK = {
   id: 'vyzkumy',
   title: 'Výzkumy',
   lead: 'Články s mým vlastním pozorováním výsledků vyhledávání a map: s daty, tabulkami a grafy. Je to můj pozorovací vzorek, ne průzkum trhu.',
-  keys: ['postDentalMapsObs', 'postCncObrabeni', 'postTiskOnline', 'postElectronicsObs', 'postWeakSeoDental', 'postDentalBrnoObs'] as PageKey[],
+  keys: ['postDentalMapsObs', 'postCncObrabeni', 'postTiskOnline', 'postElectronicsObs', 'postWeakSeoDental', 'postDentalBrnoObs', 'blogPrivateClinicsSerp'] as PageKey[],
 };
 export const researchPosts = (lang: Lang) => (lang === 'cs' ? dedicatedPosts(lang).filter((p) => RESEARCH_BLOCK.keys.includes(p.key)) : []);
 

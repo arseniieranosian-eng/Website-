@@ -1105,3 +1105,12 @@ html.kr-open { overflow: hidden; }
 .stack-chart__seg--4 { background: #e4e9f6; color: #10131c; border-left: 1px solid #1a2a5a; }
 .stack-chart--wide .stack-chart__row { grid-template-columns: 11.5rem 1fr; }
 @media (max-width: 560px) { .stack-chart--wide .stack-chart__row { grid-template-columns: 1fr; gap: 4px; } .stack-chart--wide .stack-chart__label { font-size: 0.88rem; } }
+
+/* Research article on private clinics: both bar charts in one compact panel under the introduction. */
+.serp-charts { padding-top: 28px; padding-bottom: 8px; }
+.serp-panel { background: #f4f7fd; border: 1px solid #dbe3f5; border-radius: 16px; padding: 18px 20px 14px; }
+.serp-panel .stack-chart { margin: 0; }
+.serp-panel .stack-chart + .stack-chart { margin-top: 18px; padding-top: 16px; border-top: 1px solid #dbe3f5; }
+.serp-panel .serp-chart__title { margin: 0 0 10px; font-size: 1rem; }
+.serp-panel .stack-chart__legend { margin: 8px 0 2px; }
+@media (max-width: 420px) { .serp-panel { padding: 14px 12px 10px; border-radius: 12px; } }

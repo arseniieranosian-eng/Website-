@@ -8,9 +8,9 @@ import { walk } from '../lib/cs-typo';
 export const POST_PRIVATE_CLINICS_SERP_PUBLISHED = '2026-12-23';
 export const POST_PRIVATE_CLINICS_SERP_UPDATED = '';
 // true = the card is not shown in the blog list and in the related cards; the author sets false together with the dates and the date of the data collection.
-export const POST_PRIVATE_CLINICS_SERP_DRAFT = true;
+export const POST_PRIVATE_CLINICS_SERP_DRAFT = false;
 // Date of the data collection ([?1]): the author writes it by hand (e.g. '15. 12. 2026'). While it is the placeholder, the text shows it as it is and the check script warns.
-export const SERP_DATUM = '__DATUM__';
+export const SERP_DATUM = '23. 12. 2026';
 
 const raw = {
   lang: 'cs' as const,
@@ -19,6 +19,8 @@ const raw = {
   updatedLabel: 'Aktualizováno',
   readLabel: 'Čtení',
   readUnit: 'min',
+
+  cover: { src: '/images/blog/soukroma-klinika-praha-google-seznam.webp', width: 1200, height: 630, alt: 'Ilustrace: 40 domén, z toho 16 jen v Googlu, 12 společných a 12 jen na Seznamu' },
 
   lead: 'Prověřil jsem výsledky vyhledávání na dotaz „soukromá klinika Praha“ na Googlu a na Seznamu. Google ukázal 31 stránek z 28 domén, Seznam 36 výsledků z 24 domén. Společných domén je 12.',
 
