@@ -24,6 +24,7 @@ const c1 = C.chart1, c2 = C.chart2;
 <Base {...pageProps('blogPrivateClinicsSerp', lang)} ogType="article" ogImage="/images/blog/og-soukroma-klinika-praha-google-seznam.png" schema={postPrivateClinicsSerpSchemas(site, C)}>
   <section class="page-hero">
     <div class="container narrow">
+      <img class="post-cover" src={C.cover.src} width={C.cover.width} height={C.cover.height} alt={C.cover.alt} decoding="async" fetchpriority="high" />
       <h1>{META.blogPrivateClinicsSerp.cs.h1}</h1>
       <p class="updated">{C.authorLabel}: <a href={t('about')}>{C.authorName}</a>{UPDATED && <> · {C.updatedLabel}: <time datetime={UPDATED}>{dateText(UPDATED)}</time></>} · {C.readLabel}: {minutes} {C.readUnit}</p>
       <p class="lead">{C.lead}</p>
