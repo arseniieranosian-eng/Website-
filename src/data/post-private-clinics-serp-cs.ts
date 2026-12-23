@@ -5,7 +5,7 @@
 import { walk } from '../lib/cs-typo';
 
 // The dates are the author's, set by hand when the article goes out; empty string = no date in the byline and in the markup. Do NOT invent them.
-export const POST_PRIVATE_CLINICS_SERP_PUBLISHED = '';
+export const POST_PRIVATE_CLINICS_SERP_PUBLISHED = '2026-12-23';
 export const POST_PRIVATE_CLINICS_SERP_UPDATED = '';
 // true = the card is not shown in the blog list and in the related cards; the author sets false together with the dates and the date of the data collection.
 export const POST_PRIVATE_CLINICS_SERP_DRAFT = true;
