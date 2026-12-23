@@ -7,6 +7,7 @@ const e = (m) => errs.push(m);
 const URL_PATH = '/seo-pro-soukrome-kliniky-praha/';
 const f = `dist${URL_PATH}index.html`;
 if (!existsSync(f)) { console.error('✗ check-page-private-clinics-cs: page missing'); process.exit(1); }
+const nb = (s) => s.replace(/\u00a0|&nbsp;/g, ' ');
 const html = readFileSync(f, 'utf8');
 const txt = (s) => s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 const wc = (s) => s.split(' ').filter(Boolean).length;
@@ -24,14 +25,14 @@ if (!html.includes(`<link rel="canonical" href="https://seo-eranosian.com${URL_P
 const answers = [...main.matchAll(/<p class="answer">([\s\S]*?)<\/p>/g)].map((m) => txt(m[1]));
 const intro = 'Začnete bezplatným auditem technických chyb';
 answers.forEach((a, i) => { if (a.startsWith(intro)) return; const n = wc(a); if (n < 40 || n > 60) e(`answer ${i + 1} has ${n} words (40-60)`); });
-if (answers.filter((a) => !a.startsWith(intro)).length !== 3) e(`3 answers under H2 expected, found ${answers.length}`);
+if (answers.filter((a) => !a.startsWith(intro)).length !== 4) e(`4 answers under H2 expected (3 + the research block), found ${answers.length}`);
 if (!/format-card/.test(main) || (main.match(/class="card format-card"/g) || []).length !== 4 || (main.match(/class="svc-card-photo/g) || []).length < 3) e('4 format cards with the service pictures (as on the other niche pages)');
 const faqBlock = (main.match(/<div class="faq-open">([\s\S]*?)<\/div>\s*<\/div>\s*<\/section>/) || [, ''])[1];
 const faq = [...faqBlock.matchAll(/<h3>([^<]*)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [txt(m[1]), txt(m[2])]);
 if (faq.length !== 6) e(`6 FAQ expected, found ${faq.length}`);
 faq.forEach(([, a], i) => { const n = wc(a); if (n < 40 || n > 60) e(`FAQ ${i + 1} has ${n} words (40-60)`); });
 const h2 = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => txt(m[1]));
-for (const need of ['Co pro soukromou kliniku s více odděleními konkrétně dělám?', 'Jak probíhá spolupráce?', 'Kolik to stojí?', 'Pro koho SEO dává smysl a pro koho ne?', 'Má web vaší kliniky strukturu pro každé oddělení?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má web vaší kliniky?']) if (!h2.includes(need)) e(`H2 missing: ${need}`);
+for (const need of ['Co pro soukromou kliniku s více odděleními konkrétně dělám?', 'Jak probíhá spolupráce?', 'Kolik to stojí?', 'Co ukazují výsledky vyhledávání u dotazu „soukromá klinika Praha“?', 'Pro koho SEO dává smysl a pro koho ne?', 'Má web vaší kliniky strukturu pro každé oddělení?', 'Časté otázky', 'Chcete vědět, jaké technické chyby má web vaší kliniky?']) if (!h2.includes(need)) e(`H2 missing: ${need}`);
 const body = txt(main);
 for (const w of [/zaručíme|zaručujeme|zaručuj/i, /nejlepší/i, /doporučujeme|doporučíme/i, /Canadian Medical|\bEUC\b|Medicover|Penta|Nemocnice Na Homolce|Mediterra|Poliklinika/i, /\[\?|\{[a-zA-Z]+\||\[datum\]|\[volno/]) if (w.test(body)) e(`forbidden: ${w}`);
 for (const s of ['od 3 000 Kč za hodinu', '5 000 Kč s auditem', '50 000 Kč za 3 měsíce', 'od 30 000 Kč měsíčně', 'Roční písemná smlouva', 'Minimální délka 4 měsíce', 'Ceny jsou orientační a stanovují se individuálně.', 'Proč od 30 000 Kč měsíčně?', 'Rychlý orientační přehled, ne audit vašeho webu.', 'Pro zobrazení testu zapněte JavaScript, nebo projděte kroky výše.']) if (!body.includes(s)) e(`missing text: ${s}`);
@@ -57,7 +58,25 @@ if (!offers.some((o) => o.price === 30000) || !offers.some((o) => o.price === 30
 if (ld.some((n) => ['AggregateRating', 'Review', 'Dentist', 'MedicalBusiness', 'Product'].includes(n['@type']))) e('forbidden JSON-LD type');
 const fq = ld.find((n) => n['@type'] === 'FAQPage');
 if (!fq || fq.mainEntity.length !== 6 || fq.mainEntity.some((q, i) => q.acceptedAnswer.text.replace(/\u00a0/g, ' ') !== faq[i]?.[1])) e('FAQPage = the visible FAQ');
-if (h2.includes('Další články')) e('the "Další články" block is removed until the author asks for it');
+// research block + the card (patch of 23.12.2026)
+const OBS = 'Co ukazují výsledky vyhledávání u dotazu „soukromá klinika Praha“?';
+const iObs = h2.indexOf(OBS);
+if (iObs < 0 || h2.indexOf('Kolik to stojí?') !== iObs - 1 || h2.indexOf('Pro koho SEO dává smysl a pro koho ne?') !== iObs + 1) e('research H2 must stand between "Kolik to stojí?" and "Pro koho"');
+const obsSec = (main.split(/<h2\b/).find((x) => txt(x.split('</h2>')[0]).endsWith('„soukromá klinika Praha“?')) || '');
+const obsAns = txt((obsSec.match(/<p class="answer">([\s\S]*?)<\/p>/) || [, ''])[1]);
+const obsN = obsAns.split(' ').filter(Boolean).length;
+if (obsN < 40 || obsN > 60) e(`research answer: ${obsN} words`);
+const ART = '/blog/soukroma-klinika-praha-google-seznam/';
+if (!new RegExp(`<a href="${ART}">„Soukromá klinika v Praze: Google a Seznam sdílejí jen 12 z 40 webů“</a>`).test(nb(obsSec))) e('research link text = the study title in quotes, same tab');
+if (/<a [^>]*href="\/blog\/soukroma[^>]*target=/.test(obsSec)) e('research link must open in the same tab');
+const moreSec = (main.split(/<h2\b/).find((x) => txt('<h2' + x.split('</h2>')[0]) === 'Další články') || '');
+const cards = [...moreSec.matchAll(/<a class="card card--link post-card" href="([^"]+)"/g)].map((m) => m[1]);
+if (cards[0] !== ART || cards.length > 3 || cards.length < 2) e(`cards: ${cards} (article first, max 3)`);
+if (!/Zdroj: vlastní analýza výsledků Google\.cz a Seznam\.cz, __DATUM__\./.test(nb(obsSec)) && !/Zdroj: vlastní analýza výsledků Google\.cz a Seznam\.cz, \d/.test(nb(obsSec))) e('research source line');
+// the numbers equal the article's data file (one source of truth)
+const art = readFileSync('src/data/post-private-clinics-serp-cs.ts', 'utf8');
+for (const n of ['12 z 40', '15 katalogů', '36 výsledků']) { if (!obsAns.includes(n)) e(`research number missing: ${n}`); }
+for (const n of ['12 z 40', '36 výsledků', '15 z 36', 'kratší']) if (!art.includes(n)) e(`article data file has no "${n}" (numbers must stay in step)`);
 // footer link (Czech pages)
 const home = readFileSync('dist/index.html', 'utf8');
 if (!home.includes(`href="${URL_PATH}"`)) e('footer link on the Czech home page');

@@ -4,11 +4,13 @@
 import Base from '../layouts/Base.astro';
 import ClinicCheck from '../components/ClinicCheck.astro';
 import FormatCards from '../components/FormatCards.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import { META } from '../i18n/meta';
 import { path } from '../i18n/routes';
 import { pageProps } from '../lib/page';
 import { csDate } from '../lib/lastmod';
 import { pagePrivateClinicsSchemas } from '../lib/schema-page-private-clinics';
+import { SERP_DATUM } from '../data/post-private-clinics-serp-cs';
 import { PAGE_CLINICS_CS as C, PAGE_CLINICS_MODIFIED as MOD, CLINICS_FULL_SEO_FROM, capacityLine } from '../data/page-private-clinics-cs';
 const lang = C.lang;
 const site = Astro.site!;
@@ -68,6 +70,15 @@ const parts = (s: string) => s.split(/(\{[a-zA-Z]+\|[^}]+\})/).filter(Boolean).m
 
   <section class="section section--grey">
     <div class="container narrow">
+      <h2>{C.obsTitle}</h2>
+      <p class="answer">{C.obsAnswer}</p>
+      <p>{C.obsLinkBefore}<a href={t('blogPrivateClinicsSerp')}>{C.obsLinkText}</a>{C.obsLinkAfter}</p>
+      <p class="small muted">{C.obsSource.replace('{DATUM}', SERP_DATUM)}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
       <h2>{C.fitTitle}</h2>
       <p class="answer">{C.fitAnswer}</p>
       <div class="grid grid-2">
@@ -77,17 +88,25 @@ const parts = (s: string) => s.split(/(\{[a-zA-Z]+\|[^}]+\})/).filter(Boolean).m
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--grey">
     <div class="container narrow">
       <h2>{C.check.title}</h2>
       <ClinicCheck {...C.check} />
     </div>
   </section>
 
-  <section class="section section--grey">
+  <section class="section">
     <div class="container narrow">
       <h2>{C.faqTitle}</h2>
       <div class="faq-open">{C.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="container narrow">
+      <h2>{C.moreTitle}</h2>
+      <RelatedPosts lang={lang} keys={['blogPrivateClinicsSerp', 'postKolikStojiDental', 'postDentalChannels']} more="Číst článek" drafts />
+      <p><a href={t('blog')}>{C.moreAll}</a></p>
     </div>
   </section>
 

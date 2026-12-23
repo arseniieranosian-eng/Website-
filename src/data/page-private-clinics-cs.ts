@@ -46,6 +46,15 @@ const raw = {
   whyTitle: `Proč od ${nb(String(CLINICS_FULL_SEO_FROM).replace(/\B(?=(\d{3})+(?!\d))/g, ' '))} Kč měsíčně?`,
   whyText: 'Cena Full SEO závisí na rozsahu práce. U kliniky s více odděleními ji nejvíc určuje počet oddělení, služeb a lékařů, které je třeba popsat, a počet profilů na mapách. Čím víc oddělení, tím víc stránek a tím víc práce. Pevné hranice neuvádím, přesný rozsah poznám až po bezplatném auditu technických chyb. Roční smlouvu uzavírám teprve po něm.',
 
+  // Block with a part of the research (patch of 23.12.2026): a paragraph + a text link to the article; the date comes from the article's constant (one source of truth).
+  obsTitle: 'Co ukazují výsledky vyhledávání u dotazu „soukromá klinika Praha“?',
+  obsAnswer: 'Google a Seznam u tohoto dotazu sdílejí jen 12 z 40 webů. V Googlu jsou téměř jen weby klinik, na Seznamu je z 36 výsledků 15 katalogů, například firmy.cz. Více než polovina titulků ve výsledcích je kratší než 50 znaků. Klinika proto potřebuje znát výsledky v obou vyhledávačích.',
+  obsLinkBefore: 'Celé srovnání najdete ve studii ',
+  obsLinkText: '„Soukromá klinika v Praze: Google a Seznam sdílejí jen 12 z 40 webů“',
+  obsLinkAfter: '.',
+  obsSource: 'Zdroj: vlastní analýza výsledků Google.cz a Seznam.cz, {DATUM}.',
+  moreTitle: 'Další články',
+  moreAll: 'Všechny články',
   fitTitle: 'Pro koho SEO dává smysl a pro koho ne?',
   fitAnswer: 'SEO se hodí pro kliniky, které mají vlastní web a chtějí z něj získávat poptávky bez placené reklamy. Podmínkou je ochota investovat čas do schvalování lékařských textů. Pokud klinika nemá web, teprve ho plánuje, nebo preferuje pouze placenou reklamu, SEO zatím nedává smysl.',
   fitYesTitle: 'SEO se hodí, když',

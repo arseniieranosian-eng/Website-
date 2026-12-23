@@ -156,6 +156,7 @@ const ALL: DedicatedPost[] = [
   { key: 'postB2b', lang: 'cs', date: POST_B2B_PUBLISHED, title: META.postB2b.cs.h1, description: META.postB2b.cs.description, image: POST_B2B_CS.cover },
 ];
 
+export const dedicatedPostsWithDrafts = (lang: Lang) => ALL.filter((p) => p.lang === lang);
 export const dedicatedPosts = (lang: Lang) => ALL.filter((p) => p.lang === lang && !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 
 // "Výzkumy" block of the Czech blog index (brief of 22.11.2026): the articles that are the author's dated observations with numbers (tables, charts). The cards are shown HERE AND ALSO in the group of their

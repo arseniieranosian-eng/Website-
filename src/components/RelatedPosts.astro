@@ -1,10 +1,10 @@
 ---
 // "Související články": cards with the article cover, the title and a link. Data: data/blog-posts.ts (dedicated articles).
-import { dedicatedPosts } from '../data/blog-posts';
+import { dedicatedPosts, dedicatedPostsWithDrafts } from '../data/blog-posts';
 import { ROUTES, type Lang, type PageKey } from '../i18n/routes';
-interface Props { lang: Lang; keys: PageKey[]; more: string }
-const { lang, keys, more } = Astro.props;
-const all = dedicatedPosts(lang);
+interface Props { lang: Lang; keys: PageKey[]; more: string; drafts?: boolean } // drafts: also cards of articles that are still flagged as drafts (they are built, only not listed in the blog)
+const { lang, keys, more, drafts = false } = Astro.props;
+const all = drafts ? dedicatedPostsWithDrafts(lang) : dedicatedPosts(lang);
 const posts = keys.map((k) => all.find((p) => p.key === k)).filter((p): p is NonNullable<typeof p> => !!p);
 ---
 <div class="grid grid-4 related-posts">
