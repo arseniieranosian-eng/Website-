@@ -1,7 +1,7 @@
-// Page "Odborné publikace" (cs only, brief of 22.12.2026): three cards with links to the author's articles on external sites. Newest first.
+// Page "Odborné publikace" (cs only, brief of 22.12.2026): four cards with links to the author's articles on external sites. Newest first.
 // Dates are taken from the page meta data of the articles ([?1] of the brief); the author corrects them if the real ones differ.
 export const PUBLICATIONS_PUBLISHED = '2026-12-22';
-export const PUBLICATIONS_MODIFIED = '2026-12-22';
+export const PUBLICATIONS_MODIFIED = '2026-12-26';
 
 export interface Publication {
   site: string; // the publisher's domain, shown as the small line above the title
@@ -21,6 +21,13 @@ export const PAGE_PUBLICATIONS_CS = {
   listTitle: 'Články a výzkumy',
   badgeRu: 'v ruštině',
   items: [
+    {
+      site: 'ceskyexpert.cz', dateIso: '2026-12-26', dateText: '26. 12. 2026',
+      title: 'GEO optimalizace: jak být vidět v AI vyhledávačích',
+      desc: 'Jak dostat web do odpovědí ChatGPT, Gemini, Perplexity a Seznam AI: sedm kroků a nastavení robots.txt.',
+      url: 'https://ceskyexpert.cz/marketing-a-seo/geo-optimalizace/',
+      image: '/images/pub-ceskyexpert.webp', imageAlt: 'Karta článku „GEO optimalizace: jak být vidět v AI vyhledávačích“ na webu ceskyexpert.cz, rubrika Marketing a SEO'
+    },
     {
       site: 'media24.cz', dateIso: '2026-12-22', dateText: '22. 12. 2026',
       title: 'Stomatologie v Praze: Google a Seznam ukazují z velké části jiné weby',

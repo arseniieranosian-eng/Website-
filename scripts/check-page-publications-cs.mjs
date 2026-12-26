@@ -1,4 +1,4 @@
-// /odborne-publikace/ (cs only, brief of 22.12.2026): meta, H1, no hreflang, canonical, 3 cards in order, external links, badge, JSON-LD, menu + footer, sitemap.
+// /odborne-publikace/ (cs only, brief of 22.12.2026): meta, H1, no hreflang, canonical, 4 cards in order, external links, badge, JSON-LD, menu + footer, sitemap.
 import { readFileSync, existsSync } from 'node:fs';
 const errors = [];
 const e = (m) => errors.push(m);
@@ -19,8 +19,9 @@ const lead = 'Publikuji odborné články a výzkumy na externích webech. Níž
 if (!txt(h).includes(lead)) e('intro paragraph');
 if ((h.match(/<h2[^>]*>Články a výzkumy<\/h2>/g) || []).length !== 1) e('H2 Články a výzkumy');
 const cards = [...h.matchAll(/<a class="publication-card"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
-if (cards.length !== 3) e(`3 cards expected, found ${cards.length}`);
+if (cards.length !== 4) e(`4 cards expected, found ${cards.length}`);
 const want = [
+  ['https://ceskyexpert.cz/marketing-a-seo/geo-optimalizace/', 'ceskyexpert.cz', '26. 12. 2026', 'GEO optimalizace: jak být vidět v AI vyhledávačích'],
   ['https://media24.cz/article/stomatologie-v-praze-google-a-seznam-ukazuji-z-velke-casti-jine-weby', 'media24.cz', '22. 12. 2026', 'Stomatologie v Praze: Google a Seznam ukazují z velké části jiné weby'],
   ['https://freshmedia.site/blog/seo-vs-geo', 'freshmedia.site', '5. 12. 2026', 'SEO и GEO/AEO: что остаётся прежним, а что меняется'],
   ['https://kbpreklady.com/informacni-clanky/lokalizace-webu-ne-jen-preklad', 'kbpreklady.com', '30. 7. 2026', 'Lokalizace webu pro zahraniční trh: víc než jen překlad']
@@ -32,7 +33,7 @@ want.forEach(([url, site, date, ttl], i) => {
   if (!/target="_blank"/.test(c) || !/rel="noopener"/.test(c)) e(`card ${i + 1}: target/rel`);
   if (!t.includes(site) || !t.includes(date) || !t.includes(ttl)) e(`card ${i + 1}: site/date/title`);
   if (!/<img[^>]*class="publication-card__image"[^>]*width="960" height="540"/.test(c)) e(`card ${i + 1}: image 16:9`);
-  if ((i === 1) !== /v ruštině<\/span>/.test(c)) e(`card ${i + 1}: language badge only on the Russian one`);
+  if ((i === 2) !== /v ruštině<\/span>/.test(c)) e(`card ${i + 1}: language badge only on the Russian one`);
 });
 if (/KB P[ŘR]EKLADY|KB Překlady|kb-preklady/i.test(txt(h))) e('client name must not appear in the visible text (anonymisation, check-case-cs)');
 // JSON-LD
@@ -40,7 +41,7 @@ const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/scr
 const types = new Set(ld.flatMap((n) => [].concat(n['@type'])));
 for (const t of ['WebPage', 'CollectionPage', 'BreadcrumbList', 'Person', 'WebSite', 'ItemList']) if (!types.has(t)) e(`JSON-LD type ${t}`);
 const list = ld.find((n) => n['@type'] === 'ItemList');
-if (!list || list.itemListElement.length !== 3 || list.itemListElement.some((x, i) => x.url !== want[i][0] || nb(x.name) !== want[i][3])) e('ItemList must equal the visible cards');
+if (!list || list.itemListElement.length !== 4 || list.itemListElement.some((x, i) => x.url !== want[i][0] || nb(x.name) !== want[i][3])) e('ItemList must equal the visible cards');
 const bc = ld.find((n) => n['@type'] === 'BreadcrumbList');
 if (!bc || bc.itemListElement.map((x) => x.name).join(' > ') !== 'Domů > Odborné publikace') e(`breadcrumb: ${bc && bc.itemListElement.map((x) => x.name).join(' > ')}`);
 // menu: "Kdo jsem" ends with the new page (cs), footer link, other languages untouched
@@ -51,4 +52,4 @@ if (!/<footer[\s\S]*href="\/odborne-publikace\/"[\s\S]*<\/footer>/.test(h)) e('f
 for (const p of ['dist/en/index.html', 'dist/ru/index.html', 'dist/uk/index.html']) if (existsSync(p) && /odborne-publikace/.test(readFileSync(p, 'utf8'))) e(`${p}: link must exist only on the Czech pages`);
 if (!/<loc>https:\/\/seo-eranosian\.com\/odborne-publikace\/<\/loc>/.test(readFileSync('dist/sitemap.xml', 'utf8'))) e('sitemap');
 if (errors.length) { console.error('✗ check-page-publications-cs:\n' + errors.map((x) => '  - ' + x).join('\n')); process.exit(1); }
-console.log('✓ check-page-publications-cs: ok (3 cards, order, links, badge, JSON-LD, menu, footer, sitemap)');
+console.log('✓ check-page-publications-cs: ok (4 cards, order, links, badge, JSON-LD, menu, footer, sitemap)');
