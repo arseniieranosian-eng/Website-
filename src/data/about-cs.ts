@@ -50,8 +50,8 @@ const raw = {
   consLink: 'SEO konzultace',
 
   marketsTitle: 'S jakými trhy a jazyky pracuji?',
-  marketsAnswer: 'Pracoval jsem na projektech v Česku, Rusku, Bulharsku, Indii a Španělsku a obsah připravuji česky, rusky, ukrajinsky a anglicky. Každá jazyková verze má své vlastní dotazy, proto obsah adaptuji, ne jen překládám.',
-  markets: ['Trhy: Česko, Rusko, Bulharsko, Indie, Španělsko', 'Jazyky obsahu: cs, en, ru, uk'],
+  marketsAnswer: 'Pracoval jsem na projektech v Česku, Španělsku, Bulharsku, Rusku a Indii a obsah připravuji česky, rusky, ukrajinsky a anglicky. Každá jazyková verze má své vlastní dotazy, proto obsah adaptuji, ne jen překládám.',
+  markets: ['Trhy: Česko, Španělsko, Bulharsko, Rusko, Indie', 'Jazyky obsahu: cs, en, ru, uk'],
 
   toolsTitle: 'Jaké nástroje používám?',
   toolsAnswer: 'Pracuji s Ahrefs, SEMrush, Google Analytics 4, Google Search Console, Looker Studio, Yandex Metrikou a WordPressem. Nástroje jen sbírají data; závěry dělám ručně.',
