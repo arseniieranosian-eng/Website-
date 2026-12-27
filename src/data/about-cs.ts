@@ -30,7 +30,7 @@ const raw = {
   },
 
   expTitle: 'Jaké mám zkušenosti?',
-  expAnswer: 'Pracuji v SEO od konce roku 2023 na projektech ve čtyřech zemích. U každého projektu uvádím roli, období a doložený výsledek; názvy klientů nezveřejňuji.',
+  expAnswer: 'Pracuji v SEO od konce roku 2023 na projektech v pěti zemích. U každého projektu uvádím roli, období a doložený výsledek; názvy klientů nezveřejňuji.',
   exp: [
     { head: 'Překladatelská agentura (Česko) · SEO specialista na kontrakt · březen – září 2026', text: `${SEASON_FORMULA_CS}; lokální stránky podle měst, FAQ a blog jako horní část trychtýře.`, links: [{ text: 'První 4 měsíce', page: 'caseKb' as const }, { text: 'Nízká sezóna', page: 'caseSeason' as const }, { text: 'Půl roku práce', page: 'caseHalf' as const }], linksLead: 'Případové studie: ' },
     { head: 'Tiskárna (ruskojazyčný trh) · SEO specialista na volné noze · léto 2024 – léto 2025', text: `${TYPO_FORMULA_CS}; technický základ, architektura klíčových slov, 20+ vstupních stránek na WordPressu.`, links: [{ text: 'Případová studie', page: 'caseTypo' as const }], linksLead: '' },
@@ -50,8 +50,8 @@ const raw = {
   consLink: 'SEO konzultace',
 
   marketsTitle: 'S jakými trhy a jazyky pracuji?',
-  marketsAnswer: 'Pracoval jsem na projektech v Česku, Rusku, Bulharsku a Indii a obsah připravuji česky, rusky, ukrajinsky a anglicky. Každá jazyková verze má své vlastní dotazy, proto obsah adaptuji, ne jen překládám.',
-  markets: ['Trhy: Česko, Rusko, Bulharsko, Indie', 'Jazyky obsahu: cs, en, ru, uk'],
+  marketsAnswer: 'Pracoval jsem na projektech v Česku, Rusku, Bulharsku, Indii a Španělsku a obsah připravuji česky, rusky, ukrajinsky a anglicky. Každá jazyková verze má své vlastní dotazy, proto obsah adaptuji, ne jen překládám.',
+  markets: ['Trhy: Česko, Rusko, Bulharsko, Indie, Španělsko', 'Jazyky obsahu: cs, en, ru, uk'],
 
   toolsTitle: 'Jaké nástroje používám?',
   toolsAnswer: 'Pracuji s Ahrefs, SEMrush, Google Analytics 4, Google Search Console, Looker Studio, Yandex Metrikou a WordPressem. Nástroje jen sbírají data; závěry dělám ručně.',
