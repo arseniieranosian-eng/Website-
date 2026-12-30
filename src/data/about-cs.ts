@@ -50,8 +50,8 @@ const raw = {
   consLink: 'SEO konzultace',
 
   marketsTitle: 'S jakými trhy a jazyky pracuji?',
-  marketsAnswer: 'Pracoval jsem na projektech v Česku, Španělsku, Bulharsku, Rusku a Indii a obsah připravuji česky, rusky, ukrajinsky a anglicky. Každá jazyková verze má své vlastní dotazy, proto obsah adaptuji, ne jen překládám.',
-  markets: ['Trhy: Česko, Španělsko, Bulharsko, Rusko, Indie', 'Jazyky obsahu: cs, en, ru, uk'],
+  marketsAnswer: 'Pracoval jsem na projektech v Česku, Španělsku, Bulharsku, Rusku a Indii a obsah připravuji česky, anglicky, španělsky, rusky a ukrajinsky. Každá jazyková verze má své vlastní dotazy, proto obsah adaptuji, ne jen překládám.',
+  markets: ['Trhy: Česko, Španělsko, Bulharsko, Rusko, Indie', 'Jazyky obsahu: cs, en, es, ru, uk'],
 
   toolsTitle: 'Jaké nástroje používám?',
   toolsAnswer: 'Pracuji s Ahrefs, SEMrush, Google Analytics 4, Google Search Console, Looker Studio, Yandex Metrikou a WordPressem. Nástroje jen sbírají data; závěry dělám ručně.',
@@ -67,7 +67,7 @@ const raw = {
   faq: [
     { q: 'Kdo za webem stojí?', a: 'Za webem stojím já, Arsenii Eranosian, SEO a GEO/AEO specialista v Praze. Všechny služby dělám osobně.' },
     { q: 'Pracujete sám?', a: 'Ano. S každým klientem pracuji přímo já, od auditu po reporty; práci dál nepředávám.' },
-    { q: 'V jakých jazycích pracujete?', a: 'Komunikuji česky, anglicky, rusky a ukrajinsky. Obsah připravuji pro české, anglické, ruské a ukrajinské publikum a adaptuji ho, ne jen překládám.' },
+    { q: 'V jakých jazycích pracujete?', a: 'Komunikuji česky, anglicky, rusky a ukrajinsky. Obsah připravuji pro české, anglické, španělské, ruské a ukrajinské publikum a adaptuji ho, ne jen překládám.' },
     { q: 'Jak vypadá první spolupráce?', a: 'Začíná bezplatným auditem technických chyb webu: krátká prezentace do 24 hodin, bez callu a bez závazků. Pak se sami rozhodnete: konzultace, SEO start na 3 měsíce, nebo Full SEO na rok.' },
     { q: 'Jak pracuji s výsledky a čísly?', a: 'U čísel vždy uvádím období a zdroj.' },
   ],
