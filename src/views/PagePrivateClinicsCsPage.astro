@@ -64,6 +64,7 @@ const parts = (s: string) => s.split(/(\{[a-zA-Z]+\|[^}]+\})/).filter(Boolean).m
       <div class="price-why">
         <h3>{C.whyTitle}</h3>
         <p>{C.whyText}</p>
+        <p>{C.whyLinkLead}{' '}<a href={t('blogPrivateClinicsPrice')}>{C.whyLinkText}</a></p>
       </div>
     </div>
   </section>

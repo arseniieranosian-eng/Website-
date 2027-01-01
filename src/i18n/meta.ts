@@ -1005,6 +1005,14 @@ const META_BASE: Record<PageKey, Record<'cs' | 'en' | 'ru', PageMeta>> = {
       h1: 'SEO и GEO/AEO для стоматологий в Праге: заявки из Google и ИИ',
     },
   },
+  blogPrivateClinicsPrice: {
+    cs: {
+      name: 'Kolik stojí SEO pro soukromou kliniku',
+      title: 'Kolik stojí SEO pro soukromou kliniku v Praze?',
+      description: 'Cena SEO pro soukromou kliniku s více odděleními: z čeho se skládá, co zahrnuje a orientační kalkulačka rozsahu prací.',
+      h1: 'Kolik stojí SEO pro soukromou kliniku a z čeho se cena skládá?',
+    },
+  },
   blogPrivateClinicsSerp: {
     cs: {
       name: 'Soukromá klinika v Praze: Google a Seznam',

@@ -1114,3 +1114,22 @@ html.kr-open { overflow: hidden; }
 .serp-panel .serp-chart__title { margin: 0 0 10px; font-size: 1rem; }
 .serp-panel .stack-chart__legend { margin: 8px 0 2px; }
 @media (max-width: 420px) { .serp-panel { padding: 14px 12px 10px; border-radius: 12px; } }
+
+/* Scope calculator of the private clinics price article: radios for the number of departments, a maps checkbox, the indicative result. */
+.scope-calc { margin: 16px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); max-width: 720px; }
+.scope-calc[hidden] { display: none; }
+.scope-calc__set { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+.scope-calc__legend { font-weight: 700; color: var(--navy); padding: 0; margin: 0 0 8px; }
+.scope-calc__depts { display: flex; flex-wrap: wrap; gap: 8px; }
+.scope-calc__dept { cursor: pointer; }
+.scope-calc__dept input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.scope-calc__dept span { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); font-weight: 700; }
+.scope-calc__dept input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.scope-calc__dept input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.scope-calc__maps { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0 0 14px; }
+.scope-calc__maps input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--blue); }
+.scope-calc__maps input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.scope-calc__btns { margin: 0 0 10px; }
+.scope-calc__disc { margin: 0 0 8px; }
+.scope-calc__out { margin: 4px 0 0; }
+.scope-calc .calc-rows[hidden], .scope-calc [data-sc-hint][hidden] { display: none; }

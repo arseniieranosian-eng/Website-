@@ -43,6 +43,8 @@ const raw = {
   priceTitle: 'Kolik to stojí?',
   priceNote: 'Ceny jsou orientační a stanovují se individuálně.',
   priceCta: 'Chci bezplatný audit',
+  whyLinkLead: 'Celé vysvětlení a kalkulačka:',
+  whyLinkText: 'Kolik stojí SEO pro soukromou kliniku?',
   whyTitle: `Proč od ${nb(String(CLINICS_FULL_SEO_FROM).replace(/\B(?=(\d{3})+(?!\d))/g, ' '))} Kč měsíčně?`,
   whyText: 'Cena Full SEO závisí na rozsahu práce. U kliniky s více odděleními ji nejvíc určuje počet oddělení, služeb a lékařů, které je třeba popsat, a počet profilů na mapách. Čím víc oddělení, tím víc stránek a tím víc práce. Pevné hranice neuvádím, přesný rozsah poznám až po bezplatném auditu technických chyb. Roční smlouvu uzavírám teprve po něm.',
 

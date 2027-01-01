@@ -36,6 +36,7 @@ export const TOC_IDS: Record<string, string[]> = {
   '/blog/proc-prekladatelska-agentura-nema-poptavky/': ['prehled', 'sezonnost', 'indexace', 'duplicity', 'stranky', 'firmy', 'zmeny', 'mapy', 'kontakt', 'audit', 'agentury-praha', 'faq'],
   '/blog/proc-se-web-nezobrazuje-v-googlu/': ['duvody', 'indexace', 'novy-web', 'noindex', 'robots', 'nalezeni', 'duplicity', 'redesign', 'opatreni', 'kontrola', 'faq'],
   '/blog/kolik-stoji-seo-pro-pocitacovou-hernu/': ['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'kalkulacka', 'faq', 'dalsi-clanky'],
+  '/blog/kolik-stoji-seo-pro-soukromou-kliniku/': ['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'kalkulacka', 'faq', 'dalsi-clanky'],
   '/blog/kolik-stoji-seo-pro-zubni-ordinaci/': ['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'kalkulacka', 'faq', 'dalsi-clanky'],
   '/blog/kolik-stoji-seo-pro-obchod-s-elektronikou/': ['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'kalkulacka', 'faq', 'dalsi-clanky'],
   '/blog/kolik-stoji-seo-pro-realitni-kancelar/': ['cena', 'slozeni', 'formaty', 'start-full', 'nezahrnuje', 'provize', 'faq', 'dalsi-clanky'],

@@ -1,0 +1,61 @@
+---
+// Interactive "Kolik práce znamená web vaší kliniky?" (brief of 01.01.2027): number of departments (radio, nothing selected by default) + a checkbox for the maps -> an indicative scope (pages, doctor profiles,
+// maps, text line). It shows NO price of its own: only the "from" price of the format, as the brief says. Inline script: no network, no storage, no analytics; values are built with textContent.
+// Without JS only the <noscript> line is shown. Own classes .scope-calc*; no CTA button inside the block.
+interface Props { s: { title: string; deptLegend: string; depts: string[]; mapsLabel: string; reset: string; disclaimer: string; hint: string; rowPages: string; rowDoctors: string; rowMaps: string; rowScope: string; yes: string; no: string; atLeast: string; scopeFull: string; scopeStart: string; noscript: string }; pagesPer: number; doctorsPer: number }
+const { s, pagesPer, doctorsPer } = Astro.props;
+const CFG = JSON.stringify({ pagesPer, doctorsPer, yes: s.yes, no: s.no, atLeast: s.atLeast, scopeFull: s.scopeFull, scopeStart: s.scopeStart });
+---
+<div class="scope-calc" data-scope-calc data-config={CFG} hidden>
+  <form class="scope-calc__form" onsubmit="return false">
+    <fieldset class="scope-calc__set">
+      <legend class="scope-calc__legend">{s.deptLegend}</legend>
+      <div class="scope-calc__depts">
+        {s.depts.map((d, i) => (
+          <label class="scope-calc__dept"><input type="radio" name="sc-dept" value={i + 1} /><span>{d}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <label class="scope-calc__maps"><input type="checkbox" name="sc-maps" /><span>{s.mapsLabel}</span></label>
+    <div class="scope-calc__btns"><button type="button" class="btn btn--secondary" data-sc-reset>{s.reset}</button></div>
+  </form>
+  <p class="small muted scope-calc__disc">{s.disclaimer}</p>
+  <div class="scope-calc__out" aria-live="polite" data-sc-out>
+    <p class="muted small" data-sc-hint>{s.hint}</p>
+    <ul class="calc-rows" data-sc-list hidden>
+      <li><span class="calc-rows__label">{s.rowPages}</span> <span class="calc-rows__value"><strong data-sc-pages></strong></span></li>
+      <li><span class="calc-rows__label">{s.rowDoctors}</span> <span class="calc-rows__value"><strong data-sc-doctors></strong></span></li>
+      <li><span class="calc-rows__label">{s.rowMaps}</span> <span class="calc-rows__value"><strong data-sc-maps></strong></span></li>
+      <li><span class="calc-rows__label">{s.rowScope}</span> <span class="calc-rows__value" data-sc-scope></span></li>
+    </ul>
+  </div>
+</div>
+<noscript><p class="muted">{s.noscript}</p></noscript>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-scope-calc]');
+  if (!root) return;
+  var cfg = JSON.parse(root.dataset.config);
+  var radios = root.querySelectorAll('input[type=radio]'), maps = root.querySelector('input[type=checkbox]');
+  var hint = root.querySelector('[data-sc-hint]'), list = root.querySelector('[data-sc-list]');
+  var elPages = root.querySelector('[data-sc-pages]'), elDoc = root.querySelector('[data-sc-doctors]'), elMaps = root.querySelector('[data-sc-maps]'), elScope = root.querySelector('[data-sc-scope]');
+  function selected() { for (var i = 0; i < radios.length; i++) if (radios[i].checked) return i + 1; return 0; }
+  function fmt(n, plus) { return (plus ? cfg.atLeast + ' ' : '') + n; }
+  function update() {
+    var d = selected();
+    if (!d) { list.hidden = true; hint.hidden = false; return; }
+    var plus = d === radios.length;
+    elPages.textContent = fmt(d * cfg.pagesPer, plus);
+    elDoc.textContent = fmt(d * cfg.doctorsPer, plus);
+    elMaps.textContent = maps.checked ? cfg.yes : cfg.no;
+    elScope.textContent = cfg.scopeFull + (d === 1 ? ' ' + cfg.scopeStart : '');
+    hint.hidden = true; list.hidden = false;
+  }
+  root.addEventListener('change', update);
+  root.querySelector('[data-sc-reset]').addEventListener('click', function () {
+    for (var i = 0; i < radios.length; i++) radios[i].checked = false;
+    maps.checked = false; update(); radios[0].focus();
+  });
+  root.hidden = false;
+})();
+</script>
